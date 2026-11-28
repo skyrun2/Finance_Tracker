@@ -1,16 +1,16 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`, {
+  const response = await fetch(`${API_URL}${path}`, {
     headers: { "Content-Type": "application/json", ...options?.headers },
     ...options,
   })
-  if (!res.ok) {
-    const error = await res.text()
-    throw new Error(error || `Erro ${res.status}`)
+  if (!response.ok) {
+    const error = await response.text()
+    throw new Error(error || `Error ${response.status}`)
   }
-  if (res.status === 204) return undefined as T
-  return res.json()
+  if (response.status === 204) return undefined as T
+  return response.json()
 }
 
 export const api = {
@@ -25,11 +25,11 @@ export const api = {
   delete: <T>(path: string) => request<T>(path, { method: "DELETE" }),
 
   upload: async <T>(path: string, formData: FormData): Promise<T> => {
-    const res = await fetch(`${API_URL}${path}`, { method: "POST", body: formData })
-    if (!res.ok) {
-      const error = await res.text()
-      throw new Error(error || `Erro ${res.status}`)
+    const response = await fetch(`${API_URL}${path}`, { method: "POST", body: formData })
+    if (!response.ok) {
+      const error = await response.text()
+      throw new Error(error || `Error ${response.status}`)
     }
-    return res.json()
+    return response.json()
   },
 }

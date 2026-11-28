@@ -6,21 +6,21 @@ Usage:
 """
 
 import hashlib
-import logging
 from datetime import datetime
 from decimal import Decimal
 from typing import Optional
 
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Import, Account, Transaction
-from app.services.etl.stages.validator import validate_file
-from app.services.etl.stages.normalizer import normalize_description
-from app.services.etl.stages.deduplicator import find_duplicates, detect_duplicates_in_batch
+from app.lib.logger import logger
+from app.lib.shared.state import ClassificationDataState
+from app.lib.types import Status_type
+from app.models import Account, Bank, Category, Counterparty, CounterpartyAccount, Import, Provider, Subcategory
+from app.services.etl.stages.deduplicator import detect_duplicates_in_batch, find_duplicates
 from app.services.etl.stages.persister import persist_transactions_batch
+from app.services.etl.stages.validator import validate_file
 from app.services.parsers.factory import get_parser
-
-logger = logging.getLogger(__name__)
 
 
 class PipelineResult:
@@ -47,74 +47,109 @@ async def run_pipeline(
     update_import_status: bool = True,
 ) -> PipelineResult:
     result = PipelineResult()
+    initial_balance: Decimal = Decimal("0")
+
+    logger.info("etl.pipeline.started", file_path=file_path, account_id=account_id, import_id=import_id)
 
     # 1. Validate file
     validation = validate_file(file_path)
     if not validation.valid:
+        logger.warn("etl.pipeline.validation_failed", file_path=file_path, errors=validation.errors)
         result.errors = validation.errors
         if import_id and update_import_status:
             await _update_import_status(db, import_id, "error", "\n".join(validation.errors))
         return result
 
-    print("validated")
-    # 2. Parse using bank-specific parser
-    parser = get_parser(file_path)
-    parse_result = parser.parse(file_path)
+    # 2. Load lookup tables into ClassificationDataState
+    account: Account | None = await db.get(Account, account_id)
+    if account:
+        initial_balance = Decimal(str(account.balance or 0))
+
+    categories = (await db.scalars(select(Category))).all()
+    subcategories = (await db.scalars(select(Subcategory))).all()
+    providers = (await db.scalars(select(Provider))).all()
+    banks = (await db.scalars(select(Bank))).all()
+    counterparties = (await db.scalars(select(Counterparty))).all()
+    counterparty_accs = (await db.scalars(select(CounterpartyAccount))).all()
+
+    state = ClassificationDataState(
+        categories={item.name.casefold(): item for item in categories if item.name},
+        subcategories={item.name.casefold(): item for item in subcategories if item.name},
+        banks={item.name.casefold(): item for item in banks if item.name},
+        providers={item.name.casefold(): item for item in providers if item.name},
+        counterparties={item.name.casefold(): item for item in counterparties if item.name},
+        counterparty_accs={
+            f"{item.identifier.casefold()}|{item.bank_id or item.provider_id or ''}": item
+            for item in counterparty_accs
+        },
+    )
+
+    # 3. Parse & classify statement rows
+    try:
+        parser = get_parser(file_path)
+        parse_result = parser.parse(file_path, initial_balance, state=state)
+    except Exception as e:
+        logger.error("etl.pipeline.parse_crashed", file_path=file_path, error=str(e), exc_info=True)
+        result.errors.append(str(e))
+        if import_id and update_import_status:
+            await _update_import_status(db, import_id, "error", f"Parser error: {e}")
+        return result
+
     result.total_parsed = parse_result.total_rows
-    # print(parse_result)
+
     if parse_result.errors:
-        result.errors = parse_result.errors[:20]  # limit errors
+        result.errors = parse_result.errors[:20]
 
     if not parse_result.transactions:
+        logger.warn("etl.pipeline.no_transactions", file_path=file_path, errors=result.errors)
         if import_id and update_import_status:
             await _update_import_status(db, import_id, "error", "No transactions found")
         return result
 
-    # 3. Normalize descriptions
-    for txn in parse_result.transactions:
-        txn.description = normalize_description(txn.description)
-
-    # 4. Classify transactions
-    from app.services.etl.stages.classifier import classify_transaction
-
-    for txn in parse_result.transactions:
-        classification = await classify_transaction(
-            db=db,
-            description=txn.description,
-            amount=txn.amount,
-            transaction_type=txn.type,
-            category_hint=txn.category_hint,
-        )
-        # Store classification metadata on transaction objects
-        txn._category_id = classification.category_id
-        txn._subcategory_id = classification.subcategory_id
-        txn._confidence = classification.confidence
-
-    # 4b. Detect internal PIX transfers (between own accounts)
-    _detect_internal_transfers(parse_result.transactions)
-
-    # 5. Deduplicate
-    fingerprints = {t.fingerprint for t in parse_result.transactions}
+    # 4. Deduplicate against existing DB transactions before flushing any new entities
+    fingerprints = {t.fingerprint for t in parse_result.transactions if t.fingerprint}
     existing = await find_duplicates(db, fingerprints, account_id)
     new_txns, dup_txns = detect_duplicates_in_batch(parse_result.transactions, existing)
     result.duplicates = len(dup_txns)
 
     if not new_txns:
+        logger.info("etl.pipeline.all_duplicates", total=result.total_parsed, duplicates=result.duplicates)
         if import_id and update_import_status:
             await _update_import_status(db, import_id, "completed", "All the transactions already existed")
+            await _update_import_rows(db, import_id, result)
         return result
 
-    # 6. Persist
+    # 5. Flush newly discovered lookup entities in FK dependency order
+    await _flush_state_entities(db, state)
+
+    # 6. Persist transactions
     saved, persist_errors = await persist_transactions_batch(
         db, account_id, new_txns, import_id=import_id
     )
+
+    # Update account balance from the chronologically latest transaction
+    if saved and account:
+        latest_txn = max(new_txns, key=lambda t: t.transaction_date)
+        if latest_txn.balance is not None:
+            account.balance = latest_txn.balance
+
     result.saved = len(saved)
     result.import_errors = persist_errors
 
-    if saved and not persist_errors:
+    if saved:
         await db.commit()
 
-    # 7. Finalize
+    logger.info(
+        "etl.pipeline.completed",
+        import_id=import_id,
+        total_parsed=result.total_parsed,
+        saved=result.saved,
+        duplicates=result.duplicates,
+        parse_errors=len(result.errors),
+        persist_errors=len(persist_errors),
+    )
+
+    # 7. Finalize import record
     if import_id and update_import_status:
         summary_lines = [
             f"Processed: {result.total_parsed}",
@@ -125,24 +160,57 @@ async def run_pipeline(
             summary_lines.append(f"Parsing errors: {len(result.errors)}")
         if persist_errors:
             summary_lines.append(f"Persistence errors: {len(persist_errors)}")
-        status = "completed" if result.saved > 0 else "error"
+        status: Status_type = "completed" if result.saved > 0 else "error"
         await _update_import_status(db, import_id, status, "\n".join(summary_lines))
-    print(result)
+        await _update_import_rows(db, import_id, result)
+
     return result
 
 
+async def _flush_state_entities(db: AsyncSession, state: ClassificationDataState) -> None:
+    """Persist newly discovered lookup entities in foreign-key dependency order."""
+    if state.new_subcategories:
+        db.add_all(state.new_subcategories)
+    if state.new_banks:
+        db.add_all(state.new_banks)
+    if state.new_providers:
+        db.add_all(state.new_providers)
+    if state.new_counterparties:
+        db.add_all(state.new_counterparties)
+    await db.flush()
+
+    if state.new_counterparty_accs:
+        db.add_all(state.new_counterparty_accs)
+        await db.flush()
+
+
 async def _update_import_status(
-    db: AsyncSession, import_id: str, status: str, summary: str = ""
+    db: AsyncSession, import_id: str, status:Status_type, summary: str = ""
 ) -> None:
     try:
-        import_record = await db.get(Import, import_id)
+        import_record : Import = await db.get(Import, import_id)
         if import_record:
             import_record.status = status
             import_record.summary = summary
-            import_record.processed_at = datetime.utcnow()
+            if status == "completed":
+                import_record.completed_at = datetime.utcnow()
             await db.commit()
     except Exception as e:
-        logger.error(f"Error updating import status {import_id}: {e}")
+        logger.error("etl.update_import_status_failed", import_id=import_id, error=str(e), exc_info=True)
+
+
+async def _update_import_rows(
+    db: AsyncSession, import_id: str, result: PipelineResult
+) -> None:
+    try:
+        import_record: Import | None = await db.get(Import, import_id)
+        if import_record:
+            import_record.total_rows = result.total_parsed
+            import_record.processed_rows = result.saved
+            import_record.error_rows = len(result.import_errors)
+            await db.commit()
+    except Exception as e:
+        logger.error("etl.update_import_rows_failed", import_id=import_id, error=str(e), exc_info=True)
 
 
 def _detect_internal_transfers(transactions: list) -> None:

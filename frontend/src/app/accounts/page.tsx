@@ -1,11 +1,13 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { api } from "@/services/api"
 import type { Account } from "@/types"
-import { formatCurrency, ACCOUNT_TYPES } from "@/lib/constants"
-import { PageHeader } from "@/components/shared/PageHeader"
+import { formatCurrency, ACCOUNT_TYPES, naira } from "@/lib/constants"
+import { PageHeader } from "@/components/shared/page-header"
+import { SummaryCard } from "@/components/shared/summary-card"
+import { useVisibility } from "@/hooks/use-visibility"
 import { EmptyState } from "@/components/shared/EmptyState"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -44,6 +46,8 @@ const typeLabels: Record<string, string> = {
 
 export default function AccountsPage() {
   const queryClient = useQueryClient()
+  const { visible } = useVisibility()
+  const mask = (v: string) => (visible ? v : `${naira} ••••••`)
   const [open, setOpen] = useState(false)
   const [form, setForm] = useState({ name: "", type: "CHECKING", balance: "", color: "#3b82f6" })
 
@@ -51,7 +55,10 @@ export default function AccountsPage() {
     queryKey: ["accounts"],
     queryFn: () => api.get("/api/v1/accounts"),
   })
-
+  useEffect(()=>{
+    console.log({accounts});
+    
+  },[accounts])
   const createMutation = useMutation({
     mutationFn: (body: unknown) => api.post("/api/v1/accounts", body),
     onSuccess: () => {
@@ -131,27 +138,51 @@ export default function AccountsPage() {
       {(accounts ?? []).length === 0 ? (
         <EmptyState message="No accounts registered" />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {accounts?.map((account) => {
-            const Icon = typeIcons[account.type] || Landmark
-            return (
-              <Card key={account.id}>
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                  <CardTitle className="text-lg flex items-center gap-2">
-                    <Icon className="h-5 w-5" style={{ color: account.color ?? undefined }} />
-                    {account.name}
-                  </CardTitle>
-                  <Button variant="ghost" size="icon" onClick={() => deleteMutation.mutate(account.id)}>
-                    <Trash2 className="h-4 w-4 text-red-500" />
-                  </Button>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground mb-1">{typeLabels[account.type]}</p>
-                  <p className="text-2xl font-bold">{formatCurrency(account.balance)}</p>
-                </CardContent>
-              </Card>
-            )
-          })}
+        <div className="space-y-6 mt-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <SummaryCard
+              index={0}
+              title="Combined Balance"
+              amount={(accounts ?? [])
+                .filter((a) => a.is_active && a.include_in_dashboard)
+                .reduce((sum, a) => sum + Number(a.balance || 0), 0)}
+              subtitle="Across active dashboard-included accounts"
+              icon={Landmark}
+              tone="neutral"
+            />
+            <SummaryCard
+              index={1}
+              title="Active Accounts"
+              displayValue={String((accounts ?? []).filter((a) => a.is_active).length)}
+              subtitle="Registered institutions & wallets"
+              icon={PiggyBank}
+              tone="income"
+              maskable={false}
+            />
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {accounts?.map((account) => {
+              const Icon = typeIcons[account.type] || Landmark
+              return (
+                <Card key={account.id}>
+                  <CardHeader className="flex flex-row items-center justify-between pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Icon className="h-5 w-5 text-primary" />
+                      {account.name}
+                    </CardTitle>
+                    <Button variant="ghost" size="icon" onClick={() => deleteMutation.mutate(account.id)}>
+                      <Trash2 className="h-4 w-4 text-red-500" />
+                    </Button>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground mb-1">{typeLabels[account.type]}</p>
+                    <p className="text-2xl font-bold tabular-nums">{mask(formatCurrency(account.balance))}</p>
+                  </CardContent>
+                </Card>
+              )
+            })}
+          </div>
         </div>
       )}
     </div>

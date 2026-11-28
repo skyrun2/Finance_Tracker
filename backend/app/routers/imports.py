@@ -83,7 +83,7 @@ async def import_bank_statement(
     db: AsyncSession = Depends(get_db),
 ):
     """Import a bank statement CSV/XLSX file."""
-    account = await db.get(Account, account_id)
+    account:Account = await db.get(Account, account_id)
     if not account or not account.is_active:
         raise HTTPException(status_code=404, detail="Account not found")
 
@@ -93,13 +93,14 @@ async def import_bank_statement(
     if await _check_duplicate_file(db, checksum):
         os.remove(file_path)
         raise HTTPException(status_code=409, detail="This file has already been imported")
-
+    file_type = str(file.filename).split(".")[-1]
     import_record = await _create_import_record(
-        db, account_id, unique_name, file.filename, "csv", checksum, "bank_statement"
+        db, account_id, unique_name, file.filename, file_type, checksum, "bank_statement"
     )
-    print("to hee")
+    
     result = await run_pipeline(db, file_path, account_id, import_record.id)
     await db.refresh(import_record)
+    
 
     return {
         "import_id": import_record.id,
@@ -303,9 +304,9 @@ async def upload_file(
     db.add(import_record)
     await db.commit()
     await db.refresh(import_record)
-
+    
     await process_import(import_record.id, str(file_path), ext, account_id, db)
-
+    
     return {"import_id": import_record.id, "status": "processing"}
 
 

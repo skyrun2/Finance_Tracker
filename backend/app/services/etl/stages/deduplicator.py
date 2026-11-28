@@ -23,7 +23,7 @@ async def find_duplicates(
 
 
 def detect_duplicates_in_batch(
-    transactions: list, existing_fingerprints: set[str]
+    transactions: list[Transaction], existing_fingerprints: set[str]
 ) -> tuple[list, list]:
     """Split transactions into new and duplicate."""
     new = []
@@ -33,4 +33,5 @@ def detect_duplicates_in_batch(
             duplicates.append(txn)
         else:
             new.append(txn)
+        
     return new, duplicates

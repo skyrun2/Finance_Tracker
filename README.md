@@ -145,7 +145,7 @@ financa-main/
 
 5. **Start the FastAPI server:**
    ```bash
-   uvicorn app.main:app --reload --port 8000
+   python -m uvicorn app.main:app --reload --port 8000
    ```
    - The API will be available at: `http://localhost:8000`
    - Interactive Swagger API Documentation: `http://localhost:8000/docs`
@@ -190,3 +190,6 @@ financa-main/
 ## 📄 License
 
 This project is licensed under the MIT License — see the repository files for details.
+
+# Finance_Tracker
+Personal finance tracker &amp; automated statement ingestion tool built with Next.js &amp; FastAPI. Currently supports OPay bank statement imports (CSV/XLSX).

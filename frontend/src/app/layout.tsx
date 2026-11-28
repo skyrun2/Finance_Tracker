@@ -1,11 +1,14 @@
 import type { Metadata } from "next"
+import { Inter } from "next/font/google"
 import "./globals.css"
 import { Providers } from "@/components/layout/Providers"
-import { Sidebar } from "@/components/layout/Sidebar"
+import { SidebarNav } from "@/components/shared/sidebar-nav"
+
+const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "finance",
-  description: "Personal finance tracker",
+  title: "Ledger — Personal Finance",
+  description: "Personal finance tracking, analytics, and statement reconciliation",
 }
 
 export default function RootLayout({
@@ -14,11 +17,15 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex font-sans">
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <body className={`${inter.className} min-h-full`}>
         <Providers>
-          <Sidebar />
-          <main className="flex-1 p-8 overflow-auto bg-muted/30">{children}</main>
+          <div className="min-h-screen flex flex-col lg:flex-row">
+            <SidebarNav />
+            <main className="flex-1 px-4 py-6 sm:px-8 max-w-7xl w-full mx-auto">
+              {children}
+            </main>
+          </div>
         </Providers>
       </body>
     </html>
