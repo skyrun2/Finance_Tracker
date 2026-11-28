@@ -1,7 +1,7 @@
 "use client"
 
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend, CartesianGrid } from "recharts"
-import { formatCurrency } from "@/lib/constants"
+import { formatCurrency, naira } from "@/lib/constants"
 import type { MonthlyHistoryPoint } from "@/types"
 
 interface MonthlyHistoryChartProps {
@@ -17,9 +17,9 @@ export function MonthlyHistoryChart({ data, visible = true }: MonthlyHistoryChar
       </div>
     )
   }
-
+  
   const chartData = data.map((d) => ({
-    name: `${d.month.toString().padStart(2, "0")}/${d.year}`,
+    name: `${d.day.toString().padStart(2,"0")}/${d.month.toString().padStart(2, "0")}/${d.year}`,
     Income: d.income,
     Expenses: d.expense,
   }))
@@ -34,14 +34,14 @@ export function MonthlyHistoryChart({ data, visible = true }: MonthlyHistoryChar
             visible
               ? new Intl.NumberFormat("en-US", {
                   style: "currency",
-                  currency: "USD",
+                  currency: "NGN",
                   notation: "compact",
                 }).format(Number(v))
               : ""
           }
         />
         <Tooltip
-          formatter={(value) => (visible ? formatCurrency(Number(value)) : "$ ••••")}
+          formatter={(value) => (visible ? formatCurrency(Number(value)) : ` ${naira} ••••`)}
         />
         <Legend />
         <Bar dataKey="Income" fill="#22c55e" radius={[4, 4, 0, 0]} />

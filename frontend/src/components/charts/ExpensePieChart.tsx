@@ -8,14 +8,16 @@ import {
   Tooltip,
   Legend,
 } from "recharts"
+import { formatCurrency, naira } from "@/lib/constants"
 
-const COLORS = ["#ef4444", "#f97316", "#eab308", "#22c55e", "#06b6d4", "#3b82f6", "#8b5cf6", "#ec4899", "#64748b"]
+const COLORS = ["#1e293b", "#334155", "#475569", "#0f766e", "#1d4ed8", "#b45309", "#be123c", "#6d28d9", "#64748b"]
 
 interface ExpensePieChartProps {
   data: { name: string; total: string }[]
+  visible?: boolean
 }
 
-export function ExpensePieChart({ data }: ExpensePieChartProps) {
+export function ExpensePieChart({ data, visible = true }: ExpensePieChartProps) {
   const chartData = data.map((d) => ({
     name: d.name || "Uncategorized",
     value: parseFloat(d.total),
@@ -46,12 +48,7 @@ export function ExpensePieChart({ data }: ExpensePieChartProps) {
           ))}
         </Pie>
         <Tooltip
-          formatter={(value) =>
-            new Intl.NumberFormat("en-US", {
-              style: "currency",
-              currency: "USD",
-            }).format(Number(value))
-          }
+          formatter={(value) => (visible ? formatCurrency(Number(value)) : `${naira} ••••`)}
         />
         <Legend />
       </PieChart>

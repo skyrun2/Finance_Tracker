@@ -5,7 +5,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { api } from "@/services/api"
 import type { Account } from "@/types"
 import { formatDateTime } from "@/lib/constants"
-import { PageHeader } from "@/components/shared/PageHeader"
+import { PageHeader } from "@/components/shared/page-header"
 import { EmptyState } from "@/components/shared/EmptyState"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -282,7 +282,7 @@ export default function ImportsPage() {
                         {bankAccounts.map((a) => {
 
                           return (
-                            <SelectItem key={a.id} value={a.name}>
+                            <SelectItem key={a.id} value={a.id}>
                               {a.name}
                             </SelectItem>
                           );

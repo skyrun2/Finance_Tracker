@@ -1,11 +1,12 @@
 """Parser factory - selects the right parser for the file."""
 
 from app.services.parsers.base import BaseParser
-from app.services.parsers.generic_parser import GenericParser
+from app.services.parsers.opay_parser import OpayParser
 
 
 _registered_parsers: list[type[BaseParser]] = [
-    GenericParser,  # Must be last (fallback) for now the only BankParser and made almost solely for Opay
+    OpayParser, 
+    # Must be last (fallback) for now the only BankParser and made almost solely for Opay
 ]
 
 
@@ -18,5 +19,5 @@ def get_parser(file_path: str) -> BaseParser:
         parser = cls()
         if parser.can_parse(file_path):
             return parser
-        print(parser)
-    return GenericParser()
+    return OpayParser()
+    

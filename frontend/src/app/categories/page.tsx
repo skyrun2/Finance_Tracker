@@ -1,195 +1,157 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useMemo, useState } from "react"
+import { useRouter } from "next/navigation"
+import { motion } from "motion/react"
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { api } from "@/services/api"
-import type { Category } from "@/types"
-import { CATEGORY_TYPES, COLORS } from "@/lib/constants"
-import { PageHeader } from "@/components/shared/PageHeader"
-import { EmptyState } from "@/components/shared/EmptyState"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-import { Plus, Trash2 } from "lucide-react"
+import type {
+  Category,
+  DashboardSummary,
+  PaginatedResponse,
+  Transaction,
+} from "@/types"
+
+import { PageHeader } from "@/components/shared/page-header"
 import { toast } from "sonner"
 import { Skeleton } from "@/components/ui/skeleton"
+import {
+  CategoryDistributionChart,
+  type CategoryDistributionItem,
+} from "./components/category-distribution-chart"
+import {
+  CategoryExplorer,
+  type ExplorerCategoryItem,
+} from "./components/category-explorer"
+import { CategoriesOverview } from "@/components/sections/categories/CategoriesOverview"
+import { DateRangeValue } from "@/components/shared/date-range-picker"
+import { getCategoryColor, getCategoryType, getDateTimeRange } from "@/lib/utils"
+import { fetchAllPages } from "@/lib/fetchAllPages"
+
+
 
 export default function CategoriesPage() {
-  const queryClient = useQueryClient()
-  const [open, setOpen] = useState(false)
-  const [form, setForm] = useState({ name: "", type: "EXPENSE", color: "#ef4444" })
-  const now = new Date()
-  const month = now.getMonth() + 1
-  const year = now.getFullYear()
+  const router = useRouter()
 
+  
   const { data: categories, isLoading } = useQuery<Category[]>({
-    queryKey: ["categories", month, year],
-    queryFn: () => api.get(`/api/v1/categories?month=${month}&year=${year}`),
+    queryKey: ["categories"],
+    queryFn: () => api.get("/api/v1/categories"),
   })
 
-  const createMutation = useMutation({
-    mutationFn: (body: unknown) => api.post("/api/v1/categories", body),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["categories"] })
-      queryClient.invalidateQueries({ queryKey: ["dashboard"] })
-      toast.success("Category created")
-      setOpen(false)
-      setForm({ name: "", type: "EXPENSE", color: "#ef4444" })
+  const { data: baseSummary } = useQuery<DashboardSummary>({
+    queryKey: ["categories summary"],
+    queryFn: () =>{ 
+      return api.get(`/api/v1/dashboard/summary?get_all=true`)
     },
   })
 
-  const deleteMutation = useMutation({
-    mutationFn: (id: string) => api.delete(`/api/v1/categories/${id}`),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["categories"] })
-      queryClient.invalidateQueries({ queryKey: ["dashboard"] })
-      toast.success("Category deleted")
-    },
+  // Fetch all non-internal transactions to compute accurate per-category transaction counts across full history
+  const { data: allTxnsRes } = useQuery<PaginatedResponse<Transaction>>({
+    queryKey: ["categories txns ranged count"],
+    queryFn: () =>  fetchAllPages<Transaction>((page) => {
+      const params = new URLSearchParams({
+        page: String(page),
+        per_page: "200",
+        uncategorized_only: "false",
+      });
+      return api.get(`/api/v1/transactions?${params}`);
+    }),
   })
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    createMutation.mutate(form)
-  }
+  
+  
+  
+  const countByCategoryId = useMemo(() => {
+    const map = new Map<string, number>()
+    for (const t of allTxnsRes?.data ?? []) {
+      if (!t.category_id) continue
+      map.set(t.category_id, (map.get(t.category_id) ?? 0) + 1)
+    }
+    return map
+  }, [allTxnsRes?.data])
 
-  const incomeCategories = categories?.filter((c) => c.type === "INCOME") ?? []
-  const expenseCategories = categories?.filter((c) => c.type === "EXPENSE") ?? []
+  const explorerItems: ExplorerCategoryItem[] = useMemo(() => {
+    return (categories ?? []).map((cat) => {
+      const catType = getCategoryType(cat.type)
+      const defaultColor = getCategoryColor(catType)
+
+      return {
+        id: cat.id,
+        name: cat.name,
+        type: catType,
+        subcategoryCount: cat.subcategories?.length ?? 0,
+        transactionCount: countByCategoryId.get(cat.id) ?? 0,
+        isSystem: cat.is_system,
+        color: cat.color || defaultColor,
+      }
+    })
+  }, [categories, countByCategoryId])
+
+  const distributionItems: CategoryDistributionItem[] = useMemo(
+    () =>
+      explorerItems.map((c) => ({
+        id: c.id,
+        name: c.name,
+        count: c.transactionCount,
+        type: c.type,
+        color: c.color,
+      })),
+    [explorerItems]
+  )
+
+  const totalCategories = explorerItems.length
+  const totalSubcategories = explorerItems.reduce(
+    (sum, c) => sum + c.subcategoryCount,
+    0
+  )
+  const mostUsed = [...explorerItems].sort(
+    (a, b) => b.transactionCount - a.transactionCount
+  )[0]
+  const uncategorizedCount = baseSummary?.uncategorized_count ?? 0
 
   if (isLoading) {
     return (
-      <div>
-        <PageHeader title="Categories" />
-        <div className="grid gap-4 md:grid-cols-2">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <Skeleton key={i} className="h-16 rounded-xl" />
+      <div className="space-y-6">
+        <PageHeader
+          title="Categories"
+          description="Organize and explore how your financial activity is classified."
+        />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="h-28 rounded-xl" />
           ))}
         </div>
+        <Skeleton className="h-72 rounded-xl" />
       </div>
     )
   }
 
   return (
-    <div>
-      <PageHeader title="Categories" description="Organize your transactions">
-        <Dialog open={open} onOpenChange={setOpen}>
-          <DialogTrigger render={<Button><Plus className="h-4 w-4 mr-2" /> New Category</Button>} />
-          <DialogContent>
-            <DialogHeader><DialogTitle>New Category</DialogTitle></DialogHeader>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="text-sm font-medium">Name</label>
-                <Input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-              </div>
-              <div>
-                <label className="text-sm font-medium">Type</label>
-                <Select value={form.type} onValueChange={(v) => setForm({ ...form, type: v || "EXPENSE" })}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
-                  <SelectContent>
-                    {CATEGORY_TYPES.map((t) => (
-                      <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <label className="text-sm font-medium">Color</label>
-                <div className="flex gap-2 flex-wrap">
-                  {COLORS.map((color) => (
-                    <button
-                      key={color}
-                      type="button"
-                      onClick={() => setForm({ ...form, color })}
-                      className={`w-8 h-8 rounded-full border-2 ${form.color === color ? "border-foreground" : "border-transparent"}`}
-                      style={{ backgroundColor: color }}
-                    />
-                  ))}
-                </div>
-              </div>
-              <Button type="submit" className="w-full" disabled={createMutation.isPending}>
-                {createMutation.isPending ? "Saving..." : "Save"}
-              </Button>
-            </form>
-          </DialogContent>
-        </Dialog>
-      </PageHeader>
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
+      className="space-y-6"
+    >
+      {/* 1. Page Header */}
+      <CategoriesOverview
+        totalCategories={totalCategories} 
+        totalSubcategories={totalSubcategories} 
+        mostUsedCategory={mostUsed}
+        uncategorizedCount={uncategorizedCount}
+      />
+      {/* 3. Category Distribution Chart (Horizontal Bar by Transaction Count) */}
+      <CategoryDistributionChart
+        items={distributionItems}
+        onSelectCategory={(id) => router.push(`/categories/${id}`)}
+      />
 
-      <div className="space-y-8">
-        <div>
-          <h2 className="text-lg font-semibold mb-3 text-green-600">Income</h2>
-          {incomeCategories.length === 0 ? (
-            <EmptyState message="No income categories" />
-          ) : (
-            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-              {incomeCategories.map((cat) => (
-                <Card key={cat.id}>
-                  <CardContent className="flex items-center justify-between p-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-4 h-4 rounded-full" style={{ backgroundColor: cat.color ?? "#ccc" }} />
-                      <div>
-                        <span className="font-medium">{cat.name}</span>
-                        {cat.is_system && <Badge variant="secondary">Default</Badge>}
-                      </div>
-                    </div>
-                    {!cat.is_system && (
-                      <Button variant="ghost" size="icon" onClick={() => deleteMutation.mutate(cat.id)}>
-                        <Trash2 className="h-4 w-4 text-red-500" />
-                      </Button>
-                    )}
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div>
-          <h2 className="text-lg font-semibold mb-3 text-red-600">Expenses</h2>
-          {expenseCategories.length === 0 ? (
-            <EmptyState message="No expense categories" />
-          ) : (
-            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-              {expenseCategories.map((cat) => (
-                <Card key={cat.id}>
-                  <CardContent className="flex items-center justify-between p-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-4 h-4 rounded-full" style={{ backgroundColor: cat.color ?? "#ccc" }} />
-                      <div>
-                        <span className="font-medium">{cat.name}</span>
-                        {cat.is_system && <Badge variant="secondary">Default</Badge>}
-                        {cat.spending > 0 && (
-                          <div className="text-xs text-muted-foreground mt-0.5">
-                            ${cat.spending.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                    {!cat.is_system && (
-                      <Button variant="ghost" size="icon" onClick={() => deleteMutation.mutate(cat.id)}>
-                        <Trash2 className="h-4 w-4 text-red-500" />
-                      </Button>
-                    )}
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
+      {/* 4. Category Explorer */}
+      <CategoryExplorer
+        categories={explorerItems}
+        
+      />
+    </motion.div>
   )
 }

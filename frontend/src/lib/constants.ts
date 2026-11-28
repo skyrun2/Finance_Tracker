@@ -13,6 +13,7 @@ export const CATEGORY_TYPES = [
 export const TRANSACTION_TYPES = [
   { value: "INCOME", label: "Income" },
   { value: "EXPENSE", label: "Expense" },
+  { value: "SAVINGS", label: "Savings" },
   { value: "TRANSFER", label: "Transfer" },
 ] as const
 
@@ -22,17 +23,42 @@ export const COLORS = [
   "#64748b", "#78716c", "#f43f5e", "#a855f7",
 ] as const
 
-export function formatCurrency(value: number): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-  }).format(value)
+export const naira = "\u20A6"
+
+export function formatCurrency(value: number | string | null | undefined): string {
+  const num = Number(value ?? 0)
+  const safe = Number.isFinite(num) ? num : 0
+  const abs = Math.abs(safe)
+  const formatted = new Intl.NumberFormat("en-NG", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(abs)
+  return `${safe < 0 ? "-" : ""}${naira}${formatted}`
+}
+const SHORT_MONTHS = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+]
+
+export function formatDate(date: string | null | undefined): string {
+  if (!date) return "—"
+  const normalized = date.includes("T") ? date : `${date}T00:00:00`
+  const d = new Date(normalized)
+  if (Number.isNaN(d.getTime())) return date
+  const day = String(d.getDate()).padStart(2, "0")
+  const month = SHORT_MONTHS[d.getMonth()]
+  const year = d.getFullYear()
+  return `${day} ${month} ${year}`
 }
 
-export function formatDate(date: string): string {
-  return new Date(date + "T00:00:00").toLocaleDateString("en-US")
-}
-
-export function formatDateTime(date: string): string {
-  return new Date(date).toLocaleString("en-US")
+export function formatDateTime(date: string | null | undefined): string {
+  if (!date) return "—"
+  const d = new Date(date)
+  if (Number.isNaN(d.getTime())) return date
+  const datePart = formatDate(date)
+  const timePart = d.toLocaleTimeString("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+  })
+  return `${datePart}, ${timePart}`
 }
