@@ -1,43 +1,17 @@
 from datetime import date
-from decimal import Decimal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
-from pydantic import BaseModel
-from sqlalchemy import case, func, select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.database import get_db
 from app.models import Account, Category, Investment, Subcategory, Transaction
-
-router = APIRouter(prefix="/api/v1/savings", tags=["savings"])
-
-
-class SavingsBucketCreate(BaseModel):
-    name: str
-    description: str | None = None
-    current_value: float = 0.0
-    invested_value: float = 0.0
-    type: str = "OWEALTH"
+from app.routes.savings.schemas import SavingsBucketCreate, SavingsBucketUpdate
 
 
-class SavingsBucketUpdate(BaseModel):
-    name: str | None = None
-    description: str | None = None
-    current_value: float | None = None
-    invested_value: float | None = None
-    type: str | None = None
+async def build_savings_overview(session: AsyncSession, months: int) -> dict:
+    active_accounts = select(Account.id).where(Account.is_active == True).scalar_subquery()  # noqa: E712
 
-
-@router.get("")
-async def get_savings_overview(
-    months: int = Query(6, ge=1, le=24),
-    db: AsyncSession = Depends(get_db),
-):
-    active_accounts = select(Account.id).where(Account.is_active == True).scalar_subquery()
-
-    # 1. Aggregate real SAVINGS transactions grouped by subcategory (OWealth, SafeBox, Spend & Save, Targets, Fixed)
     bucket_rows = (
-        await db.execute(
+        await session.execute(
             select(
                 func.coalesce(Subcategory.name, "general").label("product"),
                 func.count(Transaction.id).label("tx_count"),
@@ -65,9 +39,8 @@ async def get_savings_overview(
         for row in bucket_rows
     ]
 
-    # 2. Monthly savings activity trend
     monthly_rows = (
-        await db.execute(
+        await session.execute(
             select(
                 func.strftime("%Y", Transaction.transaction_date).label("year"),
                 func.strftime("%m", Transaction.transaction_date).label("month"),
@@ -93,22 +66,24 @@ async def get_savings_overview(
 
     monthly_trend = [
         {
-            "year": int(r.year),
-            "month": int(r.month),
-            "volume": float(r.volume or 0),
-            "count": int(r.count or 0),
+            "year": int(row.year),
+            "month": int(row.month),
+            "volume": float(row.volume or 0),
+            "count": int(row.count or 0),
         }
-        for r in reversed(monthly_rows)
+        for row in reversed(monthly_rows)
     ]
 
-    # 3. Manual / tracked savings buckets (reusing Investment model table)
     manual_buckets = (
-        await db.scalars(select(Investment).where(Investment.is_active == True).order_by(Investment.created_at.desc()))
+        await session.scalars(
+            select(Investment)
+            .where(Investment.is_active == True)  # noqa: E712
+            .order_by(Investment.created_at.desc())
+        )
     ).all()
 
-    # 4. Recent savings transactions
-    recent_txns = (
-        await db.scalars(
+    recent_transactions = (
+        await session.scalars(
             select(Transaction)
             .outerjoin(Category, Transaction.category_id == Category.id)
             .where(
@@ -155,43 +130,49 @@ async def get_savings_overview(
                 "transaction_date": t.transaction_date.isoformat(),
                 "balance": float(t.balance) if t.balance is not None else None,
             }
-            for t in recent_txns
+            for t in recent_transactions
         ],
     }
 
 
-@router.post("/buckets", status_code=status.HTTP_201_CREATED)
-async def create_savings_bucket(body: SavingsBucketCreate, db: AsyncSession = Depends(get_db)):
-    bucket = Investment(
-        name=body.name,
-        description=body.description,
-        current_value=body.current_value,
-        invested_value=body.invested_value,
-        type=body.type,
-    )
-    db.add(bucket)
-    await db.commit()
-    await db.refresh(bucket)
-    return bucket
-
-
-@router.patch("/buckets/{bucket_id}")
-async def update_savings_bucket(bucket_id: str, body: SavingsBucketUpdate, db: AsyncSession = Depends(get_db)):
-    bucket = await db.get(Investment, bucket_id)
+async def fetch_active_savings_bucket(session: AsyncSession, bucket_id: str) -> Investment | None:
+    bucket = await session.get(Investment, bucket_id)
     if not bucket or not bucket.is_active:
-        raise HTTPException(status_code=404, detail="Savings bucket not found")
-    for k, v in body.model_dump(exclude_unset=True).items():
-        setattr(bucket, k, v)
-    bucket.updated_at = date.today()
-    await db.commit()
-    await db.refresh(bucket)
+        return None
     return bucket
 
 
-@router.delete("/buckets/{bucket_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_savings_bucket(bucket_id: str, db: AsyncSession = Depends(get_db)):
-    bucket = await db.get(Investment, bucket_id)
-    if not bucket:
-        raise HTTPException(status_code=404, detail="Savings bucket not found")
+async def fetch_savings_bucket_by_id(session: AsyncSession, bucket_id: str) -> Investment | None:
+    return await session.get(Investment, bucket_id)
+
+
+async def create_savings_bucket_record(
+    session: AsyncSession, payload: SavingsBucketCreate
+) -> Investment:
+    bucket = Investment(
+        name=payload.name,
+        description=payload.description,
+        current_value=payload.current_value,
+        invested_value=payload.invested_value,
+        type=payload.type,
+    )
+    session.add(bucket)
+    await session.commit()
+    await session.refresh(bucket)
+    return bucket
+
+
+async def update_savings_bucket_record(
+    session: AsyncSession, bucket: Investment, payload: SavingsBucketUpdate
+) -> Investment:
+    for key, value in payload.model_dump(exclude_unset=True).items():
+        setattr(bucket, key, value)
+    bucket.updated_at = date.today()
+    await session.commit()
+    await session.refresh(bucket)
+    return bucket
+
+
+async def deactivate_savings_bucket_record(session: AsyncSession, bucket: Investment) -> None:
     bucket.is_active = False
-    await db.commit()
+    await session.commit()

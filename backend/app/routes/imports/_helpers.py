@@ -1,26 +1,27 @@
 import os
 import uuid
-from datetime import datetime
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, Query, status
-from sqlalchemy import select, func
+from fastapi import HTTPException, UploadFile
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.database import get_db
-from app.models import Account, Import, Transaction
-from app.schemas import ClassificationRuleCreate, ClassificationRuleResponse, ImportResponse, ImportDetailResponse
-from app.services.etl.pipeline import compute_checksum, process_import, run_pipeline
-from app.services.pdf_import.pdf_pipeline import process_pdf, build_preview, confirm_import
 from app.core.config import settings
-
-router = APIRouter(prefix="/api/v1/imports", tags=["imports"])
-
+from app.models import Account, Import, Transaction
+from app.services.etl.pipeline import compute_checksum, process_import, run_pipeline
+from app.services.pdf_import.pdf_pipeline import build_preview, confirm_import, process_pdf
 
 ALLOWED_EXTENSIONS = {"csv", "xlsx", "xls", "pdf"}
 
 
-async def _save_upload(file: UploadFile) -> tuple[str, str, bytes]:
+async def fetch_active_account(session: AsyncSession, account_id: str) -> Account | None:
+    account = await session.get(Account, account_id)
+    if not account or not account.is_active:
+        return None
+    return account
+
+
+async def save_uploaded_file(file: UploadFile) -> tuple[str, str, bytes]:
     ext = Path(file.filename).suffix.lower().lstrip(".")
     if ext not in ALLOWED_EXTENSIONS:
         raise HTTPException(
@@ -43,15 +44,15 @@ async def _save_upload(file: UploadFile) -> tuple[str, str, bytes]:
     return unique_name, str(file_path), content
 
 
-async def _check_duplicate_file(db: AsyncSession, checksum: str) -> bool:
-    existing = await db.execute(
+async def has_completed_duplicate_file(session: AsyncSession, checksum: str) -> bool:
+    existing = await session.execute(
         select(Import).where(Import.checksum == checksum, Import.status == "completed")
     )
     return existing.scalar_one_or_none() is not None
 
 
-async def _create_import_record(
-    db: AsyncSession,
+async def create_import_record(
+    session: AsyncSession,
     account_id: str,
     filename: str,
     original_filename: str,
@@ -67,40 +68,36 @@ async def _create_import_record(
         checksum=checksum,
         status="uploaded",
     )
-    db.add(record)
-    await db.commit()
-    await db.refresh(record)
+    session.add(record)
+    await session.commit()
+    await session.refresh(record)
     return record
 
 
-# ─── Bank Statement Import ────────────────────────────────────────────
-
-
-@router.post("/bank-statement", status_code=status.HTTP_202_ACCEPTED)
-async def import_bank_statement(
-    file: UploadFile = File(...),
-    account_id: str = Form(...),
-    db: AsyncSession = Depends(get_db),
-):
-    """Import a bank statement CSV/XLSX file."""
-    account:Account = await db.get(Account, account_id)
-    if not account or not account.is_active:
-        raise HTTPException(status_code=404, detail="Account not found")
-
-    unique_name, file_path, content = await _save_upload(file)
+async def execute_statement_import(
+    session: AsyncSession,
+    file: UploadFile,
+    account_id: str,
+    import_type: str,
+) -> dict:
+    unique_name, file_path, _ = await save_uploaded_file(file)
     checksum = compute_checksum(file_path)
 
-    if await _check_duplicate_file(db, checksum):
+    if await has_completed_duplicate_file(session, checksum):
         os.remove(file_path)
         raise HTTPException(status_code=409, detail="This file has already been imported")
-    file_type = str(file.filename).split(".")[-1]
-    import_record = await _create_import_record(
-        db, account_id, unique_name, file.filename, file_type, checksum, "bank_statement"
+
+    file_type = (
+        str(file.filename).split(".")[-1]
+        if import_type == "bank_statement"
+        else file_path.rsplit(".", 1)[-1]
     )
-    
-    result = await run_pipeline(db, file_path, account_id, import_record.id)
-    await db.refresh(import_record)
-    
+    import_record = await create_import_record(
+        session, account_id, unique_name, file.filename, file_type, checksum, import_type
+    )
+
+    result = await run_pipeline(session, file_path, account_id, import_record.id)
+    await session.refresh(import_record)
 
     return {
         "import_id": import_record.id,
@@ -115,66 +112,13 @@ async def import_bank_statement(
     }
 
 
-# ─── Credit Card Import ──────────────────────────────────────────────
-
-
-@router.post("/credit-card", status_code=status.HTTP_202_ACCEPTED)
-async def import_credit_card(
-    file: UploadFile = File(...),
-    account_id: str = Form(...),
-    db: AsyncSession = Depends(get_db),
-):
-    """Import a credit card invoice (usually from Nubank or similar)."""
-    account = await db.get(Account, account_id)
-    if not account or not account.is_active:
-        raise HTTPException(status_code=404, detail="Account not found")
-
-    if account.type != "CREDIT_CARD":
-        raise HTTPException(status_code=400, detail="Account must be of type CREDIT_CARD")
-
-    unique_name, file_path, content = await _save_upload(file)
-    checksum = compute_checksum(file_path)
-
-    if await _check_duplicate_file(db, checksum):
-        os.remove(file_path)
-        raise HTTPException(status_code=409, detail="This file has already been imported")
-
-    import_record = await _create_import_record(
-        db, account_id, unique_name, file.filename, file_path.rsplit(".", 1)[-1], checksum, "credit_card"
-    )
-
-    result = await run_pipeline(db, file_path, account_id, import_record.id)
-    await db.refresh(import_record)
-
-    return {
-        "import_id": import_record.id,
-        "status": import_record.status,
-        "summary": {
-            "total_parsed": result.total_parsed,
-            "saved": result.saved,
-            "duplicates": result.duplicates,
-            "errors": len(result.errors),
-            "persist_errors": len(result.import_errors),
-        },
-    }
-
-
-# ─── PDF Credit Card Import ─────────────────────────────────────────
-
-
-@router.post("/credit-card/pdf/preview", status_code=status.HTTP_200_OK)
-async def preview_credit_card_pdf(
-    file: UploadFile = File(...),
-    password: str = Form(""),
-    db: AsyncSession = Depends(get_db),
-):
+async def generate_credit_card_pdf_preview(file: UploadFile, password: str) -> dict:
     if not file.filename.lower().endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Only PDF files are accepted")
 
-    ext = "pdf"
     upload_dir = Path(settings.UPLOAD_DIR)
     upload_dir.mkdir(parents=True, exist_ok=True)
-    unique_name = f"{uuid.uuid4()}.{ext}"
+    unique_name = f"{uuid.uuid4()}.pdf"
     file_path = upload_dir / unique_name
 
     content = await file.read()
@@ -186,10 +130,10 @@ async def preview_credit_card_pdf(
 
     try:
         invoice = process_pdf(str(file_path), password=password or None)
-    except Exception as e:
+    except Exception as exc:
         if file_path.exists():
             file_path.unlink()
-        raise HTTPException(status_code=422, detail=f"Error processing PDF: {str(e)}")
+        raise HTTPException(status_code=422, detail=f"Error processing PDF: {str(exc)}") from exc
 
     preview = build_preview(invoice)
 
@@ -210,38 +154,30 @@ async def preview_credit_card_pdf(
     }
 
 
-@router.post("/credit-card/pdf/confirm", status_code=status.HTTP_200_OK)
-async def confirm_credit_card_pdf(
-    file_path: str = Form(...),
-    account_id: str = Form(...),
-    password: str = Form(""),
-    db: AsyncSession = Depends(get_db),
-):
-    account = await db.get(Account, account_id)
-    if not account or not account.is_active:
-        raise HTTPException(status_code=404, detail="Account not found")
-
-    if account.type != "CREDIT_CARD":
-        raise HTTPException(status_code=400, detail="Account must be of type CREDIT_CARD")
-
+async def confirm_credit_card_pdf_import(
+    session: AsyncSession,
+    file_path: str,
+    account_id: str,
+    password: str,
+) -> dict:
     if not Path(file_path).exists():
         raise HTTPException(status_code=404, detail="File not found")
 
     try:
         invoice = process_pdf(file_path, password=password or None)
-    except Exception as e:
-        raise HTTPException(status_code=422, detail=f"Error processing PDF: {str(e)}")
+    except Exception as exc:
+        raise HTTPException(status_code=422, detail=f"Error processing PDF: {str(exc)}") from exc
 
     checksum = compute_checksum(file_path)
-    if await _check_duplicate_file(db, checksum):
+    if await has_completed_duplicate_file(session, checksum):
         raise HTTPException(status_code=409, detail="This file has already been imported")
 
-    import_record = await _create_import_record(
-        db, account_id, Path(file_path).name, "bill.pdf", "pdf", checksum, "credit_card"
+    import_record = await create_import_record(
+        session, account_id, Path(file_path).name, "bill.pdf", "pdf", checksum, "credit_card"
     )
 
     saved, duplicates, errors = await confirm_import(
-        db, invoice, account_id, import_id=import_record.id
+        session, invoice, account_id, import_id=import_record.id
     )
 
     return {
@@ -255,19 +191,11 @@ async def confirm_credit_card_pdf(
     }
 
 
-# ─── Legacy Upload (backward compatible) ────────────────────────────
-
-
-@router.post("/upload", status_code=status.HTTP_202_ACCEPTED)
-async def upload_file(
-    file: UploadFile = File(...),
-    account_id: str = Form(...),
-    db: AsyncSession = Depends(get_db),
-):
-    account = await db.get(Account, account_id)
-    if not account or not account.is_active:
-        raise HTTPException(status_code=404, detail="Account not found")
-
+async def execute_legacy_upload(
+    session: AsyncSession,
+    file: UploadFile,
+    account_id: str,
+) -> dict:
     ext = Path(file.filename).suffix.lower().lstrip(".")
     if ext not in ALLOWED_EXTENSIONS:
         raise HTTPException(status_code=400, detail="Format not supported. Use CSV, XLSX or XLS")
@@ -286,7 +214,7 @@ async def upload_file(
 
     checksum = compute_checksum(str(file_path))
 
-    existing = await db.execute(
+    existing = await session.execute(
         select(Import).where(Import.checksum == checksum, Import.status == "completed")
     )
     if existing.scalar_one_or_none():
@@ -301,26 +229,22 @@ async def upload_file(
         checksum=checksum,
         status="uploaded",
     )
-    db.add(import_record)
-    await db.commit()
-    await db.refresh(import_record)
-    
-    await process_import(import_record.id, str(file_path), ext, account_id, db)
-    
+    session.add(import_record)
+    await session.commit()
+    await session.refresh(import_record)
+
+    await process_import(import_record.id, str(file_path), ext, account_id, session)
+
     return {"import_id": import_record.id, "status": "processing"}
 
 
-# ─── List & Detail ────────────────────────────────────────────────────
-
-
-@router.get("")
-async def list_imports(
-    db: AsyncSession = Depends(get_db),
-    page: int = Query(1, ge=1),
-    per_page: int = Query(20, ge=1, le=100),
-):
-    total = await db.scalar(select(func.count(Import.id)))
-    result = await db.execute(
+async def fetch_paginated_imports(
+    session: AsyncSession,
+    page: int,
+    per_page: int,
+) -> dict:
+    total = await session.scalar(select(func.count(Import.id)))
+    result = await session.execute(
         select(Import)
         .order_by(Import.created_at.desc())
         .offset((page - 1) * per_page)
@@ -328,10 +252,9 @@ async def list_imports(
     )
     imports = result.scalars().all()
 
-    # Attach transaction count per import
     import_ids = [imp.id for imp in imports]
     if import_ids:
-        count_result = await db.execute(
+        count_result = await session.execute(
             select(Transaction.import_id, func.count(Transaction.id).label("count"))
             .where(Transaction.import_id.in_(import_ids))
             .group_by(Transaction.import_id)
@@ -340,9 +263,8 @@ async def list_imports(
     else:
         counts = {}
 
-    data = []
-    for imp in imports:
-        d = {
+    data = [
+        {
             "id": imp.id,
             "account_id": imp.account_id,
             "filename": imp.original_filename,
@@ -356,19 +278,18 @@ async def list_imports(
             "completed_at": imp.completed_at,
             "transaction_count": counts.get(imp.id, 0),
         }
-        data.append(d)
+        for imp in imports
+    ]
 
     return {"data": data, "total": total, "page": page, "per_page": per_page}
 
 
-@router.get("/{import_id}")
-async def get_import(import_id: str, db: AsyncSession = Depends(get_db)):
-    import_record = await db.get(Import, import_id)
+async def fetch_import_detail(session: AsyncSession, import_id: str) -> dict | None:
+    import_record = await session.get(Import, import_id)
     if not import_record:
-        raise HTTPException(status_code=404, detail="Import not found")
+        return None
 
-    # Get transactions from this import
-    txn_result = await db.execute(
+    txn_result = await session.execute(
         select(Transaction).where(Transaction.import_id == import_id)
     )
     transactions = txn_result.scalars().all()

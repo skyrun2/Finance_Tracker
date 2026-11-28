@@ -3,7 +3,14 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.lifespan import lifespan
 from app.core.middleware import log_requests_middleware
-from app.routers import accounts, categories, dashboard, goals, imports, investments, savings, transactions
+from app.routes.accounts import accounts_router
+from app.routes.categories import categories_router
+from app.routes.dashboard import dashboard_router
+from app.routes.goals import goals_router
+from app.routes.imports import imports_router
+from app.routes.investments import investments_router
+from app.routes.savings import savings_router
+from app.routes.transactions import transactions_router
 
 
 def create_app() -> FastAPI:
@@ -27,14 +34,14 @@ def create_app() -> FastAPI:
     )
     app.middleware("http")(log_requests_middleware)
 
-    app.include_router(accounts.router)
-    app.include_router(categories.router)
-    app.include_router(transactions.router)
-    app.include_router(goals.router)
-    app.include_router(imports.router)
-    app.include_router(investments.router)
-    app.include_router(savings.router)
-    app.include_router(dashboard.router)
+    app.include_router(accounts_router)
+    app.include_router(categories_router)
+    app.include_router(transactions_router)
+    app.include_router(goals_router)
+    app.include_router(imports_router)
+    app.include_router(investments_router)
+    app.include_router(savings_router)
+    app.include_router(dashboard_router)
 
     @app.get("/api/health")
     async def health_check():
