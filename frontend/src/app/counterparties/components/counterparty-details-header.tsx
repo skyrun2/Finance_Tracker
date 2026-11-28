@@ -33,15 +33,15 @@ export function CounterpartyDetailsHeader({
       ]}
     >
       <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)]">
-          <Icon className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+          <Icon className="h-3.5 w-3.5 text-primary" />
           {accountType}
         </span>
-        <span className="inline-flex items-center rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] tabular-nums">
+        <span className="inline-flex items-center rounded-full bg-muted border border-border px-3 py-1 text-xs font-medium text-muted-foreground tabular-nums">
           {accountCount} {accountCount === 1 ? "account" : "accounts"}
         </span>
         {primaryIdentifier && (
-          <span className="inline-flex items-center rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)] px-3 py-1 text-xs font-mono text-[var(--text-tertiary)]">
+          <span className="inline-flex items-center rounded-full bg-muted border border-border px-3 py-1 text-xs font-mono text-tertiary-foreground">
             {primaryIdentifier}
           </span>
         )}

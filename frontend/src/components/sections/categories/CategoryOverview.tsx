@@ -46,9 +46,9 @@ export function CategoryOverview({
           anchorDate={latestDate?.slice(0, 10)}
           layoutGroupId="category-details-date-pill"
         />
-        <span className="text-xs font-medium text-[var(--text-secondary)]">
+        <span className="text-xs font-medium text-muted-foreground">
           Selected period:{" "}
-          <span className="text-[var(--text-primary)]">{periodLabel}</span>
+          <span className="text-foreground">{periodLabel}</span>
         </span>
       </div>
       {category?.name !== "Savings" &&

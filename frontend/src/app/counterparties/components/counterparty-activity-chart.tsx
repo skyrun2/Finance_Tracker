@@ -68,19 +68,19 @@ function ActivityTooltip({ active, payload, visible }: any) {
   if (!active || !payload || payload.length === 0) return null
   const pt: ActivityBucket = payload[0].payload
   return (
-    <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] px-3.5 py-2.5 shadow-md text-xs space-y-1.5">
-      <div className="font-semibold text-[var(--text-primary)] border-b border-[var(--border-hairline)] pb-1">
+    <div className="rounded-xl bg-card border border-border px-3.5 py-2.5 shadow-md text-xs space-y-1.5">
+      <div className="font-semibold text-foreground border-b border-border pb-1">
         {pt.label}
       </div>
       <div className="flex items-center justify-between gap-4">
-        <span className="text-[var(--text-secondary)]">Transactions</span>
-        <span className="font-semibold tabular-nums text-[var(--text-primary)]">
+        <span className="text-muted-foreground">Transactions</span>
+        <span className="font-semibold tabular-nums text-foreground">
           {pt.count.toLocaleString()}
         </span>
       </div>
       <div className="flex items-center justify-between gap-4">
-        <span className="text-[var(--text-secondary)]">Total Amount</span>
-        <span className="font-semibold tabular-nums text-[var(--text-primary)]">
+        <span className="text-muted-foreground">Total Amount</span>
+        <span className="font-semibold tabular-nums text-foreground">
           {visible ? formatCurrency(pt.amount) : `${naira} ••••`}
         </span>
       </div>
@@ -200,13 +200,13 @@ export function CounterpartyActivityChart({
   const lineColor = direction === "RECEIVED" ? "#0D9488" : "#17211C"
 
   return (
-    <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] p-5">
+    <div className="rounded-xl bg-card border border-border p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
-          <h2 className="text-base font-semibold text-[var(--text-primary)]">
+          <h2 className="text-base font-semibold text-foreground">
             Counterparty Activity
           </h2>
-          <p className="text-xs text-[var(--text-secondary)]">
+          <p className="text-xs text-muted-foreground">
             Transaction frequency (bars) and monetary volume (line)
           </p>
         </div>
@@ -214,7 +214,7 @@ export function CounterpartyActivityChart({
         <div
           role="group"
           aria-label="Activity direction"
-          className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-1"
+          className="inline-flex items-center gap-1 rounded-xl border border-border bg-muted p-1"
         >
           {(["RECEIVED", "PAID"] as const).map((dir) => {
             const active = direction === dir
@@ -227,8 +227,8 @@ export function CounterpartyActivityChart({
                 className={cn(
                   "relative rounded-lg px-3 py-1 text-xs font-medium transition-colors",
                   active
-                    ? "text-[var(--text-primary)]"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 {active && (
@@ -239,7 +239,7 @@ export function CounterpartyActivityChart({
                         ? { duration: 0 }
                         : { type: "spring", stiffness: 400, damping: 32 }
                     }
-                    className="absolute inset-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] shadow-2xs"
+                    className="absolute inset-0 rounded-lg border border-border bg-card shadow-2xs"
                   />
                 )}
                 <span className="relative z-10">
@@ -252,7 +252,7 @@ export function CounterpartyActivityChart({
       </div>
 
       {buckets.length === 0 ? (
-        <div className="h-72 flex items-center justify-center text-sm text-[var(--text-tertiary)]">
+        <div className="h-72 flex items-center justify-center text-sm text-tertiary-foreground">
           No {direction === "RECEIVED" ? "incoming" : "outgoing"} counterparty activity in this period.
         </div>
       ) : (

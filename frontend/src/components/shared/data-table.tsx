@@ -49,7 +49,7 @@ export function DataTable<T>({
 
   if (rows.length === 0) {
     return (
-      <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] py-12 text-center text-sm text-[var(--text-secondary)]">
+      <div className="rounded-xl bg-card border border-border py-12 text-center text-sm text-muted-foreground">
         {emptyMessage}
       </div>
     )
@@ -59,10 +59,10 @@ export function DataTable<T>({
 
   return (
     <div className="space-y-3">
-      <div className="overflow-x-auto rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)]">
+      <div className="overflow-x-auto rounded-xl bg-card border border-border">
         <table className="w-full text-sm border-collapse">
           <thead>
-            <tr className="bg-[var(--bg-elevated)] border-b border-[var(--border-hairline)] text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+            <tr className="bg-muted border-b border-border text-xs font-medium uppercase tracking-wider text-muted-foreground">
               {columns.map((col) => (
                 <th
                   key={col.key}
@@ -77,14 +77,14 @@ export function DataTable<T>({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--border-hairline)]">
+          <tbody className="divide-y divide-border">
             {rows.map((row) => (
               <tr
                 key={rowKey(row)}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
                 className={cn(
                   "transition-colors",
-                  onRowClick && "cursor-pointer hover:bg-[var(--bg-hover)]"
+                  onRowClick && "cursor-pointer hover:bg-accent"
                 )}
               >
                 {columns.map((col) => (
@@ -106,7 +106,7 @@ export function DataTable<T>({
       </div>
 
       {onPageChange && total !== undefined && (
-        <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+        <div className="flex items-center justify-between text-xs text-muted-foreground">
           <span className="tabular-nums">
             Page {page} of {totalPages} ({total.toLocaleString()} records)
           </span>

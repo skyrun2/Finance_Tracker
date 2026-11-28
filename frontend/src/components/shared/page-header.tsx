@@ -25,19 +25,19 @@ export function PageHeader({
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-2">
       <div className="space-y-1">
         {breadcrumbs && breadcrumbs.length > 0 && (
-          <nav className="flex items-center gap-1.5 text-xs text-[var(--text-tertiary)]">
+          <nav className="flex items-center gap-1.5 text-xs text-tertiary-foreground">
             {breadcrumbs.map((crumb, index) => (
               <span key={crumb.label} className="inline-flex items-center gap-1.5">
                 {index > 0 && <ChevronRight className="h-3.5 w-3.5" />}
                 {crumb.href ? (
                   <Link
                     href={crumb.href}
-                    className="hover:text-[var(--text-primary)] transition-colors"
+                    className="hover:text-foreground transition-colors"
                   >
                     {crumb.label}
                   </Link>
                 ) : (
-                  <span className="text-[var(--text-secondary)] font-medium">
+                  <span className="text-muted-foreground font-medium">
                     {crumb.label}
                   </span>
                 )}
@@ -45,11 +45,11 @@ export function PageHeader({
             ))}
           </nav>
         )}
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
           {title}
         </h1>
         {description && (
-          <p className="text-sm text-[var(--text-secondary)]">{description}</p>
+          <p className="text-sm text-muted-foreground">{description}</p>
         )}
       </div>
       {children && <div className="flex items-center gap-2 shrink-0">{children}</div>}

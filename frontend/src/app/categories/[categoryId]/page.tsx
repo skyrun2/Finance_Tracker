@@ -190,7 +190,7 @@ export default function CategoryDetailPage({
       key: "date",
       header: "Date",
       render: (t) => (
-        <span className="text-xs text-[var(--text-secondary)] whitespace-nowrap">
+        <span className="text-xs text-muted-foreground whitespace-nowrap">
           {formatDateTime(t.transaction_date)}
         </span>
       ),
@@ -199,7 +199,7 @@ export default function CategoryDetailPage({
       key: "description",
       header: "Description",
       render: (t) => (
-        <div className="max-w-xs truncate font-medium text-[var(--text-primary)]">
+        <div className="max-w-xs truncate font-medium text-foreground">
           {t.description}
         </div>
       ),
@@ -212,12 +212,12 @@ export default function CategoryDetailPage({
           <Link
             href={`/counterparties/${t.counterparty_id}`}
             onClick={(e) => e.stopPropagation()}
-            className="text-xs font-medium text-[var(--accent-primary)] hover:underline capitalize"
+            className="text-xs font-medium text-primary hover:underline capitalize"
           >
             {t.counterparty_name}
           </Link>
         ) : (
-          <span className="text-xs text-[var(--text-secondary)] capitalize">
+          <span className="text-xs text-muted-foreground capitalize">
             {t.counterparty_name || "—"}
           </span>
         ),
@@ -226,7 +226,7 @@ export default function CategoryDetailPage({
       key: "subcategory",
       header: "Subcategory",
       render: (t) => (
-        <span className="text-xs text-[var(--text-secondary)] capitalize">
+        <span className="text-xs text-muted-foreground capitalize">
           {t.subcategory_name || "—"}
         </span>
       ),
@@ -235,7 +235,7 @@ export default function CategoryDetailPage({
       key: "bank",
       header: "Bank",
       render: (t) => (
-        <span className="text-xs text-[var(--text-secondary)]">
+        <span className="text-xs text-muted-foreground">
           {t.bank_name || "—"}
         </span>
       ),
@@ -244,7 +244,7 @@ export default function CategoryDetailPage({
       key: "provider",
       header: "Provider",
       render: (t) => (
-        <span className="text-xs text-[var(--text-secondary)]">
+        <span className="text-xs text-muted-foreground">
           {t.provider_name || "—"}
         </span>
       ),
@@ -256,7 +256,7 @@ export default function CategoryDetailPage({
       render: (t) => (
         <span
           className={`font-semibold tabular-nums whitespace-nowrap ${
-            t.type === "EXPENSE" ? "text-[#EA580C]" : "text-[#059669]"
+            t.type === "EXPENSE" ? "text-expense" : "text-income"
           }`}
         >
           {mask(`${t.type === "EXPENSE" ? "-" : "+"}${formatCurrency(t.amount)}`)}

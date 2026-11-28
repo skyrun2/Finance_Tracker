@@ -23,7 +23,7 @@ export function CategoryFinancialSummary({
       key="total-in"
       className={
         categoryType === "INCOME"
-          ? "rounded-xl ring-1 ring-[#059669]/35"
+          ? "rounded-xl ring-1 ring-income/35"
           : undefined
       }
     >
@@ -43,7 +43,7 @@ export function CategoryFinancialSummary({
       key="total-out"
       className={
         categoryType === "EXPENSE"
-          ? "rounded-xl ring-1 ring-[#EA580C]/35"
+          ? "rounded-xl ring-1 ring-expense/35"
           : undefined
       }
     >

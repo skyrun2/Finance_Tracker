@@ -35,12 +35,12 @@ function SubcatTooltip({ active, payload, visible }: any) {
   if (!active || !payload || payload.length === 0) return null
   const item = payload[0].payload
   return (
-    <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] px-3.5 py-2.5 shadow-md text-xs space-y-1">
-      <div className="font-semibold text-[var(--text-primary)]">{item.name}</div>
-      <div className="text-[var(--text-secondary)] tabular-nums">
+    <div className="rounded-xl bg-card border border-border px-3.5 py-2.5 shadow-md text-xs space-y-1">
+      <div className="font-semibold text-foreground">{item.name}</div>
+      <div className="text-muted-foreground tabular-nums">
         {visible ? formatCurrency(item.value) : `${naira} ••••`} ({item.percentage}%)
       </div>
-      <div className="text-[var(--text-tertiary)] tabular-nums">
+      <div className="text-tertiary-foreground tabular-nums">
         {item.count.toLocaleString()} transaction{item.count === 1 ? "" : "s"}
       </div>
     </div>
@@ -95,26 +95,26 @@ export function SubcategoryDistributionChart({
   const totalAmount = slices.reduce((sum, s) => sum + s.value, 0)
 
   return (
-    <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] p-5 flex flex-col justify-between">
+    <div className="rounded-xl bg-card border border-border p-5 flex flex-col justify-between">
       <div className="flex items-start justify-between gap-2 mb-3">
         <div>
-          <h2 className="text-base font-semibold text-[var(--text-primary)]">
+          <h2 className="text-base font-semibold text-foreground">
             Subcategory Distribution
           </h2>
-          <p className="text-xs text-[var(--text-secondary)]">
+          <p className="text-xs text-muted-foreground">
             Share by monetary amount
           </p>
         </div>
 
         {showDirectionToggle && (
-          <div className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-0.5 text-xs">
+          <div className="inline-flex rounded-lg border border-border bg-muted p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setOtherDirection("OUT")}
               className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
                 direction === "OUT"
-                  ? "bg-[var(--bg-card)] text-[var(--text-primary)] shadow-2xs"
-                  : "text-[var(--text-secondary)]"
+                  ? "bg-card text-foreground shadow-2xs"
+                  : "text-muted-foreground"
               }`}
             >
               Out
@@ -124,8 +124,8 @@ export function SubcategoryDistributionChart({
               onClick={() => setOtherDirection("IN")}
               className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
                 direction === "IN"
-                  ? "bg-[var(--bg-card)] text-[var(--text-primary)] shadow-2xs"
-                  : "text-[var(--text-secondary)]"
+                  ? "bg-card text-foreground shadow-2xs"
+                  : "text-muted-foreground"
               }`}
             >
               In
@@ -135,7 +135,7 @@ export function SubcategoryDistributionChart({
       </div>
 
       {slices.length === 0 ? (
-        <div className="h-64 flex items-center justify-center text-sm text-[var(--text-tertiary)]">
+        <div className="h-64 flex items-center justify-center text-sm text-tertiary-foreground">
           No subcategory monetary activity in this period.
         </div>
       ) : (
@@ -175,10 +175,10 @@ export function SubcategoryDistributionChart({
             </ResponsiveContainer>
 
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center px-8">
-              <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-tertiary)]">
+              <span className="text-caption font-medium uppercase tracking-wider text-tertiary-foreground">
                 {direction === "IN" ? "Total In" : "Total Out"}
               </span>
-              <span className="mt-0.5 text-base font-semibold tabular-nums text-[var(--text-primary)] truncate max-w-[130px]">
+              <span className="mt-0.5 text-base font-semibold tabular-nums text-foreground truncate max-w-[130px]">
                 {mask(formatCurrency(totalAmount))}
               </span>
             </div>
@@ -196,8 +196,8 @@ export function SubcategoryDistributionChart({
                   }
                   className={`w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors ${
                     active
-                      ? "bg-[var(--bg-hover)] text-[var(--text-primary)] font-medium"
-                      : "text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]/60"
+                      ? "bg-accent text-foreground font-medium"
+                      : "text-muted-foreground hover:bg-accent/60"
                   }`}
                 >
                   <span className="flex items-center gap-2 min-w-0">
@@ -207,9 +207,9 @@ export function SubcategoryDistributionChart({
                     />
                     <span className="truncate">{s.name}</span>
                   </span>
-                  <span className="tabular-nums shrink-0 text-[var(--text-primary)] font-medium">
+                  <span className="tabular-nums shrink-0 text-foreground font-medium">
                     {mask(formatCurrency(s.value))}{" "}
-                    <span className="text-[var(--text-tertiary)] font-normal">
+                    <span className="text-tertiary-foreground font-normal">
                       ({s.percentage}%)
                     </span>
                   </span>

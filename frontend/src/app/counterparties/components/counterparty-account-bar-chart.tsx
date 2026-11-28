@@ -31,14 +31,14 @@ function AccountBarTooltip({ active, payload, direction, visible }: any) {
   if (!active || !payload || payload.length === 0) return null
   const item = payload[0].payload
   return (
-    <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] px-3.5 py-2.5 shadow-md text-xs space-y-1">
-      <div className="font-semibold text-[var(--text-primary)]">{item.displayName}</div>
-      <div className="font-mono text-[11px] text-[var(--text-tertiary)]">
+    <div className="rounded-xl bg-card border border-border px-3.5 py-2.5 shadow-md text-xs space-y-1">
+      <div className="font-semibold text-foreground">{item.displayName}</div>
+      <div className="font-mono text-caption text-tertiary-foreground">
         {item.identifier}
       </div>
-      <div className="text-[var(--text-secondary)] tabular-nums pt-0.5">
+      <div className="text-muted-foreground tabular-nums pt-0.5">
         {direction === "RECEIVED" ? "Received" : "Paid"}:{" "}
-        <span className="font-semibold text-[var(--text-primary)]">
+        <span className="font-semibold text-foreground">
           {visible ? formatCurrency(item.value) : `${naira} ••••`}
         </span>
       </div>
@@ -73,13 +73,13 @@ export function CounterpartyAccountBarChart({
   const chartHeight = Math.max(220, sortedData.length * 46)
 
   return (
-    <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] p-5 flex flex-col justify-between">
+    <div className="rounded-xl bg-card border border-border p-5 flex flex-col justify-between">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
-          <h2 className="text-base font-semibold text-[var(--text-primary)]">
+          <h2 className="text-base font-semibold text-foreground">
             Account Activity
           </h2>
-          <p className="text-xs text-[var(--text-secondary)]">
+          <p className="text-xs text-muted-foreground">
             Comparison across associated accounts
           </p>
         </div>
@@ -87,7 +87,7 @@ export function CounterpartyAccountBarChart({
         <div
           role="group"
           aria-label="Account bar metric"
-          className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-1"
+          className="inline-flex items-center gap-1 rounded-xl border border-border bg-muted p-1"
         >
           {(["RECEIVED", "PAID"] as const).map((dir) => {
             const active = direction === dir
@@ -100,8 +100,8 @@ export function CounterpartyAccountBarChart({
                 className={cn(
                   "relative rounded-lg px-2.5 py-1 text-xs font-medium transition-colors",
                   active
-                    ? "text-[var(--text-primary)]"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 {active && (
@@ -112,7 +112,7 @@ export function CounterpartyAccountBarChart({
                         ? { duration: 0 }
                         : { type: "spring", stiffness: 400, damping: 32 }
                     }
-                    className="absolute inset-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] shadow-2xs"
+                    className="absolute inset-0 rounded-lg border border-border bg-card shadow-2xs"
                   />
                 )}
                 <span className="relative z-10">
@@ -125,7 +125,7 @@ export function CounterpartyAccountBarChart({
       </div>
 
       {sortedData.length === 0 ? (
-        <div className="h-56 flex items-center justify-center text-sm text-[var(--text-tertiary)]">
+        <div className="h-56 flex items-center justify-center text-sm text-tertiary-foreground">
           No associated account activity in this period.
         </div>
       ) : (

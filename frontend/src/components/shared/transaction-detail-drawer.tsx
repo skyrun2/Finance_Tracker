@@ -24,7 +24,7 @@ function EntityLink({
   return (
     <Link
       href={href}
-      className="text-[var(--accent-primary)] hover:underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] rounded-xs capitalize"
+      className="text-primary hover:underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs capitalize"
     >
       {children}
     </Link>
@@ -165,14 +165,14 @@ export function TransactionDetailDrawer({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-[var(--bg-card)] border-l border-[var(--border-hairline)] shadow-xl flex flex-col"
+            className="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-card border-l border-border shadow-xl flex flex-col"
           >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-hairline)]">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-border">
               <div>
-                <h2 className="text-base font-semibold text-[var(--text-primary)]">
+                <h2 className="text-base font-semibold text-foreground">
                   Transaction Details
                 </h2>
-                <p className="text-xs text-[var(--text-tertiary)]">
+                <p className="text-xs text-tertiary-foreground">
                   Read-only ledger audit
                 </p>
               </div>
@@ -180,22 +180,22 @@ export function TransactionDetailDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close transaction details"
-                className="p-2 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+                className="p-2 rounded-lg text-muted-foreground hover:bg-accent"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="flex-1 overflow-y-auto p-6 space-y-5 text-sm">
-              <div className="rounded-xl bg-[var(--bg-elevated)] p-4 border border-[var(--border-hairline)]">
-                <div className="text-xs text-[var(--text-secondary)]">Amount</div>
+              <div className="rounded-xl bg-muted p-4 border border-border">
+                <div className="text-xs text-muted-foreground">Amount</div>
                 <div
                   className={`mt-1 text-2xl font-semibold tabular-nums ${
                     isSelfTransfer(transaction)
-                      ? "text-[var(--text-secondary)]"
+                      ? "text-muted-foreground"
                       : transaction.type === "EXPENSE"
-                      ? "text-[#EA580C]"
-                      : "text-[#059669]"
+                      ? "text-expense"
+                      : "text-income"
                   }`}
                 >
                   {mask(
@@ -208,21 +208,21 @@ export function TransactionDetailDrawer({
                     }${formatCurrency(transaction.amount)}`
                   )}
                 </div>
-                <div className="mt-1 text-xs text-[var(--text-tertiary)]">
+                <div className="mt-1 text-xs text-tertiary-foreground">
                   {formatDateTime(transaction.transaction_date)}
                 </div>
               </div>
 
-              <dl className="divide-y divide-[var(--border-hairline)] border border-[var(--border-hairline)] rounded-xl">
+              <dl className="divide-y divide-border border border-border rounded-xl">
                 {items.map((item) => (
                   <div
                     key={item.label}
                     className="px-4 py-3 flex items-start justify-between gap-4"
                   >
-                    <dt className="text-xs text-[var(--text-secondary)] shrink-0">
+                    <dt className="text-xs text-muted-foreground shrink-0">
                       {item.label}
                     </dt>
-                    <dd className="text-right font-medium text-[var(--text-primary)] break-words">
+                    <dd className="text-right font-medium text-foreground break-words">
                       {item.value}
                     </dd>
                   </div>

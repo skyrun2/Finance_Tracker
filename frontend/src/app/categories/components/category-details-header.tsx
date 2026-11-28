@@ -12,21 +12,21 @@ interface CategoryDetailsHeaderProps {
 const TYPE_CONFIG = {
   EXPENSE: {
     label: "Expense",
-    badge: "bg-[#EA580C]/10 text-[#EA580C]",
+    badge: "bg-expense/10 text-expense",
     icon: ArrowUpRight,
     description: (name: string) =>
       `Explore your ${name} transactions, spending patterns, and subcategory activity.`,
   },
   INCOME: {
     label: "Income",
-    badge: "bg-[#059669]/10 text-[#059669]",
+    badge: "bg-income/10 text-income",
     icon: ArrowDownLeft,
     description: (name: string) =>
       `Explore your ${name} inflows, earning cadence, and subcategory breakdown.`,
   },
   OTHER: {
     label: "Other",
-    badge: "bg-[var(--bg-elevated)] text-[var(--text-secondary)]",
+    badge: "bg-muted text-muted-foreground",
     icon: Layers,
     description: (name: string) =>
       `Explore your ${name} activity, frequency trends, and subcategory movements.`,
@@ -50,7 +50,7 @@ export function CategoryDetailsHeader({
         { label: name },
       ]}
     >
-      <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-1.5">
+      <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5">
         <span
           className="h-2.5 w-2.5 rounded-full shrink-0"
           style={{

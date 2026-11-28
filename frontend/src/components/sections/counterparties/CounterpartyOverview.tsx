@@ -44,7 +44,7 @@ export function CounterpartyOverview({
         ]}
       >
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] tabular-nums">
+          <span className="inline-flex items-center rounded-full bg-muted border border-border px-3 py-1 text-xs font-medium text-muted-foreground tabular-nums">
             {accountCount} {accountCount === 1 ? "account" : "accounts"}
           </span>
         </div>
@@ -56,9 +56,9 @@ export function CounterpartyOverview({
           onChange={onRangeChange}
           layoutGroupId="counterparty-overview-date-pill"
         />
-        <span className="text-xs font-medium text-[var(--text-secondary)]">
+        <span className="text-xs font-medium text-muted-foreground">
           Selected period:{" "}
-          <span className="text-[var(--text-primary)]">{periodLabel}</span>
+          <span className="text-foreground">{periodLabel}</span>
         </span>
       </div>
 

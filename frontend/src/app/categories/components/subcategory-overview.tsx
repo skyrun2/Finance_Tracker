@@ -23,13 +23,13 @@ export function SubcategoryOverview({
   const totalCount = subcategories.reduce((sum, s) => sum + s.count, 0)
 
   return (
-    <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] overflow-hidden flex flex-col">
-      <div className="px-5 py-4 border-b border-[var(--border-hairline)] flex items-center justify-between gap-2">
+    <div className="rounded-xl bg-card border border-border overflow-hidden flex flex-col">
+      <div className="px-5 py-4 border-b border-border flex items-center justify-between gap-2">
         <div>
-          <h2 className="text-base font-semibold text-[var(--text-primary)]">
+          <h2 className="text-base font-semibold text-foreground">
             Subcategory Overview
           </h2>
-          <p className="text-xs text-[var(--text-secondary)]">
+          <p className="text-xs text-muted-foreground">
             Click a subcategory to filter the transactions below
           </p>
         </div>
@@ -38,7 +38,7 @@ export function SubcategoryOverview({
           <button
             type="button"
             onClick={() => onSelectSubcategory(null)}
-            className="text-xs font-medium text-[var(--accent-primary)] hover:underline"
+            className="text-xs font-medium text-primary hover:underline"
           >
             All Subcategories
           </button>
@@ -48,32 +48,32 @@ export function SubcategoryOverview({
       <div className="overflow-x-auto flex-1">
         <table className="w-full text-sm border-collapse">
           <thead>
-            <tr className="bg-[var(--bg-elevated)] border-b border-[var(--border-hairline)] text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+            <tr className="bg-muted border-b border-border text-xs font-medium uppercase tracking-wider text-muted-foreground">
               <th className="px-4 py-3 text-left font-medium">Subcategory</th>
               <th className="px-4 py-3 text-right font-medium">Total In</th>
               <th className="px-4 py-3 text-right font-medium">Total Out</th>
               <th className="px-4 py-3 text-right font-medium">Transactions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--border-hairline)]">
+          <tbody className="divide-y divide-border">
             <tr
               onClick={() => onSelectSubcategory(null)}
               className={`cursor-pointer transition-colors ${
                 selectedSubcategoryId === null
-                  ? "bg-[var(--bg-hover)] font-medium"
-                  : "hover:bg-[var(--bg-hover)]/60"
+                  ? "bg-accent font-medium"
+                  : "hover:bg-accent/60"
               }`}
             >
-              <td className="px-4 py-3 text-[var(--text-primary)]">
+              <td className="px-4 py-3 text-foreground">
                 All Subcategories
               </td>
-              <td className="px-4 py-3 text-right tabular-nums text-[#059669]">
+              <td className="px-4 py-3 text-right tabular-nums text-income">
                 {mask(formatCurrency(totalIn))}
               </td>
-              <td className="px-4 py-3 text-right tabular-nums text-[#EA580C]">
+              <td className="px-4 py-3 text-right tabular-nums text-expense">
                 {mask(formatCurrency(totalOut))}
               </td>
-              <td className="px-4 py-3 text-right tabular-nums text-[var(--text-secondary)]">
+              <td className="px-4 py-3 text-right tabular-nums text-muted-foreground">
                 {totalCount.toLocaleString()}
               </td>
             </tr>
@@ -93,20 +93,20 @@ export function SubcategoryOverview({
                     selectable ? "cursor-pointer" : ""
                   } ${
                     isSelected
-                      ? "bg-[var(--bg-hover)] font-medium"
-                      : "hover:bg-[var(--bg-hover)]/60"
+                      ? "bg-accent font-medium"
+                      : "hover:bg-accent/60"
                   }`}
                 >
-                  <td className="px-4 py-3 text-[var(--text-primary)] capitalize">
+                  <td className="px-4 py-3 text-foreground capitalize">
                     {sub.name}
                   </td>
-                  <td className="px-4 py-3 text-right tabular-nums text-[#059669]">
+                  <td className="px-4 py-3 text-right tabular-nums text-income">
                     {mask(formatCurrency(sub.totalIn))}
                   </td>
-                  <td className="px-4 py-3 text-right tabular-nums text-[#EA580C]">
+                  <td className="px-4 py-3 text-right tabular-nums text-expense">
                     {mask(formatCurrency(sub.totalOut))}
                   </td>
-                  <td className="px-4 py-3 text-right tabular-nums text-[var(--text-secondary)]">
+                  <td className="px-4 py-3 text-right tabular-nums text-muted-foreground">
                     {sub.count.toLocaleString()}
                   </td>
                 </tr>

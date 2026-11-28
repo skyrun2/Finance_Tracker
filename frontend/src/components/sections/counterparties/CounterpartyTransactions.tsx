@@ -42,10 +42,10 @@ export function CounterpartyTransactions({
     <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold text-[var(--text-primary)]">
+          <h2 className="text-base font-semibold text-foreground">
             Transactions
           </h2>
-          <p className="text-xs text-[var(--text-secondary)]">
+          <p className="text-xs text-muted-foreground">
             Inspect individual transactions with {counterpartyName}
           </p>
         </div>
@@ -53,7 +53,7 @@ export function CounterpartyTransactions({
         <div className="flex items-center gap-2">
           <label
             htmlFor="cp-account-filter"
-            className="text-xs font-medium text-[var(--text-secondary)]"
+            className="text-xs font-medium text-muted-foreground"
           >
             Account:
           </label>
@@ -61,7 +61,7 @@ export function CounterpartyTransactions({
             id="cp-account-filter"
             value={selectedAccountKey ?? ""}
             onChange={(e) => onAccountSelect(e.target.value || null)}
-            className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground focus:border-primary focus:outline-none"
           >
             <option value="">All Accounts</option>
             {associatedAccounts.map((acc) => (

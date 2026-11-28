@@ -46,26 +46,26 @@ export function DashboardChartsSection({
   return (
     <div className="grid gap-6 lg:grid-cols-5">
       {/* Income vs Expenses */}
-      <div className="lg:col-span-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] p-5 flex flex-col justify-between">
+      <div className="lg:col-span-3 rounded-xl bg-card border border-border p-5 flex flex-col justify-between">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h2 className="text-base font-semibold text-[var(--text-primary)]">
+            <h2 className="text-base font-semibold text-foreground">
               Income vs Expenses
             </h2>
-            <p className="text-xs text-[var(--text-secondary)]">
+            <p className="text-xs text-muted-foreground">
               Daily cashflow · {periodSubtitle}
             </p>
           </div>
           <Link
             href="/income-expenses"
-            className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-primary)] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
           >
             More <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
         {trendData.length === 0 ? (
-          <div className="h-72 flex items-center justify-center text-sm text-[var(--text-tertiary)]">
+          <div className="h-72 flex items-center justify-center text-sm text-tertiary-foreground">
             {isLoading
               ? "Loading 30-day cashflow..."
               : "No cashflow activity in this 30-day window"}
@@ -121,19 +121,19 @@ export function DashboardChartsSection({
       </div>
 
       {/* Activity by Category */}
-      <div className="lg:col-span-2 rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] p-5">
+      <div className="lg:col-span-2 rounded-xl bg-card border border-border p-5">
         <div className="flex items-center justify-between mb-3">
           <div>
-            <h2 className="text-base font-semibold text-[var(--text-primary)]">
+            <h2 className="text-base font-semibold text-foreground">
               Activity by Category
             </h2>
-            <p className="text-xs text-[var(--text-secondary)]">
+            <p className="text-xs text-muted-foreground">
               By transaction count · {periodSubtitle}
             </p>
           </div>
           <Link
             href="/categories"
-            className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-primary)] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
           >
             More <ArrowRight className="h-3.5 w-3.5" />
           </Link>

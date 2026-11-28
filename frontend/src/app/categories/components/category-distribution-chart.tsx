@@ -30,9 +30,9 @@ function DistributionTooltip({ active, payload }: any) {
   if (!active || !payload || payload.length === 0) return null
   const item: CategoryDistributionItem = payload[0].payload
   return (
-    <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] px-3.5 py-2.5 shadow-md text-xs space-y-1">
-      <div className="font-semibold text-[var(--text-primary)]">{item.name}</div>
-      <div className="text-[var(--text-secondary)] tabular-nums">
+    <div className="rounded-xl bg-card border border-border px-3.5 py-2.5 shadow-md text-xs space-y-1">
+      <div className="font-semibold text-foreground">{item.name}</div>
+      <div className="text-muted-foreground tabular-nums">
         {item.count.toLocaleString()} transaction{item.count === 1 ? "" : "s"}
       </div>
     </div>
@@ -50,18 +50,18 @@ export function CategoryDistributionChart({
   const chartHeight = Math.max(240, sorted.length * 42)
 
   return (
-    <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] p-5">
+    <div className="rounded-xl bg-card border border-border p-5">
       <div className="mb-4">
-        <h2 className="text-base font-semibold text-[var(--text-primary)]">
+        <h2 className="text-base font-semibold text-foreground">
           Category Distribution
         </h2>
-        <p className="text-xs text-[var(--text-secondary)]">
+        <p className="text-xs text-muted-foreground">
           Transaction count per category across available history
         </p>
       </div>
 
       {sorted.length === 0 ? (
-        <div className="h-52 flex items-center justify-center text-sm text-[var(--text-tertiary)]">
+        <div className="h-52 flex items-center justify-center text-sm text-tertiary-foreground">
           No categorized transaction history available yet
         </div>
       ) : (

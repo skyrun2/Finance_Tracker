@@ -20,22 +20,22 @@ export function ChartTooltip({ active, payload, label }: ChartTooltipProps) {
   if (!active || !payload || payload.length === 0) return null
 
   return (
-    <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] px-3.5 py-2.5 shadow-md text-xs space-y-1.5">
+    <div className="rounded-xl bg-card border border-border px-3.5 py-2.5 shadow-md text-xs space-y-1.5">
       {label && (
-        <div className="font-medium text-[var(--text-primary)] border-b border-[var(--border-hairline)] pb-1">
+        <div className="font-medium text-foreground border-b border-border pb-1">
           {label}
         </div>
       )}
       {payload.map((entry, index) => (
         <div key={index} className="flex items-center justify-between gap-4">
-          <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
+          <span className="inline-flex items-center gap-1.5 text-muted-foreground">
             <span
               className="h-2 w-2 rounded-full shrink-0"
               style={{ backgroundColor: entry.color || "#059669" }}
             />
             {entry.name}
           </span>
-          <span className="font-semibold tabular-nums text-[var(--text-primary)]">
+          <span className="font-semibold tabular-nums text-foreground">
             {visible ? formatCurrency(Number(entry.value ?? 0)) : `${naira} ••••`}
           </span>
         </div>

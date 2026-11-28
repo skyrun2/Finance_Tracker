@@ -81,19 +81,19 @@ export function TransactionsSearchBar({
     <div className="flex flex-col sm:flex-row sm:items-center gap-3">
       {/* 1. Unified Search Input */}
       <div className="relative flex-1">
-        <Search className="h-4 w-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)] pointer-events-none" />
+        <Search className="h-4 w-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-tertiary-foreground pointer-events-none" />
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Search transactions, banks, counterparties, categories..."
           aria-label="Search transactions"
-          className="w-full h-10 rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] pl-10 pr-9 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] transition-colors focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-primary)]/15"
+          className="w-full h-10 rounded-xl bg-card border border-border pl-10 pr-9 text-sm text-foreground placeholder:text-tertiary-foreground transition-colors focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
         />
         {isFetching && !input && (
           <span
             aria-label="Loading results"
-            className="absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full border-2 border-[var(--accent-primary)] border-t-transparent animate-spin"
+            className="absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full border-2 border-primary border-t-transparent animate-spin"
           />
         )}
         {input && (
@@ -104,7 +104,7 @@ export function TransactionsSearchBar({
               onSearchChange("")
             }}
             aria-label="Clear search"
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-[var(--text-tertiary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-tertiary-foreground hover:bg-accent hover:text-foreground transition-colors"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -113,15 +113,15 @@ export function TransactionsSearchBar({
 
       {/* 2. Compact Date Range Selector */}
       <div className="relative shrink-0" ref={popoverRef}>
-        <div className="inline-flex w-full sm:w-auto items-center rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] overflow-hidden">
+        <div className="inline-flex w-full sm:w-auto items-center rounded-xl bg-card border border-border overflow-hidden">
           <button
             type="button"
             onClick={() => setPickerOpen((o) => !o)}
             aria-expanded={pickerOpen}
-            className="flex-1 sm:flex-initial h-10 inline-flex items-center gap-2 px-3.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
+            className="flex-1 sm:flex-initial h-10 inline-flex items-center gap-2 px-3.5 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
           >
-            <Calendar className="h-3.5 w-3.5 text-[var(--text-tertiary)] shrink-0" />
-            <span className={hasRange ? "text-[var(--text-primary)]" : ""}>
+            <Calendar className="h-3.5 w-3.5 text-tertiary-foreground shrink-0" />
+            <span className={hasRange ? "text-foreground" : ""}>
               {dateDisplay}
             </span>
           </button>
@@ -136,7 +136,7 @@ export function TransactionsSearchBar({
                 setPickerOpen(false)
               }}
               aria-label="Clear date range"
-              className="h-10 px-2.5 border-l border-[var(--border-hairline)] text-[var(--text-tertiary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
+              className="h-10 px-2.5 border-l border-border text-tertiary-foreground hover:bg-accent hover:text-foreground transition-colors"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -144,8 +144,8 @@ export function TransactionsSearchBar({
         </div>
 
         {pickerOpen && (
-          <div className="absolute right-0 mt-2 z-30 w-72 rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] p-4 shadow-lg space-y-3">
-            <div className="text-xs font-semibold text-[var(--text-primary)]">
+          <div className="absolute right-0 mt-2 z-30 w-72 rounded-xl bg-card border border-border p-4 shadow-lg space-y-3">
+            <div className="text-xs font-semibold text-foreground">
               Filter by Date Range
             </div>
 
@@ -153,7 +153,7 @@ export function TransactionsSearchBar({
               <div>
                 <label
                   htmlFor="txn-start-date"
-                  className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1"
+                  className="block text-caption font-medium text-muted-foreground mb-1"
                 >
                   Start date
                 </label>
@@ -163,14 +163,14 @@ export function TransactionsSearchBar({
                   value={draftStart}
                   max={draftEnd || undefined}
                   onChange={(e) => applyDraftDates(e.target.value, draftEnd)}
-                  className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                  className="w-full rounded-lg border border-border bg-muted px-2.5 py-1.5 text-xs text-foreground focus:border-primary focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="txn-end-date"
-                  className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1"
+                  className="block text-caption font-medium text-muted-foreground mb-1"
                 >
                   End date
                 </label>
@@ -180,12 +180,12 @@ export function TransactionsSearchBar({
                   value={draftEnd}
                   min={draftStart || undefined}
                   onChange={(e) => applyDraftDates(draftStart, e.target.value)}
-                  className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                  className="w-full rounded-lg border border-border bg-muted px-2.5 py-1.5 text-xs text-foreground focus:border-primary focus:outline-none"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-[var(--border-hairline)]">
+            <div className="flex items-center justify-between pt-2 border-t border-border">
               <button
                 type="button"
                 onClick={() => {
@@ -194,14 +194,14 @@ export function TransactionsSearchBar({
                   onDateRangeChange("", "")
                   setPickerOpen(false)
                 }}
-                className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                className="text-xs text-muted-foreground hover:text-foreground"
               >
                 Clear
               </button>
               <button
                 type="button"
                 onClick={() => setPickerOpen(false)}
-                className="rounded-lg bg-[var(--accent-primary)] px-3 py-1 text-xs font-medium text-white hover:opacity-90"
+                className="rounded-lg bg-primary px-3 py-1 text-xs font-medium text-white hover:opacity-90"
               >
                 Done
               </button>

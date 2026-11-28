@@ -41,9 +41,9 @@ export function DashboardOverviewSection({
       >
         <Link
           href="/accounts"
-          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3.5 py-2 text-sm font-medium text-[var(--text-primary)] shadow-2xs transition-colors hover:bg-[var(--bg-hover)] hover:border-[var(--accent-primary)]/40"
+          className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2 text-sm font-medium text-foreground shadow-2xs transition-colors hover:bg-accent hover:border-primary/40"
         >
-          <Landmark className="h-4 w-4 text-[var(--accent-primary)]" />
+          <Landmark className="h-4 w-4 text-primary" />
           Accounts
         </Link>
       </PageHeader>

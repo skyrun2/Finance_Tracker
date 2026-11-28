@@ -66,19 +66,19 @@ function ActivityTooltip({ active, payload, visible }: any) {
   if (!active || !payload || payload.length === 0) return null
   const pt: ActivityBucket = payload[0].payload
   return (
-    <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] px-3.5 py-2.5 shadow-md text-xs space-y-1.5">
-      <div className="font-semibold text-[var(--text-primary)] border-b border-[var(--border-hairline)] pb-1">
+    <div className="rounded-xl bg-card border border-border px-3.5 py-2.5 shadow-md text-xs space-y-1.5">
+      <div className="font-semibold text-foreground border-b border-border pb-1">
         {pt.label}
       </div>
       <div className="flex items-center justify-between gap-4">
-        <span className="text-[var(--text-secondary)]">Transactions</span>
-        <span className="font-semibold tabular-nums text-[var(--text-primary)]">
+        <span className="text-muted-foreground">Transactions</span>
+        <span className="font-semibold tabular-nums text-foreground">
           {pt.count.toLocaleString()}
         </span>
       </div>
       <div className="flex items-center justify-between gap-4">
-        <span className="text-[var(--text-secondary)]">Total Amount</span>
-        <span className="font-semibold tabular-nums text-[var(--text-primary)]">
+        <span className="text-muted-foreground">Total Amount</span>
+        <span className="font-semibold tabular-nums text-foreground">
           {visible ? formatCurrency(pt.amount) : `${naira} ••••`}
         </span>
       </div>
@@ -198,18 +198,18 @@ export function CategoryActivityChart({
   const lineColor = accentColor === "#059669" ? "#0D9488" : "#17211C"
 
   return (
-    <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] p-5">
+    <div className="rounded-xl bg-card border border-border p-5">
       <div className="mb-4">
-        <h2 className="text-base font-semibold text-[var(--text-primary)]">
+        <h2 className="text-base font-semibold text-foreground">
           Transaction Frequency & Amount
         </h2>
-        <p className="text-xs text-[var(--text-secondary)]">
+        <p className="text-xs text-muted-foreground">
           Transaction count (bars) paired with total monetary volume (line)
         </p>
       </div>
 
       {buckets.length === 0 ? (
-        <div className="h-72 flex items-center justify-center text-sm text-[var(--text-tertiary)]">
+        <div className="h-72 flex items-center justify-center text-sm text-tertiary-foreground">
           No category activity recorded during this period.
         </div>
       ) : (

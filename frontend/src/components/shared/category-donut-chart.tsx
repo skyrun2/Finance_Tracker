@@ -88,7 +88,7 @@ export function CategoryDonutChart({
 
   if (chartItems.length === 0) {
     return (
-      <div className="h-64 flex items-center justify-center text-sm text-[var(--text-tertiary)]">
+      <div className="h-64 flex items-center justify-center text-sm text-tertiary-foreground">
         {emptyMessage}
       </div>
     )
@@ -130,22 +130,22 @@ export function CategoryDonutChart({
         </ResponsiveContainer>
 
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center px-8">
-          <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-tertiary)] truncate max-w-[115px]">
+          <span className="text-caption font-medium uppercase tracking-wider text-tertiary-foreground truncate max-w-[115px]">
             {focusedItem ? focusedItem.name : totalLabel}
           </span>
-          <span className="mt-0.5 text-xl font-semibold tabular-nums text-[var(--text-primary)]">
+          <span className="mt-0.5 text-xl font-semibold tabular-nums text-foreground">
             {focusedItem
               ? focusedItem.count.toLocaleString()
               : totalTransactions.toLocaleString()}
           </span>
-          <span className="text-[11px] text-[var(--text-secondary)]">
+          <span className="text-caption text-muted-foreground">
             {focusedItem ? `${focusedItem.percentage}% share` : "total txns"}
           </span>
         </div>
       </div>
 
       {/* Interactive Category Detail Readout on Hover / Click */}
-      <div className="rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-hairline)] px-3.5 py-2.5 min-h-[62px] flex items-center justify-between gap-3">
+      <div className="rounded-lg bg-muted border border-border px-3.5 py-2.5 min-h-[62px] flex items-center justify-between gap-3">
         {focusedItem ? (
           <>
             <div className="min-w-0">
@@ -154,25 +154,25 @@ export function CategoryDonutChart({
                   className="h-2.5 w-2.5 rounded-full shrink-0"
                   style={{ backgroundColor: focusedItem.color }}
                 />
-                <span className="text-xs font-semibold text-[var(--text-primary)] truncate">
+                <span className="text-xs font-semibold text-foreground truncate">
                   {focusedItem.name}
                 </span>
               </div>
-              <p className="mt-0.5 text-[11px] text-[var(--text-secondary)] tabular-nums">
+              <p className="mt-0.5 text-caption text-muted-foreground tabular-nums">
                 {focusedItem.count.toLocaleString()} transactions ({focusedItem.percentage}%)
               </p>
             </div>
             <div className="text-right text-xs tabular-nums shrink-0 space-y-0.5">
-              <div className="text-[#059669] font-medium">
+              <div className="text-income font-medium">
                 In: {mask(formatCurrency(focusedItem.income))}
               </div>
-              <div className="text-[#EA580C] font-medium">
+              <div className="text-expense font-medium">
                 Out: {mask(formatCurrency(focusedItem.expense))}
               </div>
             </div>
           </>
         ) : (
-          <p className="text-xs text-[var(--text-tertiary)] w-full text-center">
+          <p className="text-xs text-tertiary-foreground w-full text-center">
             Hover or click any slice to inspect transaction count, income & expenses
           </p>
         )}
@@ -194,8 +194,8 @@ export function CategoryDonutChart({
               }}
               className={`flex items-center justify-between gap-2 rounded-md px-2 py-1 text-left text-xs transition-colors ${
                 isSelected
-                  ? "bg-[var(--bg-hover)] text-[var(--text-primary)]"
-                  : "text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+                  ? "bg-accent text-foreground"
+                  : "text-muted-foreground hover:bg-accent"
               }`}
             >
               <span className="flex items-center gap-2 min-w-0">
@@ -205,7 +205,7 @@ export function CategoryDonutChart({
                 />
                 <span className="truncate font-medium">{item.name}</span>
               </span>
-              <span className="tabular-nums text-[var(--text-tertiary)] shrink-0">
+              <span className="tabular-nums text-tertiary-foreground shrink-0">
                 {item.count} ({item.percentage}%)
               </span>
             </button>

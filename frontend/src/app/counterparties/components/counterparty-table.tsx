@@ -39,7 +39,7 @@ export function CounterpartyTable({
       key: "name",
       header: "Name",
       render: (row) => (
-        <span className="font-semibold text-[var(--text-primary)] capitalize">
+        <span className="font-semibold text-foreground capitalize">
           {row.name}
         </span>
       ),
@@ -49,7 +49,7 @@ export function CounterpartyTable({
       header: "Total Received",
       align: "right",
       render: (row) => (
-        <span className="font-semibold tabular-nums text-[#059669]">
+        <span className="font-semibold tabular-nums text-income">
           {mask(formatCurrency(row.totalReceived))}
         </span>
       ),
@@ -59,7 +59,7 @@ export function CounterpartyTable({
       header: "Total Taken",
       align: "right",
       render: (row) => (
-        <span className="font-semibold tabular-nums text-[#EA580C]">
+        <span className="font-semibold tabular-nums text-expense">
           {mask(formatCurrency(row.totalTaken))}
         </span>
       ),

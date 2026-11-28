@@ -71,15 +71,15 @@ export function SidebarNav() {
           className={cn(
             "relative flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
             active
-              ? "text-[var(--accent-primary)]"
-              : "text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+              ? "text-primary"
+              : "text-muted-foreground hover:bg-accent hover:text-foreground"
           )}
         >
           {active && (
             <motion.span
               layoutId="sidebar-active-pill"
               transition={{ type: "spring", stiffness: 380, damping: 32 }}
-              className="absolute inset-0 rounded-lg bg-[var(--bg-hover)] border border-[var(--border-hairline)]"
+              className="absolute inset-0 rounded-lg bg-accent border border-border"
             />
           )}
           <Icon className="h-4 w-4 relative z-10 shrink-0" />
@@ -89,19 +89,19 @@ export function SidebarNav() {
     })
 
   const navContent = (
-    <div className="flex flex-col h-full bg-[var(--bg-sidebar)] border-r border-[var(--border-hairline)]">
-      <div className="px-5 py-5 border-b border-[var(--border-hairline)] flex items-center justify-between">
+    <div className="flex flex-col h-full bg-sidebar border-r border-border">
+      <div className="px-5 py-5 border-b border-border flex items-center justify-between">
         <div>
-          <span className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+          <span className="text-lg font-semibold tracking-tight text-foreground">
             Ledger
           </span>
-          <p className="text-xs text-[var(--text-tertiary)]">Personal Finance</p>
+          <p className="text-xs text-tertiary-foreground">Personal Finance</p>
         </div>
         <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={toggle}
-            className="p-2 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] transition-colors"
+            className="p-2 rounded-lg text-muted-foreground hover:bg-accent transition-colors"
             title={visible ? "Mask amounts" : "Show amounts"}
           >
             {visible ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
@@ -109,7 +109,7 @@ export function SidebarNav() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-2 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] transition-colors"
+            className="p-2 rounded-lg text-muted-foreground hover:bg-accent transition-colors"
             title={dark ? "Switch to light mode" : "Switch to dark mode"}
           >
             {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -120,7 +120,7 @@ export function SidebarNav() {
       <nav className="flex-1 px-3 py-4 space-y-6 overflow-y-auto">
         <div className="space-y-1">{renderLinks(PRIMARY_NAV)}</div>
         <div className="space-y-1">
-          <div className="px-3 pb-1 text-[11px] font-medium uppercase tracking-wider text-[var(--text-tertiary)]">
+          <div className="px-3 pb-1 text-caption font-medium uppercase tracking-wider text-tertiary-foreground">
             Ecosystem
           </div>
           {renderLinks(MODULE_NAV)}
@@ -135,20 +135,20 @@ export function SidebarNav() {
         {navContent}
       </aside>
 
-      <div className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-[var(--bg-sidebar)] border-b border-[var(--border-hairline)]">
-        <span className="font-semibold text-[var(--text-primary)]">Ledger</span>
+      <div className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-sidebar border-b border-border">
+        <span className="font-semibold text-foreground">Ledger</span>
         <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={toggle}
-            className="p-2 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+            className="p-2 rounded-lg text-muted-foreground hover:bg-accent"
           >
             {visible ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
           </button>
           <button
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
-            className="p-2 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+            className="p-2 rounded-lg text-muted-foreground hover:bg-accent"
             aria-label="Toggle navigation"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

@@ -32,7 +32,7 @@ function formatTimeOnly(dateStr: string): string {
 }
 
 const LINK_CLASS =
-  "text-[var(--text-primary)] hover:text-[var(--accent-primary)] hover:underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] rounded-xs transition-colors"
+  "text-foreground hover:text-primary hover:underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs transition-colors"
 
 export function TransactionsList({
   rows,
@@ -55,8 +55,8 @@ export function TransactionsList({
 
   if (isLoading) {
     return (
-      <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] overflow-hidden">
-        <div className="divide-y divide-[var(--border-hairline)]">
+      <div className="rounded-xl bg-card border border-border overflow-hidden">
+        <div className="divide-y divide-border">
           {Array.from({ length: 10 }).map((_, i) => (
             <div key={i} className="px-4 py-3.5 flex items-center gap-4">
               <Skeleton className="h-4 w-24 shrink-0" />
@@ -73,12 +73,12 @@ export function TransactionsList({
 
   if (isError) {
     return (
-      <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] py-12 px-4 flex flex-col items-center justify-center text-center gap-2">
-        <AlertCircle className="h-6 w-6 text-[#EA580C]" />
-        <p className="text-sm font-medium text-[var(--text-primary)]">
+      <div className="rounded-xl bg-card border border-border py-12 px-4 flex flex-col items-center justify-center text-center gap-2">
+        <AlertCircle className="h-6 w-6 text-expense" />
+        <p className="text-sm font-medium text-foreground">
           Unable to load transactions
         </p>
-        <p className="text-xs text-[var(--text-secondary)]">
+        <p className="text-xs text-muted-foreground">
           Please check your connection and try again.
         </p>
       </div>
@@ -87,14 +87,14 @@ export function TransactionsList({
 
   if (rows.length === 0) {
     return (
-      <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] py-10 px-4">
+      <div className="rounded-xl bg-card border border-border py-10 px-4">
         <EmptyState message="No transactions found." />
         {searchQuery.trim() && (
           <div className="mt-1 text-center">
             <button
               type="button"
               onClick={onClearSearch}
-              className="text-xs font-medium text-[var(--accent-primary)] hover:underline"
+              className="text-xs font-medium text-primary hover:underline"
             >
               Clear search or try another term
             </button>
@@ -105,14 +105,14 @@ export function TransactionsList({
   }
 
   return (
-    <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] overflow-hidden">
+    <div className="rounded-xl bg-card border border-border overflow-hidden">
       {/* Desktop & Tablet Table */}
       <div className="hidden sm:block overflow-x-auto">
         <table className="w-full text-sm border-collapse">
           <thead>
-            <tr className="bg-[var(--bg-elevated)] border-b border-[var(--border-hairline)] text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+            <tr className="bg-muted border-b border-border text-xs font-medium uppercase tracking-wider text-muted-foreground">
               <th className="px-4 py-3 text-left font-medium w-32">Date</th>
-              <th className="px-4 py-3 text-left font-medium min-w-[220px]">
+              <th className="px-4 py-3 text-left font-medium min-w-55">
                 Description
               </th>
               <th className="px-4 py-3 text-left font-medium">Counterparty</th>
@@ -126,15 +126,15 @@ export function TransactionsList({
               <th className="px-4 py-3 text-right font-medium w-36">Amount</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--border-hairline)]">
+          <tbody className="divide-y divide-border">
             {rows.map((t) => {
               const selfXfer = isSelfTransfer(t)
               const timeText = formatTimeOnly(t.transaction_date)
               const amountColor = selfXfer
-                ? "text-[var(--text-secondary)]"
+                ? "text-muted-foreground"
                 : t.type === "EXPENSE"
-                ? "text-[#EA580C]"
-                : "text-[#059669]"
+                ? "text-expense"
+                : "text-income"
               const signPrefix =
                 t.type === "EXPENSE" ? "-" : selfXfer ? "" : "+"
 
@@ -142,15 +142,15 @@ export function TransactionsList({
                 <tr
                   key={t.id}
                   onClick={() => onSelectTransaction(t)}
-                  className="cursor-pointer transition-colors hover:bg-[var(--bg-hover)]/70"
+                  className="cursor-pointer transition-colors hover:bg-accent/70"
                 >
                   {/* Date */}
                   <td className="px-4 py-3 align-top whitespace-nowrap">
-                    <div className="text-xs font-medium text-[var(--text-primary)]">
+                    <div className="text-xs font-medium text-foreground">
                       {formatDate(t.transaction_date)}
                     </div>
                     {timeText && (
-                      <div className="text-[11px] text-[var(--text-tertiary)] tabular-nums">
+                      <div className="text-caption text-tertiary-foreground tabular-nums">
                         {timeText}
                       </div>
                     )}
@@ -159,13 +159,13 @@ export function TransactionsList({
                   {/* Description */}
                   <td className="px-4 py-3 align-top max-w-xs lg:max-w-md">
                     <div
-                      className="font-medium text-[var(--text-primary)] truncate"
+                      className="font-medium text-foreground truncate"
                       title={t.description}
                     >
                       {t.description}
                     </div>
                     {t.account_name && (
-                      <div className="text-[11px] text-[var(--text-tertiary)] truncate">
+                      <div className="text-caption text-tertiary-foreground truncate">
                         {t.account_name}
                       </div>
                     )}
@@ -184,14 +184,14 @@ export function TransactionsList({
                         {t.counterparty_name}
                       </Link>
                     ) : (
-                      <span className="text-[var(--text-tertiary)]">—</span>
+                      <span className="text-tertiary-foreground">—</span>
                     )}
                   </td>
 
                   {/* Category & Subcategory */}
                   <td className="px-4 py-3 align-top text-xs">
                     {selfXfer ? (
-                      <span className="text-[var(--text-secondary)]">
+                      <span className="text-muted-foreground">
                         Self-Transfer
                       </span>
                     ) : t.category_id && t.category_name ? (
@@ -210,7 +210,7 @@ export function TransactionsList({
                             <Link
                               href={`/categories/${t.category_id}`}
                               onClick={(e) => e.stopPropagation()}
-                              className="text-[11px] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:underline underline-offset-2 capitalize"
+                              className="text-caption text-muted-foreground hover:text-primary hover:underline underline-offset-2 capitalize"
                             >
                               {t.subcategory_name}
                             </Link>
@@ -218,7 +218,7 @@ export function TransactionsList({
                         )}
                       </div>
                     ) : (
-                      <span className="text-[var(--text-tertiary)]">
+                      <span className="text-tertiary-foreground">
                         {t.category_name || "Uncategorized"}
                       </span>
                     )}
@@ -237,7 +237,7 @@ export function TransactionsList({
                         {t.bank_name}
                       </Link>
                     ) : (
-                      <span className="text-[var(--text-tertiary)]">—</span>
+                      <span className="text-tertiary-foreground">—</span>
                     )}
                   </td>
 
@@ -254,7 +254,7 @@ export function TransactionsList({
                         {t.provider_name}
                       </Link>
                     ) : (
-                      <span className="text-[var(--text-tertiary)]">—</span>
+                      <span className="text-tertiary-foreground">—</span>
                     )}
                   </td>
 
@@ -272,24 +272,24 @@ export function TransactionsList({
       </div>
 
       {/* Mobile Compact Transaction List */}
-      <div className="sm:hidden divide-y divide-[var(--border-hairline)]">
+      <div className="sm:hidden divide-y divide-border">
         {rows.map((t) => {
           const selfXfer = isSelfTransfer(t)
           const amountColor = selfXfer
-            ? "text-[var(--text-secondary)]"
+            ? "text-muted-foreground"
             : t.type === "EXPENSE"
-            ? "text-[#EA580C]"
-            : "text-[#059669]"
+            ? "text-expense"
+            : "text-income"
           const signPrefix = t.type === "EXPENSE" ? "-" : selfXfer ? "" : "+"
 
           return (
             <div
               key={t.id}
               onClick={() => onSelectTransaction(t)}
-              className="px-4 py-3.5 space-y-1.5 cursor-pointer active:bg-[var(--bg-hover)]"
+              className="px-4 py-3.5 space-y-1.5 cursor-pointer active:bg-accent"
             >
               <div className="flex items-start justify-between gap-3">
-                <div className="font-medium text-sm text-[var(--text-primary)] line-clamp-1">
+                <div className="font-medium text-sm text-foreground line-clamp-1">
                   {t.description}
                 </div>
                 <span
@@ -299,7 +299,7 @@ export function TransactionsList({
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                 <span>{formatDate(t.transaction_date)}</span>
                 <div className="flex items-center gap-2 truncate">
                   {t.counterparty_name && (
@@ -317,7 +317,7 @@ export function TransactionsList({
                     <Link
                       href={`/categories/${t.category_id}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="text-[var(--text-tertiary)] hover:text-[var(--accent-primary)] hover:underline"
+                      className="text-tertiary-foreground hover:text-primary hover:underline"
                     >
                       · {t.category_name}
                     </Link>
@@ -330,14 +330,14 @@ export function TransactionsList({
       </div>
 
       {/* Pagination Footer */}
-      <div className="px-4 py-3 border-t border-[var(--border-hairline)] bg-[var(--bg-elevated)]/40 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
+      <div className="px-4 py-3 border-t border-border bg-muted/40 flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground">
         <span className="tabular-nums">
           Showing {startItem.toLocaleString()}–{endItem.toLocaleString()} of{" "}
           {total.toLocaleString()} transaction{total === 1 ? "" : "s"}
         </span>
 
         <div className="flex items-center gap-2">
-          <span className="tabular-nums text-[var(--text-tertiary)]">
+          <span className="tabular-nums text-tertiary-foreground">
             Page {page.toLocaleString()} of {totalPages.toLocaleString()}
           </span>
           <button
@@ -345,7 +345,7 @@ export function TransactionsList({
             disabled={page <= 1}
             onClick={() => onPageChange(page - 1)}
             aria-label="Previous page"
-            className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 font-medium text-[var(--text-primary)] disabled:opacity-40 hover:bg-[var(--bg-hover)] transition-colors"
+            className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-2.5 py-1.5 font-medium text-foreground disabled:opacity-40 hover:bg-accent transition-colors"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
             Previous
@@ -355,7 +355,7 @@ export function TransactionsList({
             disabled={page >= totalPages}
             onClick={() => onPageChange(page + 1)}
             aria-label="Next page"
-            className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 font-medium text-[var(--text-primary)] disabled:opacity-40 hover:bg-[var(--bg-hover)] transition-colors"
+            className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-2.5 py-1.5 font-medium text-foreground disabled:opacity-40 hover:bg-accent transition-colors"
           >
             Next
             <ChevronRight className="h-3.5 w-3.5" />

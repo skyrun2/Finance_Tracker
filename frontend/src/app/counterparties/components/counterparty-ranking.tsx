@@ -43,7 +43,7 @@ export function CounterpartyRanking({
       <div
         role="group"
         aria-label="Counterparty ranking"
-        className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-1"
+        className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-border bg-muted p-1"
       >
         {OPTIONS.map((opt) => {
           const active = value === opt.id
@@ -55,10 +55,10 @@ export function CounterpartyRanking({
               aria-pressed={active}
               onClick={() => onChange(opt.id)}
               className={cn(
-                "relative rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]",
+                "relative rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                 active
-                  ? "text-[var(--text-primary)]"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  ? "text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
               )}
             >
               {active && (
@@ -69,7 +69,7 @@ export function CounterpartyRanking({
                       ? { duration: 0 }
                       : { type: "spring", stiffness: 400, damping: 32 }
                   }
-                  className="absolute inset-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] shadow-2xs"
+                  className="absolute inset-0 rounded-lg border border-border bg-card shadow-2xs"
                 />
               )}
               <span className="relative z-10 inline-flex items-center gap-1.5">
@@ -77,8 +77,8 @@ export function CounterpartyRanking({
                   className={cn(
                     "h-3.5 w-3.5",
                     opt.id === "CONTRIBUTORS"
-                      ? "text-[#059669]"
-                      : "text-[#EA580C]"
+                      ? "text-income"
+                      : "text-expense"
                   )}
                 />
                 {opt.label}
@@ -88,7 +88,7 @@ export function CounterpartyRanking({
         })}
       </div>
 
-      <span className="text-xs text-[var(--text-secondary)]">
+      <span className="text-xs text-muted-foreground">
         {activeOption.hint}
       </span>
     </div>

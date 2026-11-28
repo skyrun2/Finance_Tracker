@@ -12,7 +12,7 @@ const ForwardLink = ({link,text}:ForwardLinkProps)=>{
         <>
             <div className="px-4 py-1 rounded-[.3rem] w-fit h-fit shadow-[0_2px_4px_2px_rgba(0,0,0,0.15)] border-[0.8px]">
                 <Link href={link}>
-                    <p className="text-[0.875rem] font-[600]">{text}</p>
+                    <p className="text-sm font-semibold">{text}</p>
                 </Link>
             </div>    
         </>

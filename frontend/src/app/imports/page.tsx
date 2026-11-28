@@ -437,7 +437,7 @@ export default function ImportsPage() {
                   <TableCell className="font-medium">
                     <div className="flex items-center gap-2">
                       <FileText className="h-4 w-4 text-muted-foreground shrink-0" />
-                      <span className="truncate max-w-[200px]">{imp.filename}</span>
+                      <span className="truncate max-w-50">{imp.filename}</span>
                     </div>
                   </TableCell>
                   <TableCell>
@@ -452,7 +452,7 @@ export default function ImportsPage() {
                       <CheckCircle2 className="h-4 w-4 text-green-500 inline ml-1" />
                     )}
                   </TableCell>
-                  <TableCell className="text-sm text-muted-foreground max-w-[200px] truncate">
+                  <TableCell className="text-sm text-muted-foreground max-w-50 truncate">
                     {imp.summary || "-"}
                   </TableCell>
                   <TableCell className="text-muted-foreground whitespace-nowrap">
@@ -605,7 +605,7 @@ export default function ImportsPage() {
                     {pdfPreview.preview.items.map((item, i) => (
                       <TableRow key={i}>
                         <TableCell className="whitespace-nowrap">{item.transaction_date}</TableCell>
-                        <TableCell className="max-w-[240px] truncate">{item.description}</TableCell>
+                        <TableCell className="max-w-60 truncate">{item.description}</TableCell>
                         <TableCell className="font-mono text-right">${item.amount}</TableCell>
                         <TableCell>{formatInstallment(item)}</TableCell>
                         <TableCell>

@@ -95,24 +95,24 @@ interface DateFieldProps {
 function DateField({ id, label, value, onChange }: DateFieldProps) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="text-xs font-medium text-[var(--text-secondary)]">
+      <label htmlFor={id} className="text-xs font-medium text-muted-foreground">
         {label}
       </label>
       <div className="relative flex items-center">
-        <Calendar className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[var(--text-tertiary)]" />
+        <Calendar className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-tertiary-foreground" />
         <input
           id={id}
           type="date"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] py-1.5 pl-8 pr-8 text-xs text-[var(--text-primary)] transition-colors focus:border-[var(--accent-primary)] focus:outline-none"
+          className="w-full rounded-lg border border-border bg-muted py-1.5 pl-8 pr-8 text-xs text-foreground transition-colors focus:border-primary focus:outline-none"
         />
         {value && (
           <button
             type="button"
             onClick={() => onChange("")}
             aria-label={`Clear ${label.toLowerCase()}`}
-            className="absolute right-1.5 rounded-md p-1 text-[var(--text-tertiary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+            className="absolute right-1.5 rounded-md p-1 text-tertiary-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
             <X className="h-3 w-3" />
           </button>
@@ -176,7 +176,7 @@ export function DateRangePicker({
       <div
         role="group"
         aria-label="Date range"
-        className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-1"
+        className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-border bg-muted p-1"
       >
         {PRESETS.map((p) => {
           const active = value.preset === p.id
@@ -187,10 +187,10 @@ export function DateRangePicker({
               aria-pressed={active}
               onClick={() => selectPreset(p.id)}
               className={cn(
-                "relative rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]",
+                "relative rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                 active
-                  ? "text-[var(--text-primary)]"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  ? "text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
               )}
             >
               {active && (
@@ -201,7 +201,7 @@ export function DateRangePicker({
                       ? { duration: 0 }
                       : { type: "spring", stiffness: 400, damping: 32 }
                   }
-                  className="absolute inset-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] shadow-2xs"
+                  className="absolute inset-0 rounded-lg border border-border bg-card shadow-2xs"
                 />
               )}
               <span className="relative z-10 inline-flex items-center gap-1.5">
@@ -222,7 +222,7 @@ export function DateRangePicker({
             transition={{ duration: reduce ? 0 : 0.2, ease: "easeOut" }}
             className="overflow-hidden"
           >
-            <div className="space-y-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-4">
+            <div className="space-y-3 rounded-xl border border-border bg-card p-4">
               <div className="grid gap-3 sm:grid-cols-2">
                 <DateField id={startId} label="Start Date" value={value.startDate} onChange={changeStart} />
                 <DateField id={endId} label="End Date" value={value.endDate} onChange={changeEnd} />
@@ -231,20 +231,20 @@ export function DateRangePicker({
               <div
                 role="status"
                 aria-live="polite"
-                className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-[var(--border-hairline)] pt-3 text-xs"
+                className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border pt-3 text-xs"
               >
                 {complete ? (
                   <>
-                    <span className="font-medium text-[var(--text-primary)]">
+                    <span className="font-medium text-foreground">
                       {formatLong(value.startDate)} – {formatLong(value.endDate)}
                     </span>
-                    <span className="text-[var(--text-secondary)]">
+                    <span className="text-muted-foreground">
                       {inclusiveDays(value.startDate, value.endDate)} day
                       {inclusiveDays(value.startDate, value.endDate) === 1 ? "" : "s"} · start and end dates included
                     </span>
                   </>
                 ) : (
-                  <span className="text-[var(--text-secondary)]">{missingMessage}</span>
+                  <span className="text-muted-foreground">{missingMessage}</span>
                 )}
               </div>
             </div>

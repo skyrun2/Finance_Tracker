@@ -168,7 +168,7 @@ export default function AccountsPage() {
                 <Card key={account.id}>
                   <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-lg flex items-center gap-2">
-                      <Icon className="h-5 w-5 text-[var(--accent-primary)]" />
+                      <Icon className="h-5 w-5 text-primary" />
                       {account.name}
                     </CardTitle>
                     <Button variant="ghost" size="icon" onClick={() => deleteMutation.mutate(account.id)}>
