@@ -87,3 +87,24 @@ export function buildCategoryDonutData(
 
   return Array.from(map.values()).sort((a, b) => b.count - a.count);
 }
+
+
+export function isTransactionMatchingSearch(
+  t: Transaction,
+  query: string
+): boolean {
+  if (!query) return true
+  const fields = [
+    t.description,
+    t.original_description,
+    t.counterparty_name,
+    t.counterparty_account_id,
+    t.bank_name,
+    t.provider_name,
+    t.category_name,
+    t.subcategory_name,
+    t.account_name,
+    t.external_id,
+  ]
+  return fields.some((field) => field && field.toLowerCase().includes(query))
+}
