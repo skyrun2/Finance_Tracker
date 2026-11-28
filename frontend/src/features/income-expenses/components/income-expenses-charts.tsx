@@ -1,50 +1,52 @@
-import { ChartTooltip } from "@/components/shared/chart-tooltip";
-import { naira } from "@/constants/app-constants"; import { formatCurrency } from "@/utils/format-utils";
-import { CategoryBreakdownItem, TrendPoint } from "@/types";
 import {
-  ResponsiveContainer,
-  BarChart,
   Bar,
+  BarChart,
   CartesianGrid,
+  Legend,
+  ResponsiveContainer,
+  Tooltip,
   XAxis,
   YAxis,
-  Tooltip,
-  Legend,
-} from "recharts";
+} from "recharts"
+import { ChartTooltip } from "@/components/shared/chart-tooltip"
+import type { CategoryBreakdownItem, TrendPoint } from "@/types"
+import { formatCurrency } from "@/utils/format-utils"
 
-
-interface IncExpChartsProps {
-  chartData: TrendPoint[];
-  expenseBreakdown?: CategoryBreakdownItem[] | null;
-  naira: string;
-  visible: boolean;
-  mask: (value: string) => string;
+interface IncomeExpensesChartsProps {
+  chartData: TrendPoint[]
+  expenseBreakdown?: CategoryBreakdownItem[] | null
+  currencySymbol: string
+  isValuesVisible: boolean
+  /** Masks monetary values (privacy toggle) */
+  mask: (value: string) => string
 }
-function Card({
-  children,
-  className = "",
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
+
+interface CardProps {
+  children: React.ReactNode
+  className?: string
+}
+
+function Card({ children, className = "" }: CardProps) {
   return (
     <div
       className={`rounded-xl bg-card border border-border p-5 ${className}`}
     >
       {children}
     </div>
-  );
+  )
 }
 
 function MonthlyIncomeExpensesChart({
   chartData,
-  visible,
-  naira
-}: Pick<IncExpChartsProps, "chartData" | "visible"|"naira">) {
-  const tickStyle = { fontSize: 12, fill: "var(--text-secondary)" };
-  const compact = new Intl.NumberFormat("en-NG", { notation: "compact" });
-  
-  
+  isValuesVisible,
+  currencySymbol,
+}: Pick<
+  IncomeExpensesChartsProps,
+  "chartData" | "isValuesVisible" | "currencySymbol"
+>) {
+  const tickStyle = { fontSize: 12, fill: "var(--text-secondary)" }
+  const compact = new Intl.NumberFormat("en-NG", { notation: "compact" })
+
   return (
     <Card>
       <h2 className="text-base font-semibold text-foreground mb-1">
@@ -60,7 +62,9 @@ function MonthlyIncomeExpensesChart({
           <YAxis
             tick={tickStyle}
             tickFormatter={(v) =>
-              visible ? `${naira}${compact.format(Number(v))}` : ""
+              isValuesVisible
+                ? `${currencySymbol}${compact.format(Number(v))}`
+                : ""
             }
           />
           <Tooltip content={<ChartTooltip />} />
@@ -70,13 +74,13 @@ function MonthlyIncomeExpensesChart({
         </BarChart>
       </ResponsiveContainer>
     </Card>
-  );
+  )
 }
 
 function ExpenseCategoryShare({
   expenseBreakdown,
   mask,
-}: Pick<IncExpChartsProps, "expenseBreakdown" | "mask">) {
+}: Pick<IncomeExpensesChartsProps, "expenseBreakdown" | "mask">) {
   return (
     <Card className="space-y-4">
       <h2 className="text-base font-semibold text-foreground">
@@ -106,19 +110,24 @@ function ExpenseCategoryShare({
         ))}
       </div>
     </Card>
-  );
+  )
 }
 
-export function IncExpCharts({
+export function IncomeExpensesCharts({
   chartData,
   expenseBreakdown,
-  visible,
+  currencySymbol,
+  isValuesVisible,
   mask,
-}: IncExpChartsProps) {
+}: IncomeExpensesChartsProps) {
   return (
     <section className="space-y-4">
-      <MonthlyIncomeExpensesChart chartData={chartData} visible={visible} naira={naira} />
+      <MonthlyIncomeExpensesChart
+        chartData={chartData}
+        isValuesVisible={isValuesVisible}
+        currencySymbol={currencySymbol}
+      />
       <ExpenseCategoryShare expenseBreakdown={expenseBreakdown} mask={mask} />
     </section>
-  );
+  )
 }
