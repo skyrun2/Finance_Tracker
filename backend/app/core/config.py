@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -10,7 +9,7 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "sqlite+aiosqlite:///./finance.db"
 
     UPLOAD_DIR: str = str(
-        Path(__file__).resolve().parent.parent / "uploads"
+        Path(__file__).resolve().parent.parent.parent / "uploads"
     )
     MAX_UPLOAD_SIZE: int = 50 * 1024 * 1024
 

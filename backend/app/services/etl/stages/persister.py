@@ -4,7 +4,7 @@ from typing import Optional
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.lib.logger import logger
+from app.core.logging import logger
 from app.models import Transaction
 from app.services.parsers.base import ParsedTransaction
 

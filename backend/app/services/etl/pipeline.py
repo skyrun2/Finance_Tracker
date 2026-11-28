@@ -13,7 +13,7 @@ from typing import Optional
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.lib.logger import logger
+from app.core.logging import logger
 from app.lib.shared.state import ClassificationDataState
 from app.lib.types import Status_type
 from app.models import Account, Bank, Category, Counterparty, CounterpartyAccount, Import, Provider, Subcategory

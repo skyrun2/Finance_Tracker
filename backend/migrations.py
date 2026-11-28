@@ -8,7 +8,7 @@ import asyncio
 from sqlalchemy import inspect, text
 
 from app.database import engine
-from app.lib.logger import logger
+from app.core.logging import logger
 from app.models import Base
 
 

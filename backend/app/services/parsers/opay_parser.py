@@ -10,7 +10,7 @@ import pandas as pd
 from dateutil import parser as date_parser
 from datetime import datetime
 
-from app.lib.logger import logger
+from app.core.logging import logger
 from app.services.parsers.base import BaseParser, ParseResult, ParsedTransaction
 from app.services.etl.stages.classifier import classify_transaction
 from app.lib.shared.state import ClassificationDataState

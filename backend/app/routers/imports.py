@@ -12,7 +12,7 @@ from app.models import Account, Import, Transaction
 from app.schemas import ClassificationRuleCreate, ClassificationRuleResponse, ImportResponse, ImportDetailResponse
 from app.services.etl.pipeline import compute_checksum, process_import, run_pipeline
 from app.services.pdf_import.pdf_pipeline import process_pdf, build_preview, confirm_import
-from app.config import settings
+from app.core.config import settings
 
 router = APIRouter(prefix="/api/v1/imports", tags=["imports"])
 

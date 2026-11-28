@@ -1,4 +1,4 @@
-from app.lib.logger import logger
+from app.core.logging import logger
 from app.lib.shared.state import ClassificationDataState
 from app.lib.types import Category_hinter, Hint
 from app.services.etl.stages.opay.constants import (

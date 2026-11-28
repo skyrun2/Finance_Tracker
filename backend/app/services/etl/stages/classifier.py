@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from app.lib.logger import logger
+from app.core.logging import logger
 from app.lib.shared.state import ClassificationDataState
 from app.models import Bank, Counterparty, CounterpartyAccount, Provider, Subcategory
 from app.services.etl.stages.opay import classify_opay_transaction
