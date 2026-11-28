@@ -1,10 +1,10 @@
 from datetime import datetime
 from decimal import Decimal
-from typing import Optional
+from typing import Literal, Optional
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
-from app.lib.types import AccountType
+AccountType = Literal["CHECKING", "SAVINGS", "CREDIT_CARD", "INVESTMENT"]
 
 
 class AccountCreate(BaseModel):
@@ -37,4 +37,4 @@ class AccountResponse(BaseModel):
     is_active: bool
     created_at: datetime
 
-    model_config = {"from_attributes": True}
+    model_config = ConfigDict(from_attributes=True)

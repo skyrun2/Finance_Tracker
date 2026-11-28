@@ -1,11 +1,11 @@
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time, timedelta, timezone
 
 from dateutil.relativedelta import relativedelta
 from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import joinedload
 
-from app.lib.shared.db_components import get_last_trans
+from app.services.transaction_metrics import get_last_trans
 from app.models import (
     Account,
     Bank,
@@ -127,14 +127,18 @@ async def fetch_paginated_transactions(
         query = query.where(Transaction.transaction_date >= datetime.combine(start_date, time.min))
     if end_date:
         query = query.where(Transaction.transaction_date <= datetime.combine(end_date, time.max))
-    elif days or months or years:
-        cycle_end = last_txn.transaction_date
-        query = query.where(Transaction.transaction_date <= last_txn.transaction_date)
-        if days:
+    elif days is not None or months is not None or years is not None:
+        cycle_end = (
+            last_txn.transaction_date
+            if last_txn
+            else datetime.now(timezone.utc).replace(tzinfo=None)
+        )
+        query = query.where(Transaction.transaction_date <= cycle_end)
+        if days is not None:
             cycle_start = cycle_end - timedelta(days=days)
-        elif months:
+        elif months is not None:
             cycle_start = cycle_end - relativedelta(months=months)
-        elif years:
+        elif years is not None:
             cycle_start = cycle_end - relativedelta(years=years)
         query = query.where(Transaction.transaction_date >= cycle_start)
     if search:

@@ -2,16 +2,57 @@ import os
 import uuid
 from pathlib import Path
 
-from fastapi import HTTPException, UploadFile
+import anyio
+from fastapi import UploadFile
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
+from app.core.exceptions import (
+    DuplicateImportError,
+    FileTooLargeError,
+    PdfExtractionError,
+    ResourceNotFoundError,
+    UnsupportedFileFormatError,
+)
 from app.models import Account, Import, Transaction
 from app.services.etl.pipeline import compute_checksum, process_import, run_pipeline
 from app.services.pdf_import.pdf_pipeline import build_preview, confirm_import, process_pdf
 
 ALLOWED_EXTENSIONS = {"csv", "xlsx", "xls", "pdf"}
+
+
+def _resolve_upload_path(raw_path: str) -> Path:
+    upload_root = Path(settings.UPLOAD_DIR).resolve()
+    resolved = Path(raw_path).resolve()
+    if not resolved.is_relative_to(upload_root):
+        raise ResourceNotFoundError("File not found")
+    return resolved
+
+
+def _serialize_import_record(
+    record: Import,
+    transaction_count: int,
+    *,
+    include_error_log: bool = False,
+) -> dict:
+    payload = {
+        "id": record.id,
+        "account_id": record.account_id,
+        "filename": record.original_filename,
+        "file_type": record.file_type,
+        "status": record.status,
+        "total_rows": record.total_rows,
+        "processed_rows": record.processed_rows,
+        "error_rows": record.error_rows,
+        "summary": record.summary,
+        "created_at": record.created_at,
+        "completed_at": record.completed_at,
+        "transaction_count": transaction_count,
+    }
+    if include_error_log:
+        payload["error_log"] = record.error_log
+    return payload
 
 
 async def fetch_active_account(session: AsyncSession, account_id: str) -> Account | None:
@@ -21,13 +62,14 @@ async def fetch_active_account(session: AsyncSession, account_id: str) -> Accoun
     return account
 
 
-async def save_uploaded_file(file: UploadFile) -> tuple[str, str, bytes]:
-    ext = Path(file.filename).suffix.lower().lstrip(".")
-    if ext not in ALLOWED_EXTENSIONS:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Format '{ext}' not supported. Use CSV, XLSX, XLS or PDF.",
-        )
+async def save_uploaded_file(
+    file: UploadFile,
+    allowed_extensions: set[str] = ALLOWED_EXTENSIONS,
+) -> tuple[str, str, bytes]:
+    ext = Path(file.filename or "").suffix.lower().lstrip(".")
+    if ext not in allowed_extensions:
+        allowed_label = ", ".join(sorted(e.upper() for e in allowed_extensions))
+        raise UnsupportedFileFormatError(f"Format '{ext}' not supported. Use {allowed_label}.")
 
     upload_dir = Path(settings.UPLOAD_DIR)
     upload_dir.mkdir(parents=True, exist_ok=True)
@@ -36,10 +78,9 @@ async def save_uploaded_file(file: UploadFile) -> tuple[str, str, bytes]:
 
     content = await file.read()
     if len(content) > settings.MAX_UPLOAD_SIZE:
-        raise HTTPException(status_code=400, detail="File too large. Maximum 50MB")
+        raise FileTooLargeError()
 
-    with open(file_path, "wb") as f:
-        f.write(content)
+    await anyio.to_thread.run_sync(file_path.write_bytes, content)
 
     return unique_name, str(file_path), content
 
@@ -85,7 +126,7 @@ async def execute_statement_import(
 
     if await has_completed_duplicate_file(session, checksum):
         os.remove(file_path)
-        raise HTTPException(status_code=409, detail="This file has already been imported")
+        raise DuplicateImportError()
 
     file_type = (
         str(file.filename).split(".")[-1]
@@ -93,7 +134,7 @@ async def execute_statement_import(
         else file_path.rsplit(".", 1)[-1]
     )
     import_record = await create_import_record(
-        session, account_id, unique_name, file.filename, file_type, checksum, import_type
+        session, account_id, unique_name, file.filename or unique_name, file_type, checksum, import_type
     )
 
     result = await run_pipeline(session, file_path, account_id, import_record.id)
@@ -113,27 +154,17 @@ async def execute_statement_import(
 
 
 async def generate_credit_card_pdf_preview(file: UploadFile, password: str) -> dict:
-    if not file.filename.lower().endswith(".pdf"):
-        raise HTTPException(status_code=400, detail="Only PDF files are accepted")
-
-    upload_dir = Path(settings.UPLOAD_DIR)
-    upload_dir.mkdir(parents=True, exist_ok=True)
-    unique_name = f"{uuid.uuid4()}.pdf"
-    file_path = upload_dir / unique_name
-
-    content = await file.read()
-    if len(content) > settings.MAX_UPLOAD_SIZE:
-        raise HTTPException(status_code=400, detail="File too large. Maximum 50MB")
-
-    with open(file_path, "wb") as f:
-        f.write(content)
+    _, file_path_str, _ = await save_uploaded_file(file, allowed_extensions={"pdf"})
+    file_path = Path(file_path_str)
 
     try:
-        invoice = process_pdf(str(file_path), password=password or None)
+        invoice = await anyio.to_thread.run_sync(
+            lambda: process_pdf(str(file_path), password=password or None)
+        )
     except Exception as exc:
         if file_path.exists():
             file_path.unlink()
-        raise HTTPException(status_code=422, detail=f"Error processing PDF: {str(exc)}") from exc
+        raise PdfExtractionError(f"Error processing PDF: {exc}") from exc
 
     preview = build_preview(invoice)
 
@@ -160,20 +191,23 @@ async def confirm_credit_card_pdf_import(
     account_id: str,
     password: str,
 ) -> dict:
-    if not Path(file_path).exists():
-        raise HTTPException(status_code=404, detail="File not found")
+    resolved_path = _resolve_upload_path(file_path)
+    if not resolved_path.exists():
+        raise ResourceNotFoundError("File not found")
 
     try:
-        invoice = process_pdf(file_path, password=password or None)
+        invoice = await anyio.to_thread.run_sync(
+            lambda: process_pdf(str(resolved_path), password=password or None)
+        )
     except Exception as exc:
-        raise HTTPException(status_code=422, detail=f"Error processing PDF: {str(exc)}") from exc
+        raise PdfExtractionError(f"Error processing PDF: {exc}") from exc
 
-    checksum = compute_checksum(file_path)
+    checksum = compute_checksum(str(resolved_path))
     if await has_completed_duplicate_file(session, checksum):
-        raise HTTPException(status_code=409, detail="This file has already been imported")
+        raise DuplicateImportError()
 
     import_record = await create_import_record(
-        session, account_id, Path(file_path).name, "bill.pdf", "pdf", checksum, "credit_card"
+        session, account_id, resolved_path.name, "bill.pdf", "pdf", checksum, "credit_card"
     )
 
     saved, duplicates, errors = await confirm_import(
@@ -196,44 +230,19 @@ async def execute_legacy_upload(
     file: UploadFile,
     account_id: str,
 ) -> dict:
-    ext = Path(file.filename).suffix.lower().lstrip(".")
-    if ext not in ALLOWED_EXTENSIONS:
-        raise HTTPException(status_code=400, detail="Format not supported. Use CSV, XLSX or XLS")
+    unique_name, file_path, _ = await save_uploaded_file(file)
+    ext = Path(unique_name).suffix.lstrip(".")
+    checksum = compute_checksum(file_path)
 
-    upload_dir = Path(settings.UPLOAD_DIR)
-    upload_dir.mkdir(parents=True, exist_ok=True)
-    unique_name = f"{uuid.uuid4()}.{ext}"
-    file_path = upload_dir / unique_name
-
-    content = await file.read()
-    if len(content) > settings.MAX_UPLOAD_SIZE:
-        raise HTTPException(status_code=400, detail="File too large. Maximum 50MB")
-
-    with open(file_path, "wb") as f:
-        f.write(content)
-
-    checksum = compute_checksum(str(file_path))
-
-    existing = await session.execute(
-        select(Import).where(Import.checksum == checksum, Import.status == "completed")
-    )
-    if existing.scalar_one_or_none():
+    if await has_completed_duplicate_file(session, checksum):
         os.remove(file_path)
-        raise HTTPException(status_code=409, detail="This file has already been imported")
+        raise DuplicateImportError()
 
-    import_record = Import(
-        account_id=account_id,
-        filename=unique_name,
-        original_filename=file.filename,
-        file_type=ext,
-        checksum=checksum,
-        status="uploaded",
+    import_record = await create_import_record(
+        session, account_id, unique_name, file.filename or unique_name, ext, checksum
     )
-    session.add(import_record)
-    await session.commit()
-    await session.refresh(import_record)
 
-    await process_import(import_record.id, str(file_path), ext, account_id, session)
+    await process_import(import_record.id, file_path, ext, account_id, session)
 
     return {"import_id": import_record.id, "status": "processing"}
 
@@ -263,23 +272,7 @@ async def fetch_paginated_imports(
     else:
         counts = {}
 
-    data = [
-        {
-            "id": imp.id,
-            "account_id": imp.account_id,
-            "filename": imp.original_filename,
-            "file_type": imp.file_type,
-            "status": imp.status,
-            "total_rows": imp.total_rows,
-            "processed_rows": imp.processed_rows,
-            "error_rows": imp.error_rows,
-            "summary": imp.summary,
-            "created_at": imp.created_at,
-            "completed_at": imp.completed_at,
-            "transaction_count": counts.get(imp.id, 0),
-        }
-        for imp in imports
-    ]
+    data = [_serialize_import_record(imp, counts.get(imp.id, 0)) for imp in imports]
 
     return {"data": data, "total": total, "page": page, "per_page": per_page}
 
@@ -289,23 +282,11 @@ async def fetch_import_detail(session: AsyncSession, import_id: str) -> dict | N
     if not import_record:
         return None
 
-    txn_result = await session.execute(
-        select(Transaction).where(Transaction.import_id == import_id)
+    txn_count = (
+        await session.scalar(
+            select(func.count(Transaction.id)).where(Transaction.import_id == import_id)
+        )
+        or 0
     )
-    transactions = txn_result.scalars().all()
 
-    return {
-        "id": import_record.id,
-        "account_id": import_record.account_id,
-        "filename": import_record.original_filename,
-        "file_type": import_record.file_type,
-        "status": import_record.status,
-        "total_rows": import_record.total_rows,
-        "processed_rows": import_record.processed_rows,
-        "error_rows": import_record.error_rows,
-        "error_log": import_record.error_log,
-        "summary": import_record.summary,
-        "created_at": import_record.created_at,
-        "completed_at": import_record.completed_at,
-        "transaction_count": len(transactions),
-    }
+    return _serialize_import_record(import_record, txn_count, include_error_log=True)

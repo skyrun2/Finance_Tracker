@@ -1,10 +1,11 @@
 from datetime import date, datetime
 from decimal import Decimal
-from typing import Optional
+from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict
 
-from app.lib.types import TransactionStatus, TransactionType
+TransactionType = Literal["INCOME", "EXPENSE", "SAVINGS"]
+TransactionStatus = Literal["PENDING", "CLEARED", "FAILED", "REVERSED"]
 
 
 class TransactionCreate(BaseModel):
