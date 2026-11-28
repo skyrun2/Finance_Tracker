@@ -47,7 +47,7 @@ export default function CounterpartiesPage() {
     })
 
   // Fetch non-internal transactions across history to compute accurate received, taken, and account identifiers per counterparty
-  const { data: txnsRes, isLoading: txnsLoading } = useQuery<
+  const { data: transactionsResponse, isLoading: transactionsLoading } = useQuery<
     PaginatedResponse<Transaction>
   >({
     queryKey: ["counterparties-all-txns"],
@@ -79,7 +79,7 @@ export default function CounterpartiesPage() {
       })
     }
 
-    for (const t of txnsRes?.data ?? []) {
+    for (const t of transactionsResponse?.data ?? []) {
       if (t.is_internal || isSelfTransfer(t)) continue
       if (!t.counterparty_name && !t.counterparty_id) continue
 
@@ -111,7 +111,7 @@ export default function CounterpartiesPage() {
       ...rest,
       identifiers: Array.from(idSet),
     }))
-  }, [options?.counterparties, txnsRes?.data])
+  }, [options?.counterparties, transactionsResponse?.data])
 
   const { totalReceivedAll, totalPaidAll } = useMemo(() => {
     let received = 0
@@ -182,7 +182,7 @@ export default function CounterpartiesPage() {
       {/* 5 & 6. Counterparty Table + Pagination */}
       <CounterpartyTable
         rows={paginatedRows}
-        isLoading={optionsLoading || txnsLoading}
+        isLoading={optionsLoading || transactionsLoading}
         page={page}
         perPage={perPage}
         total={filteredAndSorted.length}

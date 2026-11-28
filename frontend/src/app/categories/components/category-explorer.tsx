@@ -65,23 +65,23 @@ export function CategoryExplorer({
         <EmptyState message="No categories configured yet" />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {categories.map((cat, idx) => {
-            const meta = TYPE_META[cat.type] ?? TYPE_META.OTHER
+          {categories.map((category, index) => {
+            const meta = TYPE_META[category.type] ?? TYPE_META.OTHER
             const Icon = meta.icon
             return (
               <motion.div
-                key={cat.id}
+                key={category.id}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
                   duration: 0.2,
-                  delay: Math.min(idx * 0.03, 0.24),
+                  delay: Math.min(index * 0.03, 0.24),
                   ease: "easeOut",
                 }}
                 className="group relative rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] transition-all hover:bg-[var(--bg-hover)]/60 hover:border-[var(--accent-primary)]/40"
               >
                 <Link
-                  href={`/categories/${cat.id}`}
+                  href={`/categories/${category.id}`}
                   className="block p-5 space-y-4"
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -99,22 +99,22 @@ export function CategoryExplorer({
                     <div className="flex items-center gap-2">
                       <span
                         className="h-2.5 w-2.5 rounded-full shrink-0"
-                        style={{ backgroundColor: cat.color }}
+                        style={{ backgroundColor: category.color }}
                       />
                       <h3 className="text-base font-semibold text-[var(--text-primary)] truncate group-hover:text-[var(--accent-primary)] transition-colors">
-                        {cat.name}
+                        {category.name}
                       </h3>
                     </div>
                     <p className="text-xs text-[var(--text-tertiary)] flex items-center gap-1.5">
                       <Tag className="h-3 w-3" />
-                      {cat.subcategoryCount}{" "}
-                      {cat.subcategoryCount === 1 ? "subcategory" : "subcategories"}
+                      {category.subcategoryCount}{" "}
+                      {category.subcategoryCount === 1 ? "subcategory" : "subcategories"}
                     </p>
                   </div>
 
                   <div className="pt-3 border-t border-[var(--border-hairline)] flex items-baseline justify-between">
                     <span className="text-xl font-semibold tabular-nums text-[var(--text-primary)]">
-                      {cat.transactionCount.toLocaleString()}
+                      {category.transactionCount.toLocaleString()}
                     </span>
                     <span className="text-xs text-[var(--text-secondary)]">
                       Transactions
@@ -122,16 +122,16 @@ export function CategoryExplorer({
                   </div>
                 </Link>
 
-                {!cat.isSystem && onDelete && (
+                {!category.isSystem && onDelete && (
                   <Button
                     type="button"
                     variant="ghost"
                     size="icon"
-                    aria-label={`Delete ${cat.name}`}
+                    aria-label={`Delete ${category.name}`}
                     onClick={(e) => {
                       e.preventDefault()
                       e.stopPropagation()
-                      onDelete(cat.id)
+                      onDelete(category.id)
                     }}
                     className="absolute top-3.5 right-3.5 h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity"
                   >

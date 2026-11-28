@@ -47,7 +47,7 @@ export default function CategoriesPage() {
   })
 
   // Fetch all non-internal transactions to compute accurate per-category transaction counts across full history
-  const { data: allTxnsRes } = useQuery<PaginatedResponse<Transaction>>({
+  const { data: allTransactionsResponse } = useQuery<PaginatedResponse<Transaction>>({
     queryKey: ["categories txns ranged count"],
     queryFn: () =>  fetchAllPages<Transaction>((page) => {
       const params = new URLSearchParams({
@@ -64,26 +64,26 @@ export default function CategoriesPage() {
   
   const countByCategoryId = useMemo(() => {
     const map = new Map<string, number>()
-    for (const t of allTxnsRes?.data ?? []) {
+    for (const t of allTransactionsResponse?.data ?? []) {
       if (!t.category_id) continue
       map.set(t.category_id, (map.get(t.category_id) ?? 0) + 1)
     }
     return map
-  }, [allTxnsRes?.data])
+  }, [allTransactionsResponse?.data])
 
   const explorerItems: ExplorerCategoryItem[] = useMemo(() => {
-    return (categories ?? []).map((cat) => {
-      const catType = getCategoryType(cat.type)
-      const defaultColor = getCategoryColor(catType)
+    return (categories ?? []).map((category) => {
+      const categoryType = getCategoryType(category.type)
+      const defaultColor = getCategoryColor(categoryType)
 
       return {
-        id: cat.id,
-        name: cat.name,
-        type: catType,
-        subcategoryCount: cat.subcategories?.length ?? 0,
-        transactionCount: countByCategoryId.get(cat.id) ?? 0,
-        isSystem: cat.is_system,
-        color: cat.color || defaultColor,
+        id: category.id,
+        name: category.name,
+        type: categoryType,
+        subcategoryCount: category.subcategories?.length ?? 0,
+        transactionCount: countByCategoryId.get(category.id) ?? 0,
+        isSystem: category.is_system,
+        color: category.color || defaultColor,
       }
     })
   }, [categories, countByCategoryId])

@@ -61,7 +61,7 @@ export default function CounterpartyDetailPage({
     null
   )
   const [page, setPage] = useState(1)
-  const [selectedTxn, setSelectedTxn] = useState<Transaction | null>(null)
+  const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(null)
 
   const { data: options } = useQuery<TransactionFilterOptions>({
     queryKey: ["transaction-filter-options"],
@@ -108,7 +108,7 @@ export default function CounterpartyDetailPage({
     
   },[allHistoryRes])
 
-  const allExternalTxns = useMemo(
+  const allExternalTransactions = useMemo(
     () =>
       (allHistoryRes?.data ?? []).filter(
         (t) => !t.is_internal && !isSelfTransfer(t)
@@ -119,13 +119,13 @@ export default function CounterpartyDetailPage({
   // Filter transactions by the shared date range
   const rangedTransactions = useMemo(() => {
     if (!rangeReady) return []
-    return allExternalTxns.filter((t) => {
+    return allExternalTransactions.filter((t) => {
       const day = t.transaction_date.slice(0, 10)
       if (range.startDate && day < range.startDate) return false
       if (range.endDate && day > range.endDate) return false
       return true
     })
-  }, [allExternalTxns, range.startDate, range.endDate, rangeReady])
+  }, [allExternalTransactions, range.startDate, range.endDate, rangeReady])
 
   const { totalReceived, totalPaid } = useMemo(() => {
     let rec = 0
@@ -141,7 +141,7 @@ export default function CounterpartyDetailPage({
   const associatedAccounts: CounterpartyAccountStat[] = useMemo(() => {
     const map = new Map<string, CounterpartyAccountStat>()
     
-    for (const t of allExternalTxns) {
+    for (const t of allExternalTransactions) {
       const key = resolveAccountKey(t)
       if (!map.has(key)) {
         const label = t.bank_name || t.provider_name || "Primary Account"
@@ -169,7 +169,7 @@ export default function CounterpartyDetailPage({
     return Array.from(map.values()).sort(
       (a, b) => b.totalReceived + b.totalPaid - (a.totalReceived + a.totalPaid)
     )
-  }, [allExternalTxns, rangedTransactions, counterpartyName])
+  }, [allExternalTransactions, rangedTransactions, counterpartyName])
 
   const filteredTransactions = useMemo(() => {
     if (!selectedAccountKey) return rangedTransactions
@@ -316,12 +316,12 @@ export default function CounterpartyDetailPage({
         page={page}
         perPage={perPage}
         onPageChange={setPage}
-        onRowClick={(t) => setSelectedTxn(t)}
+        onRowClick={(t) => setSelectedTransaction(t)}
 
       />
       <TransactionDetailDrawer
-        transaction={selectedTxn}
-        onClose={() => setSelectedTxn(null)}
+        transaction={selectedTransaction}
+        onClose={() => setSelectedTransaction(null)}
       />
     </motion.div>
   )

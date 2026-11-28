@@ -60,7 +60,7 @@ function toDateKey(d: Date): string {
  * self-transfers are excluded.
  */
 export function buildTrendData(
-  txns: readonly Transaction[],
+  transactions: readonly Transaction[],
   rollingWindow: RollingWindow
 ): TrendPoint[] {
   const byDay = new Map<string, { Income: number; Expenses: number }>();
@@ -72,7 +72,7 @@ export function buildTrendData(
     cursor.setDate(cursor.getDate() + 1);
   }
 
-  for (const t of txns) {
+  for (const t of transactions) {
     if (t.is_internal || isSelfTransfer(t)) continue;
 
     const bucket = byDay.get(t.transaction_date.slice(0, 10));
@@ -90,11 +90,11 @@ export function buildTrendData(
 }
 
 export function buildCategoryDonutData(
-  txns: readonly Transaction[]
+  transactions: readonly Transaction[]
 ): CategoryDonutDatum[] {
   const map = new Map<string, CategoryDonutDatum>();
 
-  for (const t of txns) {
+  for (const t of transactions) {
     if (t.is_internal || isSelfTransfer(t)) continue;
     if (t.type !== "INCOME" && t.type !== "EXPENSE") continue;
 
@@ -161,8 +161,8 @@ export function getDateDifference(startDate: string, endDate: string): DateDiffe
 }
 
 
-export function getCategoryColor(catType: CategoryType): string {
-  switch (catType) {
+export function getCategoryColor(categoryType: CategoryType): string {
+  switch (categoryType) {
     case "INCOME":
       return "#059669";
     case "EXPENSE":

@@ -83,23 +83,23 @@ function ExpenseCategoryShare({
         Expense Category Share (Active Cycle)
       </h2>
       <div className="space-y-3">
-        {(expenseBreakdown ?? []).map((cat) => (
-          <div key={cat.id ?? cat.name} className="space-y-1.5">
+        {(expenseBreakdown ?? []).map((category) => (
+          <div key={category.id ?? category.name} className="space-y-1.5">
             <div className="flex items-center justify-between text-sm">
               <span className="font-medium text-[var(--text-primary)]">
-                {cat.name}{" "}
+                {category.name}{" "}
                 <span className="text-xs text-[var(--text-tertiary)]">
-                  ({cat.count} txns · {cat.percentage}%)
+                  ({category.count} txns · {category.percentage}%)
                 </span>
               </span>
               <span className="font-semibold tabular-nums text-[var(--text-primary)]">
-                {mask(formatCurrency(Number(cat.total)))}
+                {mask(formatCurrency(Number(category.total)))}
               </span>
             </div>
             <div className="h-2 rounded-full bg-[var(--bg-elevated)] overflow-hidden">
               <div
                 className="h-full rounded-full bg-[#EA580C]"
-                style={{ width: `${Math.min(100, cat.percentage)}%` }}
+                style={{ width: `${Math.min(100, category.percentage)}%` }}
               />
             </div>
           </div>

@@ -17,7 +17,7 @@ interface CategoryTransactionsProps<T extends { id: string }> {
   page: number;
   perPage: number;
   onPageChange: (page: number) => void;
-  onRowClick?: ( selectedTxn: Transaction|null) => void;
+  onRowClick?: ( transaction: Transaction|null) => void;
   isLoading?: boolean;
 }
 

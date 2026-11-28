@@ -71,14 +71,14 @@ export function CategoryDonutChart({
   const chartItems = useMemo(() => {
     const valid = data.filter((d) => d.count > 0)
     const total = valid.reduce((sum, d) => sum + d.count, 0)
-    return valid.map((d, idx) => ({
+    return valid.map((d, index) => ({
       ...d,
-      color: d.color || PALETTE[idx % PALETTE.length],
+      color: d.color || PALETTE[index % PALETTE.length],
       percentage: total > 0 ? Math.round((d.count / total) * 100) : 0,
     }))
   }, [data])
 
-  const totalTxns = useMemo(
+  const totalTransactions = useMemo(
     () => chartItems.reduce((sum, item) => sum + item.count, 0),
     [chartItems]
   )
@@ -109,11 +109,11 @@ export function CategoryDonutChart({
               cornerRadius={4}
               dataKey="count"
               activeShape={renderActiveSlice}
-              onMouseEnter={(_, idx) => setActiveIndex(idx)}
+              onMouseEnter={(_, index) => setActiveIndex(index)}
               onMouseLeave={() => setActiveIndex(null)}
-              onClick={(_, idx) => {
-                setActiveIndex(idx)
-                onSelectCategory?.(chartItems[idx])
+              onClick={(_, index) => {
+                setActiveIndex(index)
+                onSelectCategory?.(chartItems[index])
               }}
               className="cursor-pointer focus:outline-none"
             >
@@ -136,7 +136,7 @@ export function CategoryDonutChart({
           <span className="mt-0.5 text-xl font-semibold tabular-nums text-[var(--text-primary)]">
             {focusedItem
               ? focusedItem.count.toLocaleString()
-              : totalTxns.toLocaleString()}
+              : totalTransactions.toLocaleString()}
           </span>
           <span className="text-[11px] text-[var(--text-secondary)]">
             {focusedItem ? `${focusedItem.percentage}% share` : "total txns"}
@@ -180,16 +180,16 @@ export function CategoryDonutChart({
 
       {/* Compact Legend */}
       <div className="grid grid-cols-2 gap-x-4 gap-y-2 pt-1">
-        {chartItems.map((item, idx) => {
-          const isSelected = activeIndex === idx
+        {chartItems.map((item, index) => {
+          const isSelected = activeIndex === index
           return (
             <button
               key={item.name}
               type="button"
-              onMouseEnter={() => setActiveIndex(idx)}
+              onMouseEnter={() => setActiveIndex(index)}
               onMouseLeave={() => setActiveIndex(null)}
               onClick={() => {
-                setActiveIndex(idx)
+                setActiveIndex(index)
                 onSelectCategory?.(item)
               }}
               className={`flex items-center justify-between gap-2 rounded-md px-2 py-1 text-left text-xs transition-colors ${

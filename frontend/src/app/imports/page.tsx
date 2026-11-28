@@ -202,8 +202,8 @@ export default function ImportsPage() {
       setPdfPreview(result)
       setPdfPreviewOpen(true)
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Error processing PDF"
-      toast.error(msg)
+      const message = err instanceof Error ? err.message : "Error processing PDF"
+      toast.error(message)
     }
   }
 
@@ -224,8 +224,8 @@ export default function ImportsPage() {
       setPdfPreview(null)
       setPdfFile(null)
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Error confirming import"
-      toast.error(msg)
+      const message = err instanceof Error ? err.message : "Error confirming import"
+      toast.error(message)
     } finally {
       setPdfConfirming(false)
     }

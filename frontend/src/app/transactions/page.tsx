@@ -35,7 +35,7 @@ function TransactionsContent() {
   const [search, setSearch] = useState("")
   const [startDate, setStartDate] = useState("")
   const [endDate, setEndDate] = useState("")
-  const [selectedTxn, setSelectedTxn] = useState<Transaction | null>(null)
+  const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(null)
   const perPage = 25
 
   useEffect(() => {
@@ -158,13 +158,13 @@ function TransactionsContent() {
           setPage(1)
         }}  
         onPageChange={setPage}
-        onSelectTransaction={(txn) => setSelectedTxn(txn)}
+        onSelectTransaction={(transaction) => setSelectedTransaction(transaction)}
       />
 
       {/* 5. Read-Only Transaction Detail Drawer */}
       <TransactionDetailDrawer
-        transaction={selectedTxn}
-        onClose={() => setSelectedTxn(null)}
+        transaction={selectedTransaction}
+        onClose={() => setSelectedTransaction(null)}
       />
     </motion.div>
   )

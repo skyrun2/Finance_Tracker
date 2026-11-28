@@ -85,10 +85,10 @@ export function SubcategoryDistributionChart({
       .sort((a, b) => b.value - a.value)
 
     const total = raw.reduce((sum, s) => sum + s.value, 0)
-    return raw.map((s, idx) => ({
+    return raw.map((s, index) => ({
       ...s,
       percentage: total > 0 ? Math.round((s.value / total) * 100) : 0,
-      color: SLICE_COLORS[idx % SLICE_COLORS.length],
+      color: SLICE_COLORS[index % SLICE_COLORS.length],
     }))
   }, [subcategories, direction])
 

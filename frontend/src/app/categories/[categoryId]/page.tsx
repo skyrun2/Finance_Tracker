@@ -50,7 +50,7 @@ export default function CategoryDetailPage({
     null
   )
   const [page, setPage] = useState(1)
-  const [selectedTxn, setSelectedTxn] = useState<Transaction | null>(null)
+  const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(null)
 
   const { data: categories } = useQuery<Category[]>({
     queryKey: ["categories"],
@@ -100,7 +100,7 @@ export default function CategoryDetailPage({
     }),
   })
   
-  const allTxns = useMemo(
+  const allTransactions = useMemo(
     () =>
       (analyticsRes?.data ?? []),
     [analyticsRes?.data]
@@ -117,12 +117,12 @@ export default function CategoryDetailPage({
   const { totalIn, totalOut } = useMemo(() => {
     let incoming = 0
     let outgoing = 0
-    for (const t of allTxns) {
+    for (const t of allTransactions) {
       if (t.type === "INCOME") incoming += Number(t.amount)
       if (t.type === "EXPENSE") outgoing += Number(t.amount)
     }
     return { totalIn: incoming, totalOut: outgoing }
-  }, [allTxns])
+  }, [allTransactions])
 
   const subcategoryStats: SubcategoryStat[] = useMemo(() => {
     const map = new Map<string, SubcategoryStat>()
@@ -137,7 +137,7 @@ export default function CategoryDetailPage({
       })
     }
 
-    for (const t of allTxns) {
+    for (const t of allTransactions) {
       const key = t.subcategory_id ?? "__general__"
       const existing = map.get(key) ?? {
         id: t.subcategory_id ?? null,
@@ -155,14 +155,14 @@ export default function CategoryDetailPage({
     return Array.from(map.values()).sort(
       (a, b) => b.totalOut + b.totalIn - (a.totalOut + a.totalIn)
     )
-  }, [category?.subcategories, allTxns])
+  }, [category?.subcategories, allTransactions])
 
   const filteredTransactions = useMemo(() => {
-    if (!selectedSubcategoryId) return allTxns
-    return allTxns.filter(
+    if (!selectedSubcategoryId) return allTransactions
+    return allTransactions.filter(
       (t) => t.subcategory_id === selectedSubcategoryId
     )
-  }, [allTxns, selectedSubcategoryId])
+  }, [allTransactions, selectedSubcategoryId])
 
   const perPage = 25
   const paginatedRows = useMemo(() => {
@@ -287,7 +287,7 @@ export default function CategoryDetailPage({
       
       
       <CategoryActivityChart
-        transactions={allTxns}
+        transactions={allTransactions}
         range={range}
         accentColor={accentColor}
       />
@@ -322,13 +322,13 @@ export default function CategoryDetailPage({
         page={page}
         perPage={perPage}
         onPageChange={setPage}
-        onRowClick={setSelectedTxn}
+        onRowClick={setSelectedTransaction}
         isLoading={analyticsLoading}
       />
 
       <TransactionDetailDrawer
-        transaction={selectedTxn}
-        onClose={() => setSelectedTxn(null)}
+        transaction={selectedTransaction}
+        onClose={() => setSelectedTransaction(null)}
       />
     </motion.div>
   )

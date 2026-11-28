@@ -26,9 +26,9 @@ export function PageHeader({
       <div className="space-y-1">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <nav className="flex items-center gap-1.5 text-xs text-[var(--text-tertiary)]">
-            {breadcrumbs.map((crumb, idx) => (
+            {breadcrumbs.map((crumb, index) => (
               <span key={crumb.label} className="inline-flex items-center gap-1.5">
-                {idx > 0 && <ChevronRight className="h-3.5 w-3.5" />}
+                {index > 0 && <ChevronRight className="h-3.5 w-3.5" />}
                 {crumb.href ? (
                   <Link
                     href={crumb.href}

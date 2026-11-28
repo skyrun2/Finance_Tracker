@@ -19,7 +19,7 @@ interface TransactionsListProps {
   searchQuery: string
   onClearSearch: () => void
   onPageChange: (nextPage: number) => void
-  onSelectTransaction: (txn: Transaction) => void
+  onSelectTransaction: (transaction: Transaction) => void
 }
 
 function formatTimeOnly(dateStr: string): string {

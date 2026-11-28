@@ -30,7 +30,7 @@ import { fetchAllPages } from "@/lib/fetchAllPages"
 export default function DashboardPage() {
   const { visible } = useVisibility()
   const mask = (v: string) => (visible ? v : `${naira} ••••••`)
-  const [selectedTxn, setSelectedTxn] = useState<Transaction | null>(null)
+  const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(null)
 
   // Step 1: Fetch baseline summary to anchor the rolling 30-day window from the latest transaction date
   const { data: baseSummary, isLoading } = useQuery<DashboardSummary>({
@@ -48,7 +48,7 @@ export default function DashboardPage() {
   
 
 
-  const { data: windowTxnsRes, status, fetchStatus } = useQuery<PaginatedResponse<Transaction>>({
+  const { data: windowTransactionsResponse, status, fetchStatus } = useQuery<PaginatedResponse<Transaction>>({
     queryKey: [
       "dashboard-30d-transactions",
       rollingWindow?.startDate,
@@ -69,9 +69,9 @@ export default function DashboardPage() {
   });
 
   useEffect(()=>{
-    console.log({windowTxnsRes,status,fetchStatus,rollingWindow});
+    console.log({windowTxnsRes: windowTransactionsResponse,status,fetchStatus,rollingWindow});
     
-  },[windowTxnsRes])
+  },[windowTransactionsResponse])
   
 
   const { data: externalFlow } = useQuery<MonthlyHistoryPoint[]>({
@@ -87,10 +87,10 @@ export default function DashboardPage() {
 
   // Aggregate daily income vs expenses across the 30-day rolling window
   const trendData : TrendPoint[] = useMemo(() => {
-    const txns = windowTxnsRes?.data ?? []
+    const transactions = windowTransactionsResponse?.data ?? []
     // if (rollingWindow && txns.length > 0) {
-     if (rollingWindow && txns.length > 0) {
-      return buildTrendData(txns, rollingWindow);
+     if (rollingWindow && transactions.length > 0) {
+      return buildTrendData(transactions, rollingWindow);
     }
 
     return (externalFlow ?? []).map((pt) => ({
@@ -98,15 +98,15 @@ export default function DashboardPage() {
       Income: pt.income,
       Expenses: pt.expense,
     }))
-  }, [windowTxnsRes?.data, rollingWindow, externalFlow])
+  }, [windowTransactionsResponse?.data, rollingWindow, externalFlow])
 
   // Aggregate category doughnut data by transaction count, including per-category income & expense totals
   const categoryDonutData: CategoryDonutDatum[] = useMemo(() => {
-    const txns = windowTxnsRes?.data ?? []
+    const transactions = windowTransactionsResponse?.data ?? []
     // console.log({wi});
     
-    if (txns.length > 0) {
-      return buildCategoryDonutData(txns);
+    if (transactions.length > 0) {
+      return buildCategoryDonutData(transactions);
     }
 
     return (summary?.expenses_by_category ?? []).map((c) => ({
@@ -115,9 +115,9 @@ export default function DashboardPage() {
       income: 0,
       expense: parseFloat(c.total),
     }))
-  }, [windowTxnsRes?.data, summary?.expenses_by_category])
+  }, [windowTransactionsResponse?.data, summary?.expenses_by_category])
 
-  const recentTxns = (baseSummary?.recent_transactions ?? [])
+  const recentTransactions = (baseSummary?.recent_transactions ?? [])
     .filter(isVisibleInRecentActivity)
     .slice(0, 6)
 
@@ -150,8 +150,8 @@ export default function DashboardPage() {
 
       {/* 5. Recent Transactions (5–7 items) */}
       <RecentTransactionsSection
-        transactions={recentTxns}
-        onSelect={setSelectedTxn}
+        transactions={recentTransactions}
+        onSelect={setSelectedTransaction}
         mask={mask}
       />
       {/* 6. Ledger Overview — Compact, Subdued Bordered Container at Bottom */}
@@ -162,8 +162,8 @@ export default function DashboardPage() {
       />
 
       <TransactionDetailDrawer
-        transaction={selectedTxn}
-        onClose={() => setSelectedTxn(null)}
+        transaction={selectedTransaction}
+        onClose={() => setSelectedTransaction(null)}
       />
     </motion.div>
   )

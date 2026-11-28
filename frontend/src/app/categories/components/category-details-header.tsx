@@ -38,13 +38,13 @@ export function CategoryDetailsHeader({
   type,
   color,
 }: CategoryDetailsHeaderProps) {
-  const cfg = TYPE_CONFIG[type] ?? TYPE_CONFIG.OTHER
-  const Icon = cfg.icon
+  const config = TYPE_CONFIG[type] ?? TYPE_CONFIG.OTHER
+  const Icon = config.icon
 
   return (
     <PageHeader
       title={name}
-      description={cfg.description(name)}
+      description={config.description(name)}
       breadcrumbs={[
         { label: "Categories", href: "/categories" },
         { label: name },
@@ -59,10 +59,10 @@ export function CategoryDetailsHeader({
           }}
         />
         <span
-          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${cfg.badge}`}
+          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${config.badge}`}
         >
           <Icon className="h-3 w-3" />
-          {cfg.label}
+          {config.label}
         </span>
       </div>
     </PageHeader>

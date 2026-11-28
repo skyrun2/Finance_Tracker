@@ -54,9 +54,9 @@ export default function IncomeExpensesPage() {
     queryFn: () =>{
       const params = new URLSearchParams
       const qs = applyDateRangeParams(params,range)
-      const txn_type = "EXPENSE"
+      const transactionType = "EXPENSE"
       return api.get(
-        `/api/v1/dashboard/category-breakdown?${qs}&txn_type=${txn_type}&exclude_internal=true`
+        `/api/v1/dashboard/category-breakdown?${qs}&txn_type=${transactionType}&exclude_internal=true`
       )
 
     },
