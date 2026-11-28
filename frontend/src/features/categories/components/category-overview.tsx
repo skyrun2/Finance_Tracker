@@ -1,5 +1,5 @@
-import { CategoryDetailsHeader } from "@/app/categories/components/category-details-header";
-import { CategoryFinancialSummary } from "@/app/categories/components/category-financial-summary";
+import { CategoryDetailsHeader } from "./category-details-header";
+import { CategoryFinancialSummary } from "./category-financial-summary";
 import { DateRangePicker, type DateRangeValue } from "@/components/shared/date-range-picker";
 import { Category, CategoryType, DashboardSummary } from "@/types";
 

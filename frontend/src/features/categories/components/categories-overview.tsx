@@ -1,4 +1,4 @@
-import { CategorySummaryCards } from "@/app/categories/components/category-summary-cards";
+import { CategorySummaryCards } from "./category-summary-cards";
 
 import { PageHeader } from "@/components/shared/page-header";
 
