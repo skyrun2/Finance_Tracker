@@ -14,7 +14,7 @@ import {
 } from "recharts"
 import type { Transaction } from "@/types"
 import type { DateRangeValue } from "@/components/shared/date-range-picker"
-import { formatCurrency, formatDate, naira } from "@/lib/constants"
+import { naira } from "@/constants/app-constants"; import { formatCurrency, formatDate } from "@/utils/format-utils"
 import { useVisibility } from "@/hooks/use-visibility"
 
 interface ActivityBucket {

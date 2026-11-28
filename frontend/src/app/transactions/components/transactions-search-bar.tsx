@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { Calendar, Search, X } from "lucide-react"
-import { formatDate } from "@/lib/constants"
+import { formatDate } from "@/utils/format-utils"
 
 interface TransactionsSearchBarProps {
   search: string

@@ -1,5 +1,5 @@
 import { ChartTooltip } from "@/components/shared/chart-tooltip";
-import { formatCurrency, naira } from "@/lib/constants";
+import { naira } from "@/constants/app-constants"; import { formatCurrency } from "@/utils/format-utils";
 import { CategoryBreakdownItem, TrendPoint } from "@/types";
 import {
   ResponsiveContainer,

@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils"
+import { cn } from "@/utils/cn"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import Link from "next/link"
 

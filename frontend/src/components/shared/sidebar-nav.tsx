@@ -21,7 +21,7 @@ import {
   Menu,
   X,
 } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { cn } from "@/utils/cn"
 import { useVisibility } from "@/hooks/use-visibility"
 
 const PRIMARY_NAV = [

@@ -3,15 +3,15 @@
 import { use, useEffect, useMemo, useState } from "react"
 import { motion } from "motion/react"
 import { useQuery } from "@tanstack/react-query"
-import { api } from "@/services/api"
+import { api } from "@/lib/api-client"
 import type {
   DashboardSummary,
   PaginatedResponse,
   Transaction,
   TransactionFilterOptions,
 } from "@/types"
-import { formatCurrency, formatDate, formatDateTime, naira } from "@/lib/constants"
-import { isSelfTransfer } from "@/lib/classification"
+import { naira } from "@/constants/app-constants"; import { formatCurrency, formatDate, formatDateTime } from "@/utils/format-utils"
+import { isSelfTransfer } from "@/utils/transaction-utils"
 import {
   DateRangePicker,
   isRangeComplete,
@@ -30,7 +30,7 @@ import {
 import { CounterpartyAccountBarChart } from "../components/counterparty-account-bar-chart"
 import { CounterpartyOverview } from "@/components/sections/counterparties/CounterpartyOverview"
 import { CounterpartyTransactions } from "@/components/sections/counterparties/CounterpartyTransactions"
-import { fetchAllPages } from "@/lib/fetchAllPages"
+import { fetchAllPages } from "@/utils/fetch-all-pages"
 
 const BUSINESS_PATTERN =
   /\b(ltd|limited|plc|inc|corp|enterprise|enterprises|technologies|tech|ventures|services|global|nigeria|store|mart|supermarket|amazon|jumia|konga|paystack|flutterwave)\b/i

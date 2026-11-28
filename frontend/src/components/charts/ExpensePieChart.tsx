@@ -8,7 +8,7 @@ import {
   Tooltip,
   Legend,
 } from "recharts"
-import { formatCurrency, naira } from "@/lib/constants"
+import { naira } from "@/constants/app-constants"; import { formatCurrency } from "@/utils/format-utils"
 
 const COLORS = ["#1e293b", "#334155", "#475569", "#0f766e", "#1d4ed8", "#b45309", "#be123c", "#6d28d9", "#64748b"]
 

@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react"
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
-import { api } from "@/services/api"
+import { api } from "@/lib/api-client"
 import type { Account } from "@/types"
-import { formatCurrency, ACCOUNT_TYPES, naira } from "@/lib/constants"
+import { ACCOUNT_TYPES, naira } from "@/constants/app-constants"; import { formatCurrency } from "@/utils/format-utils"
 import { PageHeader } from "@/components/shared/page-header"
 import { SummaryCard } from "@/components/shared/summary-card"
 import { useVisibility } from "@/hooks/use-visibility"

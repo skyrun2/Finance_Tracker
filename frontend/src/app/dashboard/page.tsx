@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { motion } from "motion/react"
 import { useQuery } from "@tanstack/react-query"
-import { api } from "@/services/api"
+import { api } from "@/lib/api-client"
 import type {
   DashboardSummary,
   MonthlyHistoryPoint,
@@ -12,8 +12,8 @@ import type {
   PaginatedResponse,
   TrendPoint,
 } from "@/types"
-import { naira } from "@/lib/constants"
-import { isSelfTransfer, isVisibleInRecentActivity } from "@/lib/classification"
+import { naira } from "@/constants/app-constants"
+import { isSelfTransfer, isVisibleInRecentActivity } from "@/utils/transaction-utils"
 import {
   type CategoryDonutDatum,
 } from "@/components/shared/category-donut-chart"
@@ -23,8 +23,8 @@ import { DashboardOverviewSection } from "@/components/sections/dashboard/Dashbo
 import { DashboardChartsSection } from "@/components/sections/dashboard/DashboardCharts"
 import { RecentTransactionsSection } from "@/components/sections/dashboard/RecentTransactions"
 import { LedgerOverviewSection } from "@/components/sections/dashboard/LedgerOverview"
-import { buildCategoryDonutData, buildTrendData, computeRolling30Days } from "@/lib/utils"
-import { fetchAllPages } from "@/lib/fetchAllPages"
+import { buildCategoryDonutData, buildTrendData } from "@/utils/transaction-utils"; import { computeRolling30Days } from "@/utils/date-utils"
+import { fetchAllPages } from "@/utils/fetch-all-pages"
 
 
 export default function DashboardPage() {

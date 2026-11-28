@@ -13,9 +13,9 @@ import {
   Cell,
   LabelList,
 } from "recharts"
-import { formatCurrency, naira } from "@/lib/constants"
+import { naira } from "@/constants/app-constants"; import { formatCurrency } from "@/utils/format-utils"
 import { useVisibility } from "@/hooks/use-visibility"
-import { cn } from "@/lib/utils"
+import { cn } from "@/utils/cn"
 import type { CounterpartyAccountStat } from "./counterparty-account-list"
 
 interface CounterpartyAccountBarChartProps {

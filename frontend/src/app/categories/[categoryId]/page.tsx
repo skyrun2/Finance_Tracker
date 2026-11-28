@@ -4,14 +4,14 @@ import { use, useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { motion } from "motion/react"
 import { useQuery } from "@tanstack/react-query"
-import { api } from "@/services/api"
+import { api } from "@/lib/api-client"
 import type {
   Category,
   DashboardSummary,
   PaginatedResponse,
   Transaction,
 } from "@/types"
-import { formatCurrency, formatDate, formatDateTime, naira } from "@/lib/constants"
+import { naira } from "@/constants/app-constants"; import { formatCurrency, formatDate, formatDateTime } from "@/utils/format-utils"
 
 import {
   
@@ -27,10 +27,10 @@ import {
   type SubcategoryStat,
 } from "../components/subcategory-distribution-chart"
 import { SubcategoryOverview } from "../components/subcategory-overview"
-import { applyDateRangeParams, getCategoryColor, getCategoryType } from "@/lib/utils"
+import { applyDateRangeParams } from "@/utils/date-utils"; import { getCategoryColor, getCategoryType } from "@/utils/category-utils"
 import { CategoryOverview } from "@/components/sections/categories/CategoryOverview"
 import { CategoryTransactions } from "@/components/sections/categories/CategoryTransactions"
-import { fetchAllPages } from "@/lib/fetchAllPages"
+import { fetchAllPages } from "@/utils/fetch-all-pages"
 
 export default function CategoryDetailPage({
   params,

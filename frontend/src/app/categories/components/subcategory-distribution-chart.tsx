@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from "recharts"
-import { formatCurrency, naira } from "@/lib/constants"
+import { naira } from "@/constants/app-constants"; import { formatCurrency } from "@/utils/format-utils"
 import { useVisibility } from "@/hooks/use-visibility"
 
 export interface SubcategoryStat {

@@ -3,14 +3,14 @@
 import { useEffect, useState } from "react"
 import { motion } from "motion/react"
 import { useQuery } from "@tanstack/react-query"
-import { api } from "@/services/api"
+import { api } from "@/lib/api-client"
 import type { DashboardSummary, MonthlyHistoryPoint, CategoryBreakdownItem, TrendPoint } from "@/types"
-import { naira } from "@/lib/constants"
+import { naira } from "@/constants/app-constants"
 import {  type DateRangeValue } from "@/components/shared/date-range-picker"
 import { useVisibility } from "@/hooks/use-visibility"
 import { IncomeExpensesOverview } from "@/components/sections/inc-exp/IncExpOverview"
 import { IncExpCharts } from "@/components/sections/inc-exp/IncExpCharts"
-import { applyDateRangeParams, getDateDifference, getDateTimeRange } from "@/lib/utils"
+import { applyDateRangeParams, getDateDifference, getDateTimeRange } from "@/utils/date-utils"
 
 
 

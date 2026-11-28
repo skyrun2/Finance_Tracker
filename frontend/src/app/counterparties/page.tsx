@@ -4,13 +4,13 @@ import { useCallback, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
 import { motion } from "motion/react"
 import { useQuery } from "@tanstack/react-query"
-import { api } from "@/services/api"
+import { api } from "@/lib/api-client"
 import type {
   PaginatedResponse,
   Transaction,
   TransactionFilterOptions,
 } from "@/types"
-import { isSelfTransfer } from "@/lib/classification"
+import { isSelfTransfer } from "@/utils/transaction-utils"
 
 
 import {
@@ -25,7 +25,7 @@ import {
 
 import { CounterPartiesOverview } from "@/components/sections/counterparties/CounterpartiesOverview"
 
-import { fetchAllPages } from "@/lib/fetchAllPages"
+import { fetchAllPages } from "@/utils/fetch-all-pages"
 
 export default function CounterpartiesPage() {
   const router = useRouter()

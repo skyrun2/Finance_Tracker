@@ -2,8 +2,8 @@
 
 import { animate, motion } from "motion/react"
 import type { LucideIcon } from "lucide-react"
-import { cn } from "@/lib/utils"
-import { formatCurrency, naira } from "@/lib/constants"
+import { cn } from "@/utils/cn"
+import { naira } from "@/constants/app-constants"; import { formatCurrency } from "@/utils/format-utils"
 import { useVisibility } from "@/hooks/use-visibility"
 import { useEffect, useState } from "react"
 

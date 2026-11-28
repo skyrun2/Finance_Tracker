@@ -1,7 +1,7 @@
 "use client"
 
 import { Landmark } from "lucide-react"
-import { formatCurrency, naira } from "@/lib/constants"
+import { naira } from "@/constants/app-constants"; import { formatCurrency } from "@/utils/format-utils"
 import { useVisibility } from "@/hooks/use-visibility"
 
 export interface CounterpartyAccountStat {

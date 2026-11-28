@@ -8,8 +8,8 @@ import {
 } from "lucide-react";
 
 
-import { isSelfTransfer } from "@/lib/classification";
-import { formatDateTime,formatCurrency } from "@/lib/constants";
+import { isSelfTransfer } from "@/utils/transaction-utils";
+import { formatDateTime,formatCurrency } from "@/utils/format-utils";
 import { Transaction } from "@/types";
 
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
-import { Providers } from "@/components/layout/Providers"
+import { Providers } from "@/components/layout/app-providers"
 import { SidebarNav } from "@/components/shared/sidebar-nav"
 
 const inter = Inter({ subsets: ["latin"] })

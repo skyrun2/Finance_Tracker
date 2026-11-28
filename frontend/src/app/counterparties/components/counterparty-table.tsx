@@ -1,6 +1,6 @@
 "use client"
 
-import { formatCurrency, naira } from "@/lib/constants"
+import { naira } from "@/constants/app-constants"; import { formatCurrency } from "@/utils/format-utils"
 import { useVisibility } from "@/hooks/use-visibility"
 import { DataTable, type DataColumn } from "@/components/shared/data-table"
 

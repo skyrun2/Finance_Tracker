@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
 import { motion } from "motion/react"
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
-import { api } from "@/services/api"
+import { api } from "@/lib/api-client"
 import type {
   Category,
   DashboardSummary,
@@ -25,8 +25,8 @@ import {
 } from "./components/category-explorer"
 import { CategoriesOverview } from "@/components/sections/categories/CategoriesOverview"
 import { DateRangeValue } from "@/components/shared/date-range-picker"
-import { getCategoryColor, getCategoryType, getDateTimeRange } from "@/lib/utils"
-import { fetchAllPages } from "@/lib/fetchAllPages"
+import { getCategoryColor, getCategoryType } from "@/utils/category-utils"; import { getDateTimeRange } from "@/utils/date-utils"
+import { fetchAllPages } from "@/utils/fetch-all-pages"
 
 
 
