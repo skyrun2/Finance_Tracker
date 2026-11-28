@@ -108,3 +108,11 @@ export function isTransactionMatchingSearch(
   ]
   return fields.some((field) => field && field.toLowerCase().includes(query))
 }
+
+
+export function getCounterpartyAccountKey(t: Transaction): string {
+  return (
+    t.counterparty_account_id ||
+    `${t.bank_name || t.provider_name || "Primary Account"}`
+  )
+}

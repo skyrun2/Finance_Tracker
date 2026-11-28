@@ -1,6 +1,6 @@
 "use client"
 
-import { CounterpartyAccountStat } from "@/app/counterparties/components/counterparty-account-list"
+import { CounterpartyAccountStat } from "./counterparty-account-list"
 import { DataColumn, DataTable,  } from "@/components/shared/data-table"
 import  { type Transaction } from "@/types"
 

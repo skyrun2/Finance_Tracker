@@ -5,19 +5,19 @@ import { SummaryCard } from "@/components/shared/summary-card"
 import { PageHeader } from "@/components/shared/page-header"
 
 
-interface CounterPartiesOverviewProps {
+interface CounterpartiesOverviewProps {
   totalCounterparties: number
   totalReceived: number
   totalPaid: number
   
 }
 
-export function CounterPartiesOverview({
+export function CounterpartiesOverview({
   totalCounterparties,
   totalReceived,
   totalPaid,
   
-}: CounterPartiesOverviewProps) {
+}: CounterpartiesOverviewProps) {
   return (
     <div className="space-y-6">
       <PageHeader
