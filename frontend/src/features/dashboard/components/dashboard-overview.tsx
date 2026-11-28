@@ -1,9 +1,7 @@
-// components/dashboard/dashboard-overview-section.tsx
 import Link from "next/link";
 import { ArrowDownLeft, ArrowUpRight, Landmark, Wallet } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { SummaryCard } from "@/components/shared/summary-card";
-
 
 interface BaseSummary {
   total_balance?: number;
@@ -17,24 +15,23 @@ interface PeriodSummary {
   monthly_expense?: number;
 }
 
-interface DashboardOverviewSectionProps {
+interface DashboardOverviewProps {
   baseSummary?: BaseSummary | null;
   summary?: PeriodSummary | null;
   periodSubtitle: string;
 }
 
-export function DashboardOverviewSection({
+export function DashboardOverview({
   baseSummary,
   summary,
   periodSubtitle,
-}: DashboardOverviewSectionProps) {
+}: DashboardOverviewProps) {
   const income = summary?.external_income ?? summary?.monthly_income ?? 0;
   const expense = summary?.external_expense ?? summary?.monthly_expense ?? 0;
-  
-  
+
   return (
     <>
-      {/* 1. Dashboard Header: Accounts link at top right, zero filters */}
+      {/* Dashboard header: Accounts link at top right, zero filters */}
       <PageHeader
         title="Dashboard"
         description="Here's an overview of your finances for the past 30 days."
@@ -48,7 +45,7 @@ export function DashboardOverviewSection({
         </Link>
       </PageHeader>
 
-      {/* 2. Financial Summary: strictly 3 metrics (Total Balance, 30d Income, 30d Expenses) */}
+      {/* Financial summary: Total Balance, 30d Income, 30d Expenses */}
       <div className="grid gap-4 md:grid-cols-3">
         <SummaryCard
           index={0}

@@ -1,4 +1,3 @@
-// components/dashboard/dashboard-charts-section.tsx
 import type { ComponentProps } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -14,35 +13,31 @@ import {
 
 import { CategoryDonutChart } from "@/components/shared/category-donut-chart";
 import { ChartTooltip } from "@/components/shared/chart-tooltip";
-import { TrendPoint } from "@/types";
+import type { TrendPoint } from "@/types";
 
-
-interface DashboardChartsSectionProps {
+interface DashboardChartsProps {
   trendData: TrendPoint[];
   categoryDonutData: ComponentProps<typeof CategoryDonutChart>["data"];
   periodSubtitle: string;
   isLoading?: boolean;
   /** When false, hides monetary values on the Y axis (privacy toggle) */
-  visible?: boolean;
+  isValuesVisible?: boolean;
   /** Currency symbol */
-  naira?: string;
+  currencySymbol?: string;
 }
 
 const compactFormatter = new Intl.NumberFormat("en-NG", {
   notation: "compact",
 });
 
-export function DashboardChartsSection({
+export function DashboardCharts({
   trendData,
   categoryDonutData,
   periodSubtitle,
   isLoading = false,
-  visible = true,
-  naira = "₦",
-}: DashboardChartsSectionProps) {
-
-  
-  
+  isValuesVisible = true,
+  currencySymbol = "₦",
+}: DashboardChartsProps) {
   return (
     <div className="grid gap-6 lg:grid-cols-5">
       {/* Income vs Expenses */}
@@ -95,8 +90,8 @@ export function DashboardChartsSection({
               <YAxis
                 tick={{ fontSize: 11, fill: "var(--text-secondary)" }}
                 tickFormatter={(v) =>
-                  visible
-                    ? `${naira}${compactFormatter.format(Number(v))}`
+                  isValuesVisible
+                    ? `${currencySymbol}${compactFormatter.format(Number(v))}`
                     : ""
                 }
               />

@@ -1,4 +1,3 @@
-// components/dashboard/ledger-overview-section.tsx
 import Link from "next/link";
 import {
   AlertCircle,
@@ -8,9 +7,7 @@ import {
   Repeat,
 } from "lucide-react";
 
-import { formatCurrency,formatDate } from "@/utils/format-utils";
-
-
+import { formatCurrency, formatDate } from "@/utils/format-utils";
 
 interface LedgerBaseSummary {
   total_transactions?: number;
@@ -24,18 +21,18 @@ interface LedgerPeriodSummary {
   internal_transfers?: number;
 }
 
-interface LedgerOverviewSectionProps {
+interface LedgerOverviewProps {
   baseSummary?: LedgerBaseSummary | null;
   summary?: LedgerPeriodSummary | null;
   /** Masks monetary values (privacy toggle) */
   mask: (value: string) => string;
 }
 
-export function LedgerOverviewSection({
+export function LedgerOverview({
   baseSummary,
   summary,
   mask,
-}: LedgerOverviewSectionProps) {
+}: LedgerOverviewProps) {
   const totalTransactions = baseSummary?.total_transactions ?? 0;
   const activeAccounts = baseSummary?.active_accounts_count ?? 0;
   const uncategorizedCount = baseSummary?.uncategorized_count ?? 0;

@@ -1,4 +1,3 @@
-// components/dashboard/recent-transactions-section.tsx
 import Link from "next/link";
 import {
   ArrowDownLeft,
@@ -7,26 +6,22 @@ import {
   Repeat,
 } from "lucide-react";
 
-
 import { isSelfTransfer } from "@/utils/transaction-utils";
-import { formatDateTime,formatCurrency } from "@/utils/format-utils";
-import { Transaction } from "@/types";
+import { formatDateTime, formatCurrency } from "@/utils/format-utils";
+import type { Transaction } from "@/types";
 
-
-
-
-interface RecentTransactionsSectionProps {
+interface RecentTransactionsProps {
   transactions: Transaction[];
   onSelect: (transaction: Transaction) => void;
   /** Masks monetary values (privacy toggle) */
   mask: (value: string) => string;
 }
 
-export function RecentTransactionsSection({
+export function RecentTransactions({
   transactions,
   onSelect,
   mask,
-}: RecentTransactionsSectionProps) {
+}: RecentTransactionsProps) {
   return (
     <div className="rounded-xl bg-card border border-border overflow-hidden">
       <div className="px-5 py-4 border-b border-border flex items-center justify-between">
@@ -53,9 +48,9 @@ export function RecentTransactionsSection({
           </div>
         ) : (
           transactions.map((t) => {
-            const selfXfer = isSelfTransfer(t);
+            const isTransferToSelf = isSelfTransfer(t);
             const isExpense = t.type === "EXPENSE";
-            const sign = selfXfer ? "" : isExpense ? "-" : "+";
+            const sign = isTransferToSelf ? "" : isExpense ? "-" : "+";
 
             return (
               <button
@@ -67,14 +62,14 @@ export function RecentTransactionsSection({
                 <div className="flex items-center gap-3 min-w-0">
                   <span
                     className={`h-8 w-8 rounded-lg flex items-center justify-center shrink-0 ${
-                      selfXfer
+                      isTransferToSelf
                         ? "bg-muted text-muted-foreground"
                         : isExpense
                         ? "bg-expense/10 text-expense"
                         : "bg-income/10 text-income"
                     }`}
                   >
-                    {selfXfer ? (
+                    {isTransferToSelf ? (
                       <Repeat className="h-4 w-4" />
                     ) : isExpense ? (
                       <ArrowUpRight className="h-4 w-4" />
@@ -88,7 +83,7 @@ export function RecentTransactionsSection({
                     </div>
                     <div className="text-xs text-tertiary-foreground mt-0.5 flex items-center gap-2">
                       <span>
-                        {selfXfer
+                        {isTransferToSelf
                           ? "Self-Transfer"
                           : t.category_name || "Uncategorized"}
                       </span>
@@ -99,7 +94,7 @@ export function RecentTransactionsSection({
                 </div>
                 <div
                   className={`text-sm font-semibold tabular-nums shrink-0 ${
-                    selfXfer
+                    isTransferToSelf
                       ? "text-muted-foreground"
                       : isExpense
                       ? "text-expense"
