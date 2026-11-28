@@ -1,7 +1,10 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
+from app.core.exceptions import DomainError
 from app.core.lifespan import lifespan
+from app.core.logging import setup_logging
 from app.core.middleware import log_requests_middleware
 from app.routes.accounts import accounts_router
 from app.routes.categories import categories_router
@@ -14,11 +17,16 @@ from app.routes.transactions import transactions_router
 
 
 def create_app() -> FastAPI:
+    setup_logging()
     app = FastAPI(
         title="finance",
         version="1.0.0",
         lifespan=lifespan,
     )
+
+    @app.exception_handler(DomainError)
+    async def handle_domain_error(_request: Request, exc: DomainError) -> JSONResponse:
+        return JSONResponse(status_code=exc.status_code, content={"detail": exc.message})
 
     app.add_middleware(
         CORSMiddleware,

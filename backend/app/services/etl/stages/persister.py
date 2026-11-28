@@ -4,9 +4,12 @@ from typing import Optional
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.logging import logger
+import logging
+
 from app.models import Transaction
 from app.services.parsers.base import ParsedTransaction
+
+logger = logging.getLogger(__name__)
 
 
 async def persist_transaction(
@@ -59,12 +62,10 @@ async def persist_transactions_batch(
             )
             saved.append(transaction)
         except Exception as e:
-            logger.error(
-                "etl.persist_transaction_failed",
-                description=txn_data.description,
-                fingerprint=txn_data.fingerprint,
-                error=str(e),
-                exc_info=True,
+            logger.exception(
+                "Failed to persist transaction (description=%s, fingerprint=%s)",
+                txn_data.description,
+                txn_data.fingerprint,
             )
             errors.append({"description": txn_data.description, "error": str(e)})
 

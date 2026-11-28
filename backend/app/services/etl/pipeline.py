@@ -6,21 +6,23 @@ Usage:
 """
 
 import hashlib
-from datetime import datetime
+import logging
+from datetime import datetime, timezone
 from decimal import Decimal
-from typing import Optional
+from typing import Literal, Optional
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.logging import logger
-from app.lib.shared.state import ClassificationDataState
-from app.lib.types import Status_type
 from app.models import Account, Bank, Category, Counterparty, CounterpartyAccount, Import, Provider, Subcategory
 from app.services.etl.stages.deduplicator import detect_duplicates_in_batch, find_duplicates
 from app.services.etl.stages.persister import persist_transactions_batch
 from app.services.etl.stages.validator import validate_file
+from app.services.etl.state import ClassificationDataState
 from app.services.parsers.factory import get_parser
+
+logger = logging.getLogger(__name__)
+ImportStatus = Literal["error", "completed", "processing"]
 
 
 class PipelineResult:
@@ -49,12 +51,21 @@ async def run_pipeline(
     result = PipelineResult()
     initial_balance: Decimal = Decimal("0")
 
-    logger.info("etl.pipeline.started", file_path=file_path, account_id=account_id, import_id=import_id)
+    logger.info(
+        "ETL pipeline started (file_path=%s, account_id=%s, import_id=%s)",
+        file_path,
+        account_id,
+        import_id,
+    )
 
     # 1. Validate file
     validation = validate_file(file_path)
     if not validation.valid:
-        logger.warn("etl.pipeline.validation_failed", file_path=file_path, errors=validation.errors)
+        logger.warning(
+            "ETL validation failed for %s: %s",
+            file_path,
+            validation.errors,
+        )
         result.errors = validation.errors
         if import_id and update_import_status:
             await _update_import_status(db, import_id, "error", "\n".join(validation.errors))
@@ -89,7 +100,7 @@ async def run_pipeline(
         parser = get_parser(file_path)
         parse_result = parser.parse(file_path, initial_balance, state=state)
     except Exception as e:
-        logger.error("etl.pipeline.parse_crashed", file_path=file_path, error=str(e), exc_info=True)
+        logger.exception("ETL parser crashed for %s", file_path)
         result.errors.append(str(e))
         if import_id and update_import_status:
             await _update_import_status(db, import_id, "error", f"Parser error: {e}")
@@ -101,7 +112,11 @@ async def run_pipeline(
         result.errors = parse_result.errors[:20]
 
     if not parse_result.transactions:
-        logger.warn("etl.pipeline.no_transactions", file_path=file_path, errors=result.errors)
+        logger.warning(
+            "ETL found no transactions in %s (errors=%s)",
+            file_path,
+            result.errors,
+        )
         if import_id and update_import_status:
             await _update_import_status(db, import_id, "error", "No transactions found")
         return result
@@ -113,7 +128,11 @@ async def run_pipeline(
     result.duplicates = len(dup_txns)
 
     if not new_txns:
-        logger.info("etl.pipeline.all_duplicates", total=result.total_parsed, duplicates=result.duplicates)
+        logger.info(
+            "ETL skipped all-duplicate batch (total=%d, duplicates=%d)",
+            result.total_parsed,
+            result.duplicates,
+        )
         if import_id and update_import_status:
             await _update_import_status(db, import_id, "completed", "All the transactions already existed")
             await _update_import_rows(db, import_id, result)
@@ -140,13 +159,13 @@ async def run_pipeline(
         await db.commit()
 
     logger.info(
-        "etl.pipeline.completed",
-        import_id=import_id,
-        total_parsed=result.total_parsed,
-        saved=result.saved,
-        duplicates=result.duplicates,
-        parse_errors=len(result.errors),
-        persist_errors=len(persist_errors),
+        "ETL pipeline completed (import_id=%s, total=%d, saved=%d, duplicates=%d, parse_errors=%d, persist_errors=%d)",
+        import_id,
+        result.total_parsed,
+        result.saved,
+        result.duplicates,
+        len(result.errors),
+        len(persist_errors),
     )
 
     # 7. Finalize import record
@@ -160,7 +179,7 @@ async def run_pipeline(
             summary_lines.append(f"Parsing errors: {len(result.errors)}")
         if persist_errors:
             summary_lines.append(f"Persistence errors: {len(persist_errors)}")
-        status: Status_type = "completed" if result.saved > 0 else "error"
+        status: ImportStatus = "completed" if result.saved > 0 else "error"
         await _update_import_status(db, import_id, status, "\n".join(summary_lines))
         await _update_import_rows(db, import_id, result)
 
@@ -185,18 +204,18 @@ async def _flush_state_entities(db: AsyncSession, state: ClassificationDataState
 
 
 async def _update_import_status(
-    db: AsyncSession, import_id: str, status:Status_type, summary: str = ""
+    db: AsyncSession, import_id: str, status: ImportStatus, summary: str = ""
 ) -> None:
     try:
-        import_record : Import = await db.get(Import, import_id)
+        import_record: Import | None = await db.get(Import, import_id)
         if import_record:
             import_record.status = status
             import_record.summary = summary
             if status == "completed":
-                import_record.completed_at = datetime.utcnow()
+                import_record.completed_at = datetime.now(timezone.utc)
             await db.commit()
-    except Exception as e:
-        logger.error("etl.update_import_status_failed", import_id=import_id, error=str(e), exc_info=True)
+    except Exception:
+        logger.exception("Failed to update import status (import_id=%s)", import_id)
 
 
 async def _update_import_rows(
@@ -209,8 +228,8 @@ async def _update_import_rows(
             import_record.processed_rows = result.saved
             import_record.error_rows = len(result.import_errors)
             await db.commit()
-    except Exception as e:
-        logger.error("etl.update_import_rows_failed", import_id=import_id, error=str(e), exc_info=True)
+    except Exception:
+        logger.exception("Failed to update import row counts (import_id=%s)", import_id)
 
 
 def _detect_internal_transfers(transactions: list) -> None:

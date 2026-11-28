@@ -1,4 +1,4 @@
-from app.lib.shared.state import ClassificationDataState
+from app.services.etl.state import ClassificationDataState
 from app.services.etl.stages.opay.categorizer import get_category, get_subcategory
 from app.services.etl.stages.opay.entities import get_bank, get_counterparty, get_provider
 from app.services.parsers.base import ParsedTransaction

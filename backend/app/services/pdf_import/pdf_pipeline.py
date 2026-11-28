@@ -1,19 +1,18 @@
-import hashlib
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Import
+from app.services.classifier import classify_transaction as classify_by_rule
+from app.services.etl.stages.deduplicator import find_duplicates
+from app.services.etl.stages.persister import persist_transactions_batch
 from app.services.pdf_import.detectors.bank_detector import SignatureBankDetector
 from app.services.pdf_import.extractors.pdfplumber_extractor import PdfplumberExtractor
 from app.services.pdf_import.invoice_data import CreditCardInvoice, InvoicePreview
 from app.services.pdf_import.normalizer import normalize_items
 from app.services.pdf_import.parsers.factory import get_pdf_parser
-from app.services.etl.stages.deduplicator import find_duplicates
-from app.services.etl.stages.persister import persist_transactions_batch
-from app.services.etl.stages.classifier import classify_transaction
 
 logger = logging.getLogger(__name__)
 
@@ -102,28 +101,23 @@ async def confirm_import(
     account_id: str,
     import_id: Optional[str] = None,
 ) -> tuple[int, int, list[str]]:
-    txns = normalize_items(invoice.items)
+    transactions = normalize_items(invoice.items)
     persist_errors: list[dict] = []
     saved_count = 0
 
-    for item in invoice.items:
-        txn_data = normalize_items([item])[0]
-
-        classification = await classify_transaction(
-            db=db,
+    for txn_data in transactions:
+        matched_category_id = await classify_by_rule(
             description=txn_data.description,
-            amount=txn_data.amount,
-            transaction_type=txn_data.type,
-            category_hint=txn_data.category_hint or item.category_hint,
+            amount=float(txn_data.amount),
+            db=db,
         )
-        txn_data._category_id = classification.category_id
-        txn_data._subcategory_id = classification.subcategory_id
-        txn_data._confidence = classification.confidence
+        if matched_category_id:
+            txn_data.category_id = matched_category_id
 
-    fingerprints = {t.fingerprint for t in txns}
+    fingerprints = {t.fingerprint for t in transactions}
     existing = await find_duplicates(db, fingerprints, account_id)
-    new_txns = [t for t in txns if t.fingerprint not in existing]
-    dup_count = len(txns) - len(new_txns)
+    new_txns = [t for t in transactions if t.fingerprint not in existing]
+    dup_count = len(transactions) - len(new_txns)
 
     if not new_txns:
         return 0, dup_count, []
@@ -148,9 +142,9 @@ async def confirm_import(
                     f"Duplicatas: {dup_count}, "
                     f"Erros: {len(persist_errors)}"
                 )
-                import_record.processed_at = datetime.utcnow()
+                import_record.completed_at = datetime.now(timezone.utc)
                 await db.commit()
-        except Exception as e:
-            logger.error(f"Erro ao atualizar import {import_id}: {e}")
+        except Exception:
+            logger.exception("Failed to update import %s", import_id)
 
     return saved_count, dup_count, error_messages

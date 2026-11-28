@@ -1,4 +1,4 @@
-from app.lib.shared.state import ClassificationDataState
+from app.services.etl.state import ClassificationDataState
 from app.models import Bank, Provider
 from app.services.etl.stages.opay.constants import ACCOUNT_TYPE_IDENTIFIER
 from app.services.parsers.base import ParsedTransaction

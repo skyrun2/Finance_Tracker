@@ -1,11 +1,13 @@
-from app.core.logging import logger
-from app.lib.shared.state import ClassificationDataState
-from app.lib.types import Category_hinter, Hint
+import logging
+
+from app.services.etl.state import ClassificationDataState
 from app.services.etl.stages.opay.constants import (
     BANK_CHARGES_AND_FEES,
     CARDS,
     CASHBACKS,
     CATEGORIES,
+    CategoryHint,
+    DescriptionHint,
     LOANS,
     OPAY_SAVINGS_PRODUCTS,
     OPAY_SAVINGS_PRODUCTS_FOR_SUB_CAT,
@@ -13,16 +15,18 @@ from app.services.etl.stages.opay.constants import (
 )
 from app.services.parsers.base import ParsedTransaction
 
+logger = logging.getLogger(__name__)
+
 
 def get_category(
     description: str,
     txn: ParsedTransaction,
     state: ClassificationDataState,
-) -> tuple[ParsedTransaction, Hint]:
+) -> tuple[ParsedTransaction, DescriptionHint]:
     desc = description.strip().casefold()
     words = desc.split()
     first_word = words[0] if words else ""
-    hint: Hint = {
+    hint: DescriptionHint = {
         "has_pipe": False,
         "type": None,
         "first_words_len": 0,
@@ -48,7 +52,7 @@ def get_category(
             txn.category_id = cat_obj.id
             txn.category_name = cat_obj.name
         else:
-            logger.warn("opay.category_missing_in_db", category=category_label, description=description)
+            logger.warning("Category '%s' missing in DB for description: %s", category_label, description)
             _fallback_other()
 
     # 1. Pipe-separated transaction details
@@ -65,7 +69,7 @@ def get_category(
             elif merchant in CATEGORIES:
                 assign(merchant)
             else:
-                logger.warn("opay.unclassified_pipe_merchant", merchant=merchant, description=description)
+                logger.warning("Unclassified pipe merchant '%s': %s", merchant, description)
                 _fallback_other()
         else:
             if "data" in first_words:
@@ -84,7 +88,7 @@ def get_category(
             elif "card" in first_words:
                 assign("card")
             else:
-                logger.warn("opay.unclassified_pipe", first_part=first_part, description=description)
+                logger.warning("Unclassified pipe prefix '%s': %s", first_part, description)
                 _fallback_other()
 
     # 2. OPay savings products -> map to SAVINGS transaction type
@@ -116,7 +120,7 @@ def get_category(
 
     # 7. Unclassified
     else:
-        logger.warn("opay.unclassified", first_word=first_word, description=description)
+        logger.warning("Unclassified description (first_word='%s'): %s", first_word, description)
         _fallback_other()
 
     return txn, hint
@@ -125,11 +129,11 @@ def get_category(
 def get_subcategory(
     description: str,
     txn: ParsedTransaction,
-    subcategory_hint: Hint,
+    subcategory_hint: DescriptionHint,
     state: ClassificationDataState,
 ) -> ParsedTransaction:
     desc = description.casefold()
-    category: Category_hinter | str | None = txn.category_name
+    category: CategoryHint | str | None = txn.category_name
     sub_hint = subcategory_hint.get("type")
 
     sub_name: str | None = None

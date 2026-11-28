@@ -10,10 +10,13 @@ import pandas as pd
 from dateutil import parser as date_parser
 from datetime import datetime
 
-from app.core.logging import logger
+import logging
+
 from app.services.parsers.base import BaseParser, ParseResult, ParsedTransaction
 from app.services.etl.stages.classifier import classify_transaction
-from app.lib.shared.state import ClassificationDataState
+from app.services.etl.state import ClassificationDataState
+
+logger = logging.getLogger(__name__)
 
 COLUMN_MAP = {
     "description": "description",
@@ -267,7 +270,7 @@ class OpayParser(BaseParser):
                 raw_amount = str(row.get("Credit(₦)")).strip()
                 amt_type = "INCOME"
             else:
-                logger.warn("opay.xlsx.missing_amount", row=i, description=desc)
+                logger.warning("OPay XLSX row %d missing Debit/Credit amount: %s", i, desc)
                 result.errors.append(f"Row {i}: Missing Debit/Credit amount")
                 continue
 
@@ -276,14 +279,14 @@ class OpayParser(BaseParser):
             try:
                 amount = self._parse_br_amount(raw_amount)
             except InvalidOperation:
-                logger.warn("opay.xlsx.invalid_amount", row=i, raw_amount=raw_amount, description=desc)
+                logger.warning("OPay XLSX row %d invalid amount '%s': %s", i, raw_amount, desc)
                 result.errors.append(f"Row {i}: Invalid amount '{raw_amount}'")
                 continue
 
             try:
                 balance = self._parse_br_amount(raw_bal)
             except InvalidOperation:
-                logger.warn("opay.xlsx.invalid_balance", row=i, raw_bal=raw_bal, description=desc)
+                logger.warning("OPay XLSX row %d invalid balance '%s': %s", i, raw_bal, desc)
                 result.errors.append(f"Row {i}: Invalid balance '{raw_bal}'")
                 continue
 
@@ -291,7 +294,7 @@ class OpayParser(BaseParser):
             try:
                 parsed_date = datetime.strptime(raw_date, "%d %b %Y %H:%M:%S")
             except (ValueError, TypeError):
-                logger.warn("opay.xlsx.invalid_date", row=i, raw_date=raw_date, description=desc)
+                logger.warning("OPay XLSX row %d invalid date '%s': %s", i, raw_date, desc)
                 result.errors.append(f"Row {i}: Invalid date '{raw_date}'")
                 continue
 
@@ -322,10 +325,10 @@ class OpayParser(BaseParser):
 
         result.total_rows = len(rows)
         logger.info(
-            "opay.xlsx.parsed",
-            total_rows=result.total_rows,
-            processed_rows=result.processed_rows,
-            errors=len(result.errors),
+            "OPay XLSX parsed (total_rows=%d, processed_rows=%d, errors=%d)",
+            result.total_rows,
+            result.processed_rows,
+            len(result.errors),
         )
         return result
 

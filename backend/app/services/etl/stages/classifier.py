@@ -1,10 +1,13 @@
 from dataclasses import dataclass
 
-from app.core.logging import logger
-from app.lib.shared.state import ClassificationDataState
+import logging
+
+from app.services.etl.state import ClassificationDataState
 from app.models import Bank, Counterparty, CounterpartyAccount, Provider, Subcategory
 from app.services.etl.stages.opay import classify_opay_transaction
 from app.services.parsers.base import ParsedTransaction
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -37,6 +40,6 @@ def classify_transaction(
             subcategories=state.subcategories,
             txn=classified_txn,
         )
-    except Exception as e:
-        logger.error("opay.classification_failed", description=description, error=str(e), exc_info=True)
+    except Exception:
+        logger.exception("OPay classification failed for description: %s", description)
         raise
