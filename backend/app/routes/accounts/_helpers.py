@@ -1,8 +1,8 @@
 from collections.abc import Sequence
-from sqlalchemy import select
+from sqlalchemy import select,delete
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Account
+from app.models import Account,Transaction,Import
 from app.routes.accounts.schemas import AccountCreate, AccountUpdate
 
 
@@ -51,12 +51,33 @@ async def deactivate_account_records(
     
 
 async def delete_account_record(session: AsyncSession, account: Account) -> None:
+    await session.execute(
+        delete(Transaction).where(Transaction.account_id == account.id)
+    )
+    await session.execute(
+        delete(Import).where(Import.account_id == account.id)
+    )
     await session.delete(account)
     await session.commit()
 
 async def delete_account_records(
     session: AsyncSession, accounts: Sequence[Account]
 ) -> None:
-    for account in accounts:
-        await session.delete(account)
-    await session.commit()    
+    if not accounts:
+        return
+
+    account_ids = [account.id for account in accounts]
+
+    # 1. Delete transactions first (in case transactions also reference imports.id)
+    await session.execute(
+        delete(Transaction).where(Transaction.account_id.in_(account_ids))
+    )
+    # 2. Delete imports tied to those accounts
+    await session.execute(
+        delete(Import).where(Import.account_id.in_(account_ids))
+    )
+    # 3. Delete the accounts
+    await session.execute(
+        delete(Account).where(Account.id.in_(account_ids))
+    )
+    await session.commit()

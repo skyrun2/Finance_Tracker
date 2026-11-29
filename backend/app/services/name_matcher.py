@@ -35,7 +35,9 @@ def subset_token_score(tokens1: list[str], tokens2: list[str]) -> float:
         if best_idx != -1:
             matched_scores.append(best_score)
             available_longer.pop(best_idx)
-
+    # Guard: if any token in the shorter name failed to match at all, it's not a subset
+    if len(matched_scores) < len(shorter):
+        return 0.0
     return (sum(matched_scores) / len(matched_scores)) * 0.98
 
 def compute_similarity(t1: list[str], n1: str, c1: str, t2: list[str], n2: str, c2: str) -> float:

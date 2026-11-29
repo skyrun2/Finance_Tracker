@@ -212,7 +212,7 @@ async def _update_import_status(
             import_record.status = status
             import_record.summary = summary
             if status == "completed":
-                import_record.completed_at = datetime.now(timezone.utc)
+                import_record.completed_at = datetime.now()
             await db.commit()
     except Exception:
         logger.exception("Failed to update import status (import_id=%s)", import_id)
