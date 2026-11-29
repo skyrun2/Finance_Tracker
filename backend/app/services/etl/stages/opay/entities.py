@@ -1,8 +1,8 @@
-from app.lib.shared.state import ClassificationDataState
+from app.services.etl.state import ClassificationDataState
 from app.models import Bank, Provider
 from app.services.etl.stages.opay.constants import ACCOUNT_TYPE_IDENTIFIER
 from app.services.parsers.base import ParsedTransaction
-
+from app.services.name_matcher import StreamingNameMatcher
 
 def get_bank(
     description: str,
@@ -14,10 +14,11 @@ def get_bank(
     parts = description.split("|")
     if len(parts) < 2:
         return None
-    bank_name = parts[1].strip().casefold()
-    if not bank_name:
+    raw_bank_name = parts[1].strip().casefold()
+    if not raw_bank_name:
         return None
-    return state.get_or_create_bank(name=bank_name)
+    resolved_bank_name = state.resolve_bank_name(raw_name=raw_bank_name)
+    return state.get_or_create_bank(name=resolved_bank_name)
 
 
 def get_provider(
@@ -46,16 +47,16 @@ def get_provider(
 def _link_counterparty(
     txn: ParsedTransaction,
     state: ClassificationDataState,
-    acc_name: str,
+    account_name: str,
     identifier: str,
     acc_type: str | None,
     bank: Bank | None = None,
     provider: Provider | None = None,
 ) -> ParsedTransaction:
-    if not acc_name or not identifier or not acc_type:
+    if not account_name or not identifier or not acc_type:
         return txn
 
-    counterparty = state.get_or_create_counterparty(name=acc_name)
+    counterparty = state.get_or_create_counterparty(name=account_name)
     txn.counterparty_id = counterparty.id
     txn.counterparty_name = counterparty.name
 
@@ -92,15 +93,17 @@ def get_counterparty(
             return txn
         first_part = parts[0].strip()
         if "from" in first_part and "pos business" in first_part:
-            acc_name = first_part.split("pos business", 1)[1].strip()
+            raw_account_name = first_part.split("pos business", 1)[1].strip()
         elif "from" in first_part:
-            acc_name = first_part.split("from", 1)[1].strip()
+            raw_account_name = first_part.split("from", 1)[1].strip()
         elif "to pos transfer-" in first_part:
-            acc_name = first_part.split("to pos transfer-", 1)[1].strip()
+            raw_account_name = first_part.split("to pos transfer-", 1)[1].strip()
         elif "to" in first_part:
-            acc_name = first_part.split("to", 1)[1].strip()
+            raw_account_name = first_part.split("to", 1)[1].strip()
         else:
             return txn
+                
+        resolved_account_name = state.resolve_account_name(raw_name=raw_account_name)
 
         identifier = parts[2].strip()
         acc_type = ACCOUNT_TYPE_IDENTIFIER.get("transfer")
@@ -108,7 +111,7 @@ def get_counterparty(
         return _link_counterparty(
             txn=txn,
             state=state,
-            acc_name=acc_name,
+            account_name=resolved_account_name,
             identifier=identifier,
             acc_type=acc_type,
             bank=bank,
@@ -124,7 +127,7 @@ def get_counterparty(
         return _link_counterparty(
             txn=txn,
             state=state,
-            acc_name=identifier,
+            account_name=identifier,
             identifier=identifier,
             acc_type=acc_type,
             provider=provider,
@@ -139,7 +142,7 @@ def get_counterparty(
         return _link_counterparty(
             txn=txn,
             state=state,
-            acc_name=identifier,
+            account_name=identifier,
             identifier=identifier,
             acc_type=acc_type,
             provider=provider,

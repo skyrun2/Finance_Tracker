@@ -65,6 +65,29 @@ CATEGORIES = {
     "cashback": "Cashback & Rewards",
 }
 
+from typing import Literal, TypedDict
+
+
+class DescriptionHint(TypedDict):
+    has_pipe: bool
+    type: str | None
+    first_words_len: int
+
+
+CategoryHint = Literal[
+    "Bills & Utilities",
+    "Transfers",
+    "Self Transfers",
+    "Savings",
+    "Shopping & Payments",
+    "Card Payments",
+    "Betting & Gaming",
+    "Loans & Debt",
+    "Bank Charges & Taxes",
+    "Cashback & Rewards",
+    "Other",
+]
+
 ACCOUNT_TYPE_IDENTIFIER = {
     "airtime": "phone_number",
     "mobile data": "phone_number",

@@ -1,0 +1,1 @@
+export { IncomeExpensesView } from "./components/income-expenses-view"

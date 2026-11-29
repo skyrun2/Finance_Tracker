@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react"
 import { ResponsiveContainer, PieChart, Pie, Cell, Sector } from "recharts"
-import { formatCurrency, naira } from "@/lib/constants"
+import { naira } from "@/constants/app-constants"; import { formatCurrency } from "@/utils/format-utils"
 import { useVisibility } from "@/hooks/use-visibility"
 
 export interface CategoryDonutDatum {

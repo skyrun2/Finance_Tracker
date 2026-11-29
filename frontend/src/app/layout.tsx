@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
-import { Providers } from "@/components/layout/Providers"
+import { OnboardingGuardGate } from "@/components/layout/onboarding-guard-gate"
+import { Providers } from "@/components/layout/app-providers"
+import { DemoModeBanner } from "@/components/shared/demo-mode-banner"
 import { SidebarNav } from "@/components/shared/sidebar-nav"
 
 const inter = Inter({ subsets: ["latin"] })
@@ -23,8 +25,10 @@ export default function RootLayout({
           <div className="min-h-screen flex flex-col lg:flex-row">
             <SidebarNav />
             <main className="flex-1 px-4 py-6 sm:px-8 max-w-7xl w-full mx-auto">
+              <DemoModeBanner />
               {children}
             </main>
+            <OnboardingGuardGate />
           </div>
         </Providers>
       </body>

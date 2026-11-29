@@ -1,0 +1,6356 @@
+{
+ "/api/health": {
+  "body": {
+   "status": "ok"
+  },
+  "status": 200
+ },
+ "/api/v1/accounts": {
+  "body": [],
+  "status": 200
+ },
+ "/api/v1/accounts/missing-id": {
+  "body": {
+   "detail": "Account not found"
+  },
+  "status": 404
+ },
+ "/api/v1/categories": {
+  "body": [
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "71a33863-0e4a-467a-bad8-1e862e63f120",
+    "is_active": true,
+    "is_system": true,
+    "name": "Bills & Utilities",
+    "spending": "24410.00",
+    "subcategories": [
+     {
+      "category_id": "71a33863-0e4a-467a-bad8-1e862e63f120",
+      "id": "7dc49faf-d43b-4ace-9d9a-fd5187ada077",
+      "is_active": true,
+      "is_system": false,
+      "name": "airtime"
+     },
+     {
+      "category_id": "71a33863-0e4a-467a-bad8-1e862e63f120",
+      "id": "24d2c87a-a148-4662-b0da-ee7fdeb5cb0e",
+      "is_active": true,
+      "is_system": false,
+      "name": "mobile data"
+     }
+    ]
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+    "is_active": true,
+    "is_system": true,
+    "name": "Transfers",
+    "spending": "154849.34",
+    "subcategories": [
+     {
+      "category_id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+      "id": "3e8e4925-2562-4da4-85c0-214c94d9bd10",
+      "is_active": true,
+      "is_system": false,
+      "name": "pos"
+     }
+    ]
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "c2ea3a08-e73a-4359-971d-884e43706f57",
+    "is_active": true,
+    "is_system": true,
+    "name": "Self Transfers",
+    "spending": "0",
+    "subcategories": []
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+    "is_active": true,
+    "is_system": true,
+    "name": "Savings",
+    "spending": "0",
+    "subcategories": [
+     {
+      "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+      "id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+      "is_active": true,
+      "is_system": false,
+      "name": "owealth"
+     },
+     {
+      "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+      "id": "be2ce408-2f76-4880-9910-f1eebdfc9711",
+      "is_active": true,
+      "is_system": false,
+      "name": "safebox"
+     },
+     {
+      "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+      "id": "99f51f42-ac02-433f-9ade-5f4505023778",
+      "is_active": true,
+      "is_system": false,
+      "name": "spend & save"
+     },
+     {
+      "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+      "id": "09fbf8f3-521b-4d3f-81eb-048d2e41fadb",
+      "is_active": true,
+      "is_system": false,
+      "name": "targets"
+     }
+    ]
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "34f47e3c-8074-49a8-bafa-601d4e17032e",
+    "is_active": true,
+    "is_system": true,
+    "name": "Shopping & Payments",
+    "spending": "5268.00",
+    "subcategories": []
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "9368ec3d-1b25-41a0-a9c4-d53ad227c335",
+    "is_active": true,
+    "is_system": true,
+    "name": "Card Payments",
+    "spending": "0",
+    "subcategories": [
+     {
+      "category_id": "9368ec3d-1b25-41a0-a9c4-d53ad227c335",
+      "id": "5f3de7f6-11b2-4d3b-a8bd-cd13feb59d31",
+      "is_active": true,
+      "is_system": false,
+      "name": "opay card"
+     }
+    ]
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "bad90292-75f1-4bf2-a694-068e9860da2c",
+    "is_active": true,
+    "is_system": true,
+    "name": "Betting & Gaming",
+    "spending": "0",
+    "subcategories": []
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "661ba6a7-8f34-494a-82bb-6e0916df4aa9",
+    "is_active": true,
+    "is_system": true,
+    "name": "Loans & Debt",
+    "spending": "0",
+    "subcategories": [
+     {
+      "category_id": "661ba6a7-8f34-494a-82bb-6e0916df4aa9",
+      "id": "2e8ed802-9550-46b8-9e09-7571a6bdc8a3",
+      "is_active": true,
+      "is_system": false,
+      "name": "easemoni loan"
+     }
+    ]
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "0ab22b4c-3603-40e4-bca2-8ffe28d8f727",
+    "is_active": true,
+    "is_system": true,
+    "name": "Bank Charges & Taxes",
+    "spending": "164.00",
+    "subcategories": [
+     {
+      "category_id": "0ab22b4c-3603-40e4-bca2-8ffe28d8f727",
+      "id": "d91053e2-37fe-420c-8641-7b765a15a428",
+      "is_active": true,
+      "is_system": false,
+      "name": "ussd charges"
+     },
+     {
+      "category_id": "0ab22b4c-3603-40e4-bca2-8ffe28d8f727",
+      "id": "263bea58-17d6-44ee-b8db-ef1eeeeba509",
+      "is_active": true,
+      "is_system": false,
+      "name": "emt levy"
+     },
+     {
+      "category_id": "0ab22b4c-3603-40e4-bca2-8ffe28d8f727",
+      "id": "b626ca2e-396f-406e-bcd4-37392b60f9bb",
+      "is_active": true,
+      "is_system": false,
+      "name": "stamp duty"
+     },
+     {
+      "category_id": "0ab22b4c-3603-40e4-bca2-8ffe28d8f727",
+      "id": "6b7b71b3-a2e9-4d0e-a8c5-a2fa02e7ce22",
+      "is_active": true,
+      "is_system": false,
+      "name": "vat & transfer fees"
+     },
+     {
+      "category_id": "0ab22b4c-3603-40e4-bca2-8ffe28d8f727",
+      "id": "5e74646f-5ae7-40d9-a6d6-c25200cb94c1",
+      "is_active": true,
+      "is_system": false,
+      "name": "card maintenance fees"
+     }
+    ]
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "cd4e4942-454e-4b00-a82b-8f097ff089f6",
+    "is_active": true,
+    "is_system": true,
+    "name": "Cashback & Rewards",
+    "spending": "0",
+    "subcategories": [
+     {
+      "category_id": "cd4e4942-454e-4b00-a82b-8f097ff089f6",
+      "id": "972a7261-ce8a-4104-9865-65882ddbb499",
+      "is_active": true,
+      "is_system": false,
+      "name": "voucher"
+     }
+    ]
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "02bd666d-316e-4738-b6a5-3039a73aee41",
+    "is_active": true,
+    "is_system": true,
+    "name": "Other",
+    "spending": "0",
+    "subcategories": []
+   }
+  ],
+  "status": 200
+ },
+ "/api/v1/categories/71a33863-0e4a-467a-bad8-1e862e63f120": {
+  "body": {
+   "created_at": "2026-11-21T21:21:58.514345",
+   "id": "71a33863-0e4a-467a-bad8-1e862e63f120",
+   "is_active": true,
+   "is_system": true,
+   "name": "Bills & Utilities",
+   "spending": "0",
+   "subcategories": [
+    {
+     "category_id": "71a33863-0e4a-467a-bad8-1e862e63f120",
+     "id": "7dc49faf-d43b-4ace-9d9a-fd5187ada077",
+     "is_active": true,
+     "is_system": false,
+     "name": "airtime"
+    },
+    {
+     "category_id": "71a33863-0e4a-467a-bad8-1e862e63f120",
+     "id": "24d2c87a-a148-4662-b0da-ee7fdeb5cb0e",
+     "is_active": true,
+     "is_system": false,
+     "name": "mobile data"
+    }
+   ]
+  },
+  "status": 200
+ },
+ "/api/v1/categories/missing-id": {
+  "body": {
+   "detail": "Category not found"
+  },
+  "status": 404
+ },
+ "/api/v1/categories?month=3&year=2026": {
+  "body": [
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "71a33863-0e4a-467a-bad8-1e862e63f120",
+    "is_active": true,
+    "is_system": true,
+    "name": "Bills & Utilities",
+    "spending": "25350.00",
+    "subcategories": [
+     {
+      "category_id": "71a33863-0e4a-467a-bad8-1e862e63f120",
+      "id": "7dc49faf-d43b-4ace-9d9a-fd5187ada077",
+      "is_active": true,
+      "is_system": false,
+      "name": "airtime"
+     },
+     {
+      "category_id": "71a33863-0e4a-467a-bad8-1e862e63f120",
+      "id": "24d2c87a-a148-4662-b0da-ee7fdeb5cb0e",
+      "is_active": true,
+      "is_system": false,
+      "name": "mobile data"
+     }
+    ]
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+    "is_active": true,
+    "is_system": true,
+    "name": "Transfers",
+    "spending": "114481.12",
+    "subcategories": [
+     {
+      "category_id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+      "id": "3e8e4925-2562-4da4-85c0-214c94d9bd10",
+      "is_active": true,
+      "is_system": false,
+      "name": "pos"
+     }
+    ]
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "c2ea3a08-e73a-4359-971d-884e43706f57",
+    "is_active": true,
+    "is_system": true,
+    "name": "Self Transfers",
+    "spending": "0",
+    "subcategories": []
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+    "is_active": true,
+    "is_system": true,
+    "name": "Savings",
+    "spending": "0",
+    "subcategories": [
+     {
+      "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+      "id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+      "is_active": true,
+      "is_system": false,
+      "name": "owealth"
+     },
+     {
+      "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+      "id": "be2ce408-2f76-4880-9910-f1eebdfc9711",
+      "is_active": true,
+      "is_system": false,
+      "name": "safebox"
+     },
+     {
+      "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+      "id": "99f51f42-ac02-433f-9ade-5f4505023778",
+      "is_active": true,
+      "is_system": false,
+      "name": "spend & save"
+     },
+     {
+      "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+      "id": "09fbf8f3-521b-4d3f-81eb-048d2e41fadb",
+      "is_active": true,
+      "is_system": false,
+      "name": "targets"
+     }
+    ]
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "34f47e3c-8074-49a8-bafa-601d4e17032e",
+    "is_active": true,
+    "is_system": true,
+    "name": "Shopping & Payments",
+    "spending": "500.00",
+    "subcategories": []
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "9368ec3d-1b25-41a0-a9c4-d53ad227c335",
+    "is_active": true,
+    "is_system": true,
+    "name": "Card Payments",
+    "spending": "0",
+    "subcategories": [
+     {
+      "category_id": "9368ec3d-1b25-41a0-a9c4-d53ad227c335",
+      "id": "5f3de7f6-11b2-4d3b-a8bd-cd13feb59d31",
+      "is_active": true,
+      "is_system": false,
+      "name": "opay card"
+     }
+    ]
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "bad90292-75f1-4bf2-a694-068e9860da2c",
+    "is_active": true,
+    "is_system": true,
+    "name": "Betting & Gaming",
+    "spending": "450.00",
+    "subcategories": []
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "661ba6a7-8f34-494a-82bb-6e0916df4aa9",
+    "is_active": true,
+    "is_system": true,
+    "name": "Loans & Debt",
+    "spending": "6412.00",
+    "subcategories": [
+     {
+      "category_id": "661ba6a7-8f34-494a-82bb-6e0916df4aa9",
+      "id": "2e8ed802-9550-46b8-9e09-7571a6bdc8a3",
+      "is_active": true,
+      "is_system": false,
+      "name": "easemoni loan"
+     }
+    ]
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "0ab22b4c-3603-40e4-bca2-8ffe28d8f727",
+    "is_active": true,
+    "is_system": true,
+    "name": "Bank Charges & Taxes",
+    "spending": "10.00",
+    "subcategories": [
+     {
+      "category_id": "0ab22b4c-3603-40e4-bca2-8ffe28d8f727",
+      "id": "d91053e2-37fe-420c-8641-7b765a15a428",
+      "is_active": true,
+      "is_system": false,
+      "name": "ussd charges"
+     },
+     {
+      "category_id": "0ab22b4c-3603-40e4-bca2-8ffe28d8f727",
+      "id": "263bea58-17d6-44ee-b8db-ef1eeeeba509",
+      "is_active": true,
+      "is_system": false,
+      "name": "emt levy"
+     },
+     {
+      "category_id": "0ab22b4c-3603-40e4-bca2-8ffe28d8f727",
+      "id": "b626ca2e-396f-406e-bcd4-37392b60f9bb",
+      "is_active": true,
+      "is_system": false,
+      "name": "stamp duty"
+     },
+     {
+      "category_id": "0ab22b4c-3603-40e4-bca2-8ffe28d8f727",
+      "id": "6b7b71b3-a2e9-4d0e-a8c5-a2fa02e7ce22",
+      "is_active": true,
+      "is_system": false,
+      "name": "vat & transfer fees"
+     },
+     {
+      "category_id": "0ab22b4c-3603-40e4-bca2-8ffe28d8f727",
+      "id": "5e74646f-5ae7-40d9-a6d6-c25200cb94c1",
+      "is_active": true,
+      "is_system": false,
+      "name": "card maintenance fees"
+     }
+    ]
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "cd4e4942-454e-4b00-a82b-8f097ff089f6",
+    "is_active": true,
+    "is_system": true,
+    "name": "Cashback & Rewards",
+    "spending": "0",
+    "subcategories": [
+     {
+      "category_id": "cd4e4942-454e-4b00-a82b-8f097ff089f6",
+      "id": "972a7261-ce8a-4104-9865-65882ddbb499",
+      "is_active": true,
+      "is_system": false,
+      "name": "voucher"
+     }
+    ]
+   },
+   {
+    "created_at": "2026-11-21T21:21:58.514345",
+    "id": "02bd666d-316e-4738-b6a5-3039a73aee41",
+    "is_active": true,
+    "is_system": true,
+    "name": "Other",
+    "spending": "0",
+    "subcategories": []
+   }
+  ],
+  "status": 200
+ },
+ "/api/v1/dashboard/category-breakdown": {
+  "body": {
+   "detail": "'NoneType' object has no attribute 'transaction_date'"
+  },
+  "status": 500
+ },
+ "/api/v1/dashboard/category-breakdown?get_all=true&exclude_internal=true": {
+  "body": {
+   "detail": "'NoneType' object has no attribute 'transaction_date'"
+  },
+  "status": 500
+ },
+ "/api/v1/dashboard/category-breakdown?months=3&txn_type=INCOME": {
+  "body": {
+   "detail": "'NoneType' object has no attribute 'transaction_date'"
+  },
+  "status": 500
+ },
+ "/api/v1/dashboard/daily-history?days=5": {
+  "body": [
+   {
+    "close_balance": 0.0,
+    "day": 24,
+    "expense": 0.0,
+    "income": 0.0,
+    "month": 11,
+    "open_balance": 0.0,
+    "year": 2026
+   },
+   {
+    "close_balance": 0.0,
+    "day": 25,
+    "expense": 0.0,
+    "income": 0.0,
+    "month": 11,
+    "open_balance": 0.0,
+    "year": 2026
+   },
+   {
+    "close_balance": 0.0,
+    "day": 26,
+    "expense": 0.0,
+    "income": 0.0,
+    "month": 11,
+    "open_balance": 0.0,
+    "year": 2026
+   },
+   {
+    "close_balance": 0.0,
+    "day": 27,
+    "expense": 0.0,
+    "income": 0.0,
+    "month": 11,
+    "open_balance": 0.0,
+    "year": 2026
+   },
+   {
+    "close_balance": 0.0,
+    "day": 28,
+    "expense": 0.0,
+    "income": 0.0,
+    "month": 11,
+    "open_balance": 0.0,
+    "year": 2026
+   }
+  ],
+  "status": 200
+ },
+ "/api/v1/dashboard/external-flow": {
+  "body": [],
+  "status": 200
+ },
+ "/api/v1/dashboard/external-flow?get_all=true": {
+  "body": [],
+  "status": 200
+ },
+ "/api/v1/dashboard/external-flow?months=3": {
+  "body": [],
+  "status": 200
+ },
+ "/api/v1/dashboard/monthly-history": {
+  "body": [
+   {
+    "close_balance": 0.0,
+    "day": 28,
+    "expense": 0.0,
+    "income": 0.0,
+    "month": 6,
+    "open_balance": 0.0,
+    "year": 2026
+   },
+   {
+    "close_balance": 0.0,
+    "day": 28,
+    "expense": 0.0,
+    "income": 0.0,
+    "month": 7,
+    "open_balance": 0.0,
+    "year": 2026
+   },
+   {
+    "close_balance": 0.0,
+    "day": 28,
+    "expense": 0.0,
+    "income": 0.0,
+    "month": 8,
+    "open_balance": 0.0,
+    "year": 2026
+   },
+   {
+    "close_balance": 0.0,
+    "day": 28,
+    "expense": 0.0,
+    "income": 0.0,
+    "month": 9,
+    "open_balance": 0.0,
+    "year": 2026
+   },
+   {
+    "close_balance": 0.0,
+    "day": 28,
+    "expense": 0.0,
+    "income": 0.0,
+    "month": 10,
+    "open_balance": 0.0,
+    "year": 2026
+   },
+   {
+    "close_balance": 0.0,
+    "day": 28,
+    "expense": 0.0,
+    "income": 0.0,
+    "month": 11,
+    "open_balance": 0.0,
+    "year": 2026
+   }
+  ],
+  "status": 200
+ },
+ "/api/v1/dashboard/monthly-history?months=3": {
+  "body": [
+   {
+    "close_balance": 0.0,
+    "day": 28,
+    "expense": 0.0,
+    "income": 0.0,
+    "month": 9,
+    "open_balance": 0.0,
+    "year": 2026
+   },
+   {
+    "close_balance": 0.0,
+    "day": 28,
+    "expense": 0.0,
+    "income": 0.0,
+    "month": 10,
+    "open_balance": 0.0,
+    "year": 2026
+   },
+   {
+    "close_balance": 0.0,
+    "day": 28,
+    "expense": 0.0,
+    "income": 0.0,
+    "month": 11,
+    "open_balance": 0.0,
+    "year": 2026
+   }
+  ],
+  "status": 200
+ },
+ "/api/v1/dashboard/summary": {
+  "body": {
+   "active_accounts_count": 0,
+   "active_month": 11,
+   "active_year": 2026,
+   "balance_diff": "0",
+   "earliest_date": null,
+   "expenses_by_category": [],
+   "external_expense": "0",
+   "external_income": "0",
+   "internal_transfers": "0",
+   "investment_balance": "0",
+   "latest_date": null,
+   "monthly_expense": "0",
+   "monthly_income": "0",
+   "recent_transactions": [],
+   "savings_balance": "0",
+   "total_balance": "0",
+   "total_transactions": 0,
+   "uncategorized_count": 0
+  },
+  "status": 200
+ },
+ "/api/v1/dashboard/summary?get_all=true": {
+  "body": {
+   "active_accounts_count": 0,
+   "active_month": 11,
+   "active_year": 2026,
+   "balance_diff": "0",
+   "earliest_date": null,
+   "expenses_by_category": [],
+   "external_expense": "0",
+   "external_income": "0",
+   "internal_transfers": "0",
+   "investment_balance": "0",
+   "latest_date": null,
+   "monthly_expense": "0",
+   "monthly_income": "0",
+   "recent_transactions": [],
+   "savings_balance": "0",
+   "total_balance": "0",
+   "total_transactions": 0,
+   "uncategorized_count": 0
+  },
+  "status": 200
+ },
+ "/api/v1/dashboard/summary?months=3": {
+  "body": {
+   "detail": "'NoneType' object has no attribute 'transaction_date'"
+  },
+  "status": 500
+ },
+ "/api/v1/dashboard/yearly-history?years=2": {
+  "body": [
+   {
+    "close_balance": 0.0,
+    "day": 31,
+    "expense": 0.0,
+    "income": 0.0,
+    "month": 12,
+    "open_balance": 0.0,
+    "year": 2025
+   },
+   {
+    "close_balance": 0.0,
+    "day": 31,
+    "expense": 0.0,
+    "income": 0.0,
+    "month": 12,
+    "open_balance": 0.0,
+    "year": 2026
+   }
+  ],
+  "status": 200
+ },
+ "/api/v1/goals": {
+  "body": [],
+  "status": 200
+ },
+ "/api/v1/goals/missing-id": {
+  "body": {
+   "detail": "Goal not found"
+  },
+  "status": 404
+ },
+ "/api/v1/imports": {
+  "body": {
+   "data": [
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": "2026-11-24T20:28:47.434891",
+     "created_at": "2026-11-24T21:28:18.003443",
+     "error_rows": 0,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "processed_rows": 13100,
+     "status": "completed",
+     "summary": "Processed: 13255\nImported: 13100\nDuplicates: 0\nParsing errors: 20",
+     "total_rows": 13255,
+     "transaction_count": 13100
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T20:48:16.967846",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "0e386214-aece-41c8-8dcf-d448cd3d94f5",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T20:37:53.650031",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "86a39372-a01f-48f6-9cc7-ca76268787ac",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T20:33:23.597162",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "b9c0c0d6-345d-4c68-9d72-681a704327fe",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T20:31:32.421301",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "b62b23e0-4ad1-4ae1-bcda-63dcc98da1cc",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T08:12:38.124629",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "e0f093ab-c03a-4795-bda5-cf6551fc11ba",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T08:11:00.317322",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "34778590-baea-4e21-bd45-186ad12b3723",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T08:10:07.817616",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "f58b7490-7c54-4e20-a5c9-0efcc5e5f4d8",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T08:07:46.556625",
+     "error_rows": 0,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "117bf9ef-01a6-48eb-8c7f-e0e0a7302b74",
+     "processed_rows": 0,
+     "status": "uploaded",
+     "summary": null,
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T08:06:51.607551",
+     "error_rows": 0,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "8326c1db-1ff8-4a15-878d-808563fc0511",
+     "processed_rows": 0,
+     "status": "uploaded",
+     "summary": null,
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T07:59:35.890664",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "3e7f89d0-d15b-4bc9-9ff9-cb380177e95f",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T07:58:09.992714",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "9ce7e818-9345-4257-a81a-ce47c8fb10a8",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T07:57:33.185604",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "ee2efe84-4df9-4b9b-9765-8be933ceb586",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T07:57:02.694186",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "b1a18b1e-ea07-43b2-a1ab-8b158881b6c0",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T07:55:39.851781",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "dd8b6673-6abb-4410-b524-6815f8d26e03",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T07:53:06.250027",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "8cb39203-5e77-4fe0-b647-6ff181d90e76",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T07:52:22.646692",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "1b4f40b1-dc0e-4736-8973-be028394a8c9",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T07:51:26.610480",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "cb6eb864-b6a1-4e43-a407-059fdce5d407",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T07:50:46.222603",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "97a2ada5-efa3-46ad-98da-a1129e1915a0",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T07:49:02.138308",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "b276ae31-6c8b-4f67-9627-2177d2b440e2",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    }
+   ],
+   "page": 1,
+   "per_page": 20,
+   "total": 121
+  },
+  "status": 200
+ },
+ "/api/v1/imports/5f542d76-2d38-47d0-bb7a-0050e2f22eef": {
+  "body": {
+   "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+   "completed_at": "2026-11-24T20:28:47.434891",
+   "created_at": "2026-11-24T21:28:18.003443",
+   "error_log": null,
+   "error_rows": 0,
+   "file_type": "xlsx",
+   "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+   "id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+   "processed_rows": 13100,
+   "status": "completed",
+   "summary": "Processed: 13255\nImported: 13100\nDuplicates: 0\nParsing errors: 20",
+   "total_rows": 13255,
+   "transaction_count": 13100
+  },
+  "status": 200
+ },
+ "/api/v1/imports/missing-id": {
+  "body": {
+   "detail": "Import not found"
+  },
+  "status": 404
+ },
+ "/api/v1/imports?page=1&per_page=5": {
+  "body": {
+   "data": [
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": "2026-11-24T20:28:47.434891",
+     "created_at": "2026-11-24T21:28:18.003443",
+     "error_rows": 0,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "processed_rows": 13100,
+     "status": "completed",
+     "summary": "Processed: 13255\nImported: 13100\nDuplicates: 0\nParsing errors: 20",
+     "total_rows": 13255,
+     "transaction_count": 13100
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T20:48:16.967846",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "0e386214-aece-41c8-8dcf-d448cd3d94f5",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T20:37:53.650031",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "86a39372-a01f-48f6-9cc7-ca76268787ac",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T20:33:23.597162",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "b9c0c0d6-345d-4c68-9d72-681a704327fe",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "completed_at": null,
+     "created_at": "2026-11-24T20:31:32.421301",
+     "error_rows": 13187,
+     "file_type": "xlsx",
+     "filename": "OLISADUBEM EDWINDIVINE OMEGBU_9033753156_20261106110406.xlsx",
+     "id": "b62b23e0-4ad1-4ae1-bcda-63dcc98da1cc",
+     "processed_rows": 24657,
+     "status": "error",
+     "summary": "Processed: 24657\nImported: 0\nDuplicates: 0\nParsing errors: 20\nPersistence errors: 13187",
+     "total_rows": 0,
+     "transaction_count": 0
+    }
+   ],
+   "page": 1,
+   "per_page": 5,
+   "total": 121
+  },
+  "status": 200
+ },
+ "/api/v1/investments": {
+  "body": [],
+  "status": 200
+ },
+ "/api/v1/investments/flows": {
+  "body": {
+   "detail": "(sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) <class 'asyncpg.exceptions.UndefinedFunctionError'>: function strftime(character varying, timestamp without time zone) does not exist\nHINT:  No function matches the given name and argument types. You might need to add explicit type casts.\n[SQL: SELECT strftime($1::VARCHAR, transactions.transaction_date) AS month, strftime($2::VARCHAR, transactions.transaction_date) AS year, transactions.description, sum(transactions.amount) AS total \nFROM transactions \nWHERE transactions.transaction_date >= $3::DATE AND transactions.type = $4::VARCHAR GROUP BY strftime($5::VARCHAR, transactions.transaction_date), strftime($6::VARCHAR, transactions.transaction_date), transactions.description ORDER BY strftime($7::VARCHAR, transactions.transaction_date), strftime($8::VARCHAR, transactions.transaction_date)]\n[parameters: ('%m', '%Y', datetime.date(2026, 10, 1), 'TRANSFER', '%m', '%Y', '%Y', '%m')]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+  },
+  "status": 500
+ },
+ "/api/v1/investments/flows?months=0": {
+  "body": {
+   "detail": [
+    {
+     "ctx": {
+      "ge": 1
+     },
+     "input": "0",
+     "loc": [
+      "query",
+      "months"
+     ],
+     "msg": "Input should be greater than or equal to 1",
+     "type": "greater_than_equal"
+    }
+   ]
+  },
+  "status": 422
+ },
+ "/api/v1/investments/flows?months=6": {
+  "body": {
+   "detail": "(sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) <class 'asyncpg.exceptions.UndefinedFunctionError'>: function strftime(character varying, timestamp without time zone) does not exist\nHINT:  No function matches the given name and argument types. You might need to add explicit type casts.\n[SQL: SELECT strftime($1::VARCHAR, transactions.transaction_date) AS month, strftime($2::VARCHAR, transactions.transaction_date) AS year, transactions.description, sum(transactions.amount) AS total \nFROM transactions \nWHERE transactions.transaction_date >= $3::DATE AND transactions.type = $4::VARCHAR GROUP BY strftime($5::VARCHAR, transactions.transaction_date), strftime($6::VARCHAR, transactions.transaction_date), transactions.description ORDER BY strftime($7::VARCHAR, transactions.transaction_date), strftime($8::VARCHAR, transactions.transaction_date)]\n[parameters: ('%m', '%Y', datetime.date(2026, 6, 1), 'TRANSFER', '%m', '%Y', '%Y', '%m')]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+  },
+  "status": 500
+ },
+ "/api/v1/investments/history": {
+  "body": [],
+  "status": 200
+ },
+ "/api/v1/investments/history?months=3": {
+  "body": [],
+  "status": 200
+ },
+ "/api/v1/savings": {
+  "body": {
+   "detail": "(sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) <class 'asyncpg.exceptions.UndefinedFunctionError'>: function strftime(character varying, timestamp without time zone) does not exist\nHINT:  No function matches the given name and argument types. You might need to add explicit type casts.\n[SQL: SELECT strftime($1::VARCHAR, transactions.transaction_date) AS year, strftime($2::VARCHAR, transactions.transaction_date) AS month, coalesce(sum(transactions.amount), $3::INTEGER) AS volume, count(transactions.id) AS count \nFROM transactions LEFT OUTER JOIN categories ON transactions.category_id = categories.id \nWHERE transactions.account_id IN (SELECT accounts.id \nFROM accounts \nWHERE accounts.is_active = true) AND (transactions.type = $4::VARCHAR OR lower(categories.name) = $5::VARCHAR) GROUP BY strftime($6::VARCHAR, transactions.transaction_date), strftime($7::VARCHAR, transactions.transaction_date) ORDER BY strftime($8::VARCHAR, transactions.transaction_date) DESC, strftime($9::VARCHAR, transactions.transaction_date) DESC \n LIMIT $10::INTEGER]\n[parameters: ('%Y', '%m', 0, 'SAVINGS', 'savings', '%Y', '%m', '%Y', '%m', 6)]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+  },
+  "status": 500
+ },
+ "/api/v1/savings?months=3": {
+  "body": {
+   "detail": "(sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) <class 'asyncpg.exceptions.UndefinedFunctionError'>: function strftime(character varying, timestamp without time zone) does not exist\nHINT:  No function matches the given name and argument types. You might need to add explicit type casts.\n[SQL: SELECT strftime($1::VARCHAR, transactions.transaction_date) AS year, strftime($2::VARCHAR, transactions.transaction_date) AS month, coalesce(sum(transactions.amount), $3::INTEGER) AS volume, count(transactions.id) AS count \nFROM transactions LEFT OUTER JOIN categories ON transactions.category_id = categories.id \nWHERE transactions.account_id IN (SELECT accounts.id \nFROM accounts \nWHERE accounts.is_active = true) AND (transactions.type = $4::VARCHAR OR lower(categories.name) = $5::VARCHAR) GROUP BY strftime($6::VARCHAR, transactions.transaction_date), strftime($7::VARCHAR, transactions.transaction_date) ORDER BY strftime($8::VARCHAR, transactions.transaction_date) DESC, strftime($9::VARCHAR, transactions.transaction_date) DESC \n LIMIT $10::INTEGER]\n[parameters: ('%Y', '%m', 0, 'SAVINGS', 'savings', '%Y', '%m', '%Y', '%m', 3)]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+  },
+  "status": 500
+ },
+ "/api/v1/transactions/8c4f62e8-02aa-41b1-98bf-6e63d2f3ea55": {
+  "body": {
+   "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+   "account_name": "jyyf",
+   "amount": "800.00",
+   "balance": "61172.68",
+   "bank_name": null,
+   "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+   "category_name": "Savings",
+   "counterparty_account_id": null,
+   "counterparty_id": null,
+   "counterparty_name": null,
+   "created_at": "2026-11-24T21:28:18.099486",
+   "description": "OWealth Withdrawal(Transaction Payment)",
+   "due_date": null,
+   "external_id": "261105010201234494141863",
+   "fingerprint": "8eea8f10f668e93f3b055036e3113fa3b433c3e0f77c9997ac8859678b89e107",
+   "id": "8c4f62e8-02aa-41b1-98bf-6e63d2f3ea55",
+   "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+   "is_internal": true,
+   "is_recurring": false,
+   "notes": "",
+   "original_description": "OWealth Withdrawal(Transaction Payment)",
+   "payment_date": null,
+   "provider_id": null,
+   "provider_name": null,
+   "status": "CLEARED",
+   "subcategory_id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+   "subcategory_name": "owealth",
+   "transaction_date": "2026-11-05T19:39:01",
+   "type": "SAVINGS"
+  },
+  "status": 200
+ },
+ "/api/v1/transactions/filters/options": {
+  "body": {
+   "banks": [
+    {
+     "id": "c368b581-ce55-4e46-8059-5fed3c0a2f22",
+     "name": "9psb"
+    },
+    {
+     "id": "a2d06907-9340-4e86-a1cb-c7ce46b401d3",
+     "name": "access bank"
+    },
+    {
+     "id": "123fd9f7-052b-40dc-aef0-ceb72bdb7e49",
+     "name": "accessbank"
+    },
+    {
+     "id": "3b9e1e48-eb34-4a54-9aa9-e15ab3431c40",
+     "name": "alat"
+    },
+    {
+     "id": "f1503742-1f64-4560-9443-a5422c968ecd",
+     "name": "amucha microfinance bank"
+    },
+    {
+     "id": "a9e5bc8f-e78b-441e-ab1f-6c4f313be478",
+     "name": "cashconnect microfinance bank"
+    },
+    {
+     "id": "1e72cd6f-4c47-4723-a73d-ed36bab7f802",
+     "name": "ecobank nigeria plc"
+    },
+    {
+     "id": "0f826129-c246-4bfd-a603-d2a5e398463a",
+     "name": "etranzact"
+    },
+    {
+     "id": "11403751-8599-4628-852a-e73d90666389",
+     "name": "fcmb(first city monument bank plc)"
+    },
+    {
+     "id": "4e8b62b7-3cda-4ae8-af0c-bbd8223291b2",
+     "name": "fidelity bank"
+    },
+    {
+     "id": "4db16c36-decb-4578-a624-b96f949b74a6",
+     "name": "first bank of nigeria"
+    },
+    {
+     "id": "27bcc72b-80cf-424c-b14f-784be85bdfba",
+     "name": "flutterwave technology solutions limited"
+    },
+    {
+     "id": "7f93f0da-f6ec-4204-8ccf-eb4fc45f8dfc",
+     "name": "gtbbank"
+    },
+    {
+     "id": "f7ba86a3-e627-4671-a7bb-bf313439a4ca",
+     "name": "guaranty trust bank"
+    },
+    {
+     "id": "ad99b971-2d9d-4002-867c-c5baff91ab62",
+     "name": "kuda mfb"
+    },
+    {
+     "id": "dc80c680-54bf-468a-82ec-ab12cf7012de",
+     "name": "momo payment service bank"
+    },
+    {
+     "id": "e17b1261-68a4-4b2b-992a-3295682e4442",
+     "name": "monie point"
+    },
+    {
+     "id": "3f362c5c-020a-4ed5-80a0-0acda70bc984",
+     "name": "nombank microfinance bank"
+    },
+    {
+     "id": "f3ae9f6c-c343-40e4-8a78-331c88b187aa",
+     "name": "novus mfb"
+    },
+    {
+     "id": "514cc000-7fec-4e16-b046-edbe5b67aef7",
+     "name": "opay"
+    },
+    {
+     "id": "2bf95b53-94e8-477a-97b8-0f3845e9a164",
+     "name": "optimus bank"
+    },
+    {
+     "id": "450f03cb-16b3-40b9-874c-41baf6077c12",
+     "name": "paga"
+    },
+    {
+     "id": "11c4be33-66aa-4392-bb3b-edfa4cc40a5a",
+     "name": "palmpay"
+    },
+    {
+     "id": "dd39b74d-e060-4d68-987a-a8df0af1357a",
+     "name": "paystack-titan"
+    },
+    {
+     "id": "d3d89e36-3f7e-4483-a065-25ba3dba4752",
+     "name": "polaris bank plc"
+    },
+    {
+     "id": "b7c28316-8030-44e5-8665-56abdba5d784",
+     "name": "polarisbank"
+    },
+    {
+     "id": "45dafc84-2b87-4556-bfa5-697b3058f974",
+     "name": "providus bank plc"
+    },
+    {
+     "id": "121d07dc-f888-488f-a283-c8a0a442334d",
+     "name": "rolez microfinance bank"
+    },
+    {
+     "id": "130ae98f-b26e-448a-baaa-470fc8127aef",
+     "name": "safe haven microfinance bank"
+    },
+    {
+     "id": "c93c312a-e743-4433-9fcb-c6a284766082",
+     "name": "smartcash payment service bank"
+    },
+    {
+     "id": "56748a46-7c4a-4cb1-bf1d-c75692df3d4f",
+     "name": "stanbic-ibtc bank plc"
+    },
+    {
+     "id": "38ac6a21-7c19-432c-b91e-2bd8f1aa6152",
+     "name": "sterling bank"
+    },
+    {
+     "id": "efb3a8d4-5228-4c7c-966e-605b1116ab9a",
+     "name": "tagpay"
+    },
+    {
+     "id": "72af18ce-c82b-4bbc-bcee-4e23af6e3b01",
+     "name": "ubabank"
+    },
+    {
+     "id": "8c3de241-2911-4ad7-b6d2-07d2a7ce6d7f",
+     "name": "united bank for africa"
+    },
+    {
+     "id": "47be4ecb-eefc-4692-ac11-160541566eca",
+     "name": "vfd mfb"
+    },
+    {
+     "id": "f611b7d9-0b0e-4473-8a90-b7186335f571",
+     "name": "wema bank plc"
+    },
+    {
+     "id": "0f24ba2a-3e59-40f0-8cb7-015e110dc960",
+     "name": "zenith bank"
+    }
+   ],
+   "counterparties": [
+    {
+     "count": 1005,
+     "id": "7a180629-04ce-45de-af53-b7a5f7adbbc3",
+     "name": "cecilia ominyi"
+    },
+    {
+     "count": 432,
+     "id": "975c753d-2a84-451b-b73c-ce0118465d47",
+     "name": "7059093581"
+    },
+    {
+     "count": 409,
+     "id": "ac0c38b6-68ab-435a-9f42-fd23ecf408e7",
+     "name": "9033753156"
+    },
+    {
+     "count": 280,
+     "id": "44b87bab-701a-4761-97fa-3fad5081d120",
+     "name": "daniel abu-richard"
+    },
+    {
+     "count": 161,
+     "id": "06347972-fad7-48bc-9d19-2c08c607c7e3",
+     "name": "cecilia ominiyi"
+    },
+    {
+     "count": 154,
+     "id": "83543fa9-7593-4c9c-80bb-348129267687",
+     "name": "blessing odom"
+    },
+    {
+     "count": 127,
+     "id": "ada46968-49ee-49fb-b034-111a74d8ff35",
+     "name": "godwin oche isaac"
+    },
+    {
+     "count": 120,
+     "id": "683b5cba-be01-4417-9790-49cd4358d68b",
+     "name": "olisa-dubem edwin-divine omegbu"
+    },
+    {
+     "count": 105,
+     "id": "c9509346-9583-4051-8e82-458c75de2bae",
+     "name": "david terhemba tarzoho"
+    },
+    {
+     "count": 99,
+     "id": "f4da7732-0e0a-4502-b162-d1f847042941",
+     "name": "9127173413"
+    },
+    {
+     "count": 97,
+     "id": "abfa87b0-7480-4238-8e3e-c15f5aa29648",
+     "name": "peter o chinedu"
+    },
+    {
+     "count": 95,
+     "id": "5122b287-2e08-4a30-ae00-5cb34f0af44d",
+     "name": "emmanuel temitope adekunle"
+    },
+    {
+     "count": 92,
+     "id": "283afa0f-34ab-40a2-9f5e-f2373d744530",
+     "name": "agnes null edogbamya"
+    },
+    {
+     "count": 74,
+     "id": "0a6ed40e-7733-4413-975e-04ef3bb6db8f",
+     "name": "omegbu  edward okechukwu"
+    },
+    {
+     "count": 73,
+     "id": "b097b20a-f115-4c72-9769-4b19b47e6dbb",
+     "name": "pos transfer - cecilia ominiyi"
+    },
+    {
+     "count": 72,
+     "id": "e38e089f-6799-4409-adee-6fcefcee1015",
+     "name": "david oludu onah"
+    },
+    {
+     "count": 72,
+     "id": "ab89c2f6-2c75-4fd9-bdd6-c9beb117ca63",
+     "name": "martins onahi onah"
+    },
+    {
+     "count": 71,
+     "id": "97aae86f-100c-49c5-a7b3-e6f2f2871200",
+     "name": "solomon abah emmanuel"
+    },
+    {
+     "count": 66,
+     "id": "a06a0613-dd34-44ab-b68a-70555df56170",
+     "name": "gyundu joseph lunen"
+    },
+    {
+     "count": 66,
+     "id": "4beaf181-34b0-4cd9-b995-7ba41a92d396",
+     "name": "samuel ocheni"
+    },
+    {
+     "count": 61,
+     "id": "67c050f4-3ddf-48ee-b814-6c4eebb7ac45",
+     "name": "agnes edogbamya"
+    },
+    {
+     "count": 60,
+     "id": "e0bbd911-441f-4273-99c8-b4d424d4d5f3",
+     "name": "terkimbir festus tersoo"
+    },
+    {
+     "count": 57,
+     "id": "faad8699-55d6-47e4-a8f3-a00373ec982a",
+     "name": "olisa-dubem omegbu"
+    },
+    {
+     "count": 54,
+     "id": "588cafd9-0df1-489d-a962-17d6f551e2da",
+     "name": "nnaemeka gideon okechukwu"
+    },
+    {
+     "count": 50,
+     "id": "5c8c2660-fe99-4884-80c7-27d2aac5facf",
+     "name": "edogbamya agnes"
+    },
+    {
+     "count": 46,
+     "id": "1a736a74-3b33-451d-9c1f-e15581129ccf",
+     "name": "destiny ohini icha"
+    },
+    {
+     "count": 44,
+     "id": "d640d952-e2f2-4234-96ae-c007b26b68fd",
+     "name": "tomuter louis awua"
+    },
+    {
+     "count": 43,
+     "id": "23a8108d-590c-45d9-a6f6-174d40cadd7b",
+     "name": "adeshola owoade"
+    },
+    {
+     "count": 42,
+     "id": "c39d18b3-9ec6-43c4-8235-5d58304e6c6d",
+     "name": "adah david ejeh"
+    },
+    {
+     "count": 39,
+     "id": "b2e3e68a-9bfc-4e21-8ec2-d023b81c404d",
+     "name": "ciema goods"
+    },
+    {
+     "count": 39,
+     "id": "fc9ee282-9d71-4176-877e-b00f2206d674",
+     "name": "hephzibah onuh momoh"
+    },
+    {
+     "count": 33,
+     "id": "a32f1b54-3444-473f-924f-4c00614e2def",
+     "name": "emmanuel ugodinamba anthony"
+    },
+    {
+     "count": 30,
+     "id": "231210c9-e04d-4d79-80c1-edd937d22ffb",
+     "name": "hauwa walida ibrahim"
+    },
+    {
+     "count": 29,
+     "id": "16a6038d-6e2b-439a-832e-147c2351e60c",
+     "name": "amina cordilia omegbu"
+    },
+    {
+     "count": 26,
+     "id": "633dd1f2-8c0e-43c9-b285-55993692c9c6",
+     "name": "ecofarms organics"
+    },
+    {
+     "count": 25,
+     "id": "03f2a06e-0a01-4629-868d-02fd1935b568",
+     "name": "ayue rose torkuma"
+    },
+    {
+     "count": 24,
+     "id": "bb4562c1-17fd-40b4-bbb4-06d517155963",
+     "name": "olisa dubem edwin divine omegbu"
+    },
+    {
+     "count": 24,
+     "id": "deb19f9e-c565-4f77-8948-4ad7bb218189",
+     "name": "evanhil kitchen - evangeline agada 4"
+    },
+    {
+     "count": 23,
+     "id": "ab8ddf79-b938-4702-87ab-0d4637d6a110",
+     "name": "aondofa cephas iortyom"
+    },
+    {
+     "count": 23,
+     "id": "d271fcba-6215-4475-b0e7-3de4c4265fd0",
+     "name": "nguevese ishima"
+    },
+    {
+     "count": 21,
+     "id": "d51b8cb0-a3d2-4b21-acea-f2dafd3a84f5",
+     "name": "esther oluwapelumi adeniji"
+    },
+    {
+     "count": 20,
+     "id": "427b1512-2528-40d0-865d-dcacf90770bf",
+     "name": "omegbu edward"
+    },
+    {
+     "count": 19,
+     "id": "263a461f-5103-4046-a3b1-7b04b2efdcd4",
+     "name": "caleb tavershima iorunde"
+    },
+    {
+     "count": 19,
+     "id": "18adca29-0ee2-44ba-95d5-9e172945b7e5",
+     "name": "christopher ogwuche ejembi"
+    },
+    {
+     "count": 18,
+     "id": "0f446795-6fc5-4812-8e3a-b3238db73b50",
+     "name": "terkuma martin-luther peters"
+    },
+    {
+     "count": 18,
+     "id": "2a4f1d7e-19b0-44c2-9574-db1358a0ad5b",
+     "name": "kator justice ahen"
+    },
+    {
+     "count": 18,
+     "id": "218d7b1b-93de-4629-8e3f-6312a08996e7",
+     "name": "emmanuel omale obaa"
+    },
+    {
+     "count": 17,
+     "id": "957f762d-4f82-497a-aedc-cccd2f065c6c",
+     "name": "omegbu   edward-precious o."
+    },
+    {
+     "count": 17,
+     "id": "0f8bb189-8842-48cb-8a55-a308b21a3fe7",
+     "name": "sporty bet"
+    },
+    {
+     "count": 17,
+     "id": "af103007-3ee8-4908-a426-e81356a08f3e",
+     "name": "stephen inalegwu ejembi"
+    },
+    {
+     "count": 14,
+     "id": "6a0fe47b-eb3e-4222-8e4c-107bfee53093",
+     "name": "ayima dememem"
+    },
+    {
+     "count": 14,
+     "id": "bacf8ca1-e994-4a60-bc17-4514f20230a5",
+     "name": "gowon yakubu bala"
+    },
+    {
+     "count": 14,
+     "id": "c9d68423-96ab-4d99-a1af-c427c28339b5",
+     "name": "abraham iwodi ogwuche"
+    },
+    {
+     "count": 13,
+     "id": "ddabd3db-ec86-451f-9727-6fc2c343efc7",
+     "name": "7010731305"
+    },
+    {
+     "count": 13,
+     "id": "322648a8-70d0-4346-b252-a6e2299e683e",
+     "name": "soti payment limited"
+    },
+    {
+     "count": 13,
+     "id": "3820bfa3-6260-4a77-a5a1-66632f32f4b6",
+     "name": "sughter benjamin terhemba"
+    },
+    {
+     "count": 12,
+     "id": "4dc99408-9881-4b3d-b063-ae380b69af4e",
+     "name": "helen omateyi taiwo"
+    },
+    {
+     "count": 12,
+     "id": "845ec1b1-a4ec-432d-adb0-289bd01fa802",
+     "name": "abubakar hassan hassan"
+    },
+    {
+     "count": 12,
+     "id": "86850c37-d1f1-43c4-8423-3b2a3ac80c22",
+     "name": "eddy1_(bestdata)"
+    },
+    {
+     "count": 11,
+     "id": "a2f11272-9d21-4877-9145-9f7d8fa264e7",
+     "name": "ngodoo precious bem"
+    },
+    {
+     "count": 11,
+     "id": "2aff6e4c-3dba-449c-81c7-45a02e66cc1c",
+     "name": "otabokocho"
+    },
+    {
+     "count": 11,
+     "id": "23eea875-ae74-437a-a51a-f7bb0b77093a",
+     "name": "omegbu+edward"
+    },
+    {
+     "count": 11,
+     "id": "44c816a8-38b3-4247-9fe8-137abc7bb1c6",
+     "name": "daniveners - dan-cyber tech"
+    },
+    {
+     "count": 11,
+     "id": "a25177b6-7a30-4e04-91a4-505fc7abf093",
+     "name": "paul ngutor gege"
+    },
+    {
+     "count": 11,
+     "id": "b4d72077-a9c9-451c-a499-e4cec9db4483",
+     "name": "emmanuel  ikwuta"
+    },
+    {
+     "count": 11,
+     "id": "89c6c5b8-c5b0-4c7c-bee2-cda610c349e1",
+     "name": "rosemary ene isaac"
+    },
+    {
+     "count": 10,
+     "id": "462ca749-196b-4276-acf4-c8b3b7006a39",
+     "name": "gyundu pauline terundu"
+    },
+    {
+     "count": 10,
+     "id": "42a98a4a-ace0-4e93-95a2-589ed43868b3",
+     "name": "8084007953"
+    },
+    {
+     "count": 10,
+     "id": "6e409dcb-30f4-4ae2-80e1-8b99e2172c17",
+     "name": "9079112400"
+    },
+    {
+     "count": 10,
+     "id": "4a15027e-35c0-4bff-a94c-79d16a429467",
+     "name": "joan unekuwojo emmanuel"
+    },
+    {
+     "count": 10,
+     "id": "988e4051-f4f1-4e35-8d4f-b2d1db54b945",
+     "name": "abel maurice ave"
+    },
+    {
+     "count": 10,
+     "id": "9b585b02-00d6-44da-8aa8-d57dd4ac20c8",
+     "name": "8152698640"
+    },
+    {
+     "count": 10,
+     "id": "5958572b-b73e-4be2-824d-882b05fded39",
+     "name": "innocent chima okoro"
+    },
+    {
+     "count": 9,
+     "id": "b8007897-4e19-485a-9694-44f844ef928b",
+     "name": "remita checkout -"
+    },
+    {
+     "count": 9,
+     "id": "08a2f73e-91ec-4a44-8034-0fd77014471b",
+     "name": "easemoni(opay mfb)"
+    },
+    {
+     "count": 9,
+     "id": "422acf5a-9403-4f20-a2c8-db04e772d831",
+     "name": "08152698640"
+    },
+    {
+     "count": 9,
+     "id": "f93ebf86-c534-4c00-8ef4-50848184e6cb",
+     "name": "emmanuel yakubu iliya"
+    },
+    {
+     "count": 9,
+     "id": "437ab68b-49f9-449e-b16d-0965b1e7fd16",
+     "name": "9133719692"
+    },
+    {
+     "count": 9,
+     "id": "604f0727-c29d-4102-a46d-66c8016ef4e1",
+     "name": "umar eleojo idris"
+    },
+    {
+     "count": 8,
+     "id": "1f6d629f-7ae9-4fe7-97fd-6b4be43c4ede",
+     "name": "terna godwin iorlumun"
+    },
+    {
+     "count": 8,
+     "id": "9386688e-0e47-41a8-a6c7-50ba0b0ae2e2",
+     "name": "zed checkout"
+    },
+    {
+     "count": 8,
+     "id": "615a29ff-a25f-46ed-8c35-da195d8d382d",
+     "name": "evangeline agada"
+    },
+    {
+     "count": 8,
+     "id": "a9863e53-c011-4db1-89f4-94291d6474c6",
+     "name": "king david audu"
+    },
+    {
+     "count": 8,
+     "id": "abc0c0f1-4ce1-4c92-957c-b62bcdf6a84b",
+     "name": "gabriel iforulimre idukwu"
+    },
+    {
+     "count": 8,
+     "id": "28f04313-bf06-4066-8954-7c94cf2765f5",
+     "name": "benjamin audu ochekawo"
+    },
+    {
+     "count": 8,
+     "id": "40d850a4-5b97-44ac-a223-c990e403625d",
+     "name": "rashida umar"
+    },
+    {
+     "count": 7,
+     "id": "cb9ecb48-3e99-43ca-8877-50ac8270e654",
+     "name": "9129312537"
+    },
+    {
+     "count": 7,
+     "id": "c56eab96-62b4-4584-ac6c-4eb255e9a93f",
+     "name": "ofunu monica abel"
+    },
+    {
+     "count": 7,
+     "id": "d6e7c4e6-314d-4c14-a8a2-8af2c2c5d2af",
+     "name": "oryiman reinhard peters"
+    },
+    {
+     "count": 7,
+     "id": "5014def7-988a-4029-a294-9704e961d86d",
+     "name": "8147050664"
+    },
+    {
+     "count": 7,
+     "id": "e620f168-276c-4410-bd1c-cb30b79eed6d",
+     "name": "tesenen jacob iorungwa"
+    },
+    {
+     "count": 7,
+     "id": "5c5f5c25-fe14-4b1c-853c-242d2548829d",
+     "name": "emmanuel agbo"
+    },
+    {
+     "count": 7,
+     "id": "ccba69cd-a72a-4e66-bf59-b36fcfcbced3",
+     "name": "7016644670"
+    },
+    {
+     "count": 6,
+     "id": "0f08fffa-5d79-44ea-984b-d19a7e78fc12",
+     "name": "daniel ojo robert"
+    },
+    {
+     "count": 6,
+     "id": "ed3b0ed7-8557-473a-a708-adae778d089e",
+     "name": "torkuma david akange"
+    },
+    {
+     "count": 6,
+     "id": "fc110788-73f6-4b4a-844c-7f6233968b77",
+     "name": "terzungwe solomon yaga"
+    },
+    {
+     "count": 6,
+     "id": "edba1e65-378c-4796-b49b-aeaae7587972",
+     "name": "(easemoni) olisa-dubem edwin-divine omegbu"
+    },
+    {
+     "count": 6,
+     "id": "99e8bfd3-eef0-41d8-ade1-d1be66ba96a5",
+     "name": "terseer samuel tsevenda"
+    },
+    {
+     "count": 6,
+     "id": "a594f624-966c-4ab7-ab2a-60bf259ac921",
+     "name": "wueseter jude tsehe"
+    },
+    {
+     "count": 6,
+     "id": "73089cb3-900f-4514-8953-c71fb4352d3e",
+     "name": "sewuese milicent kwaghngu"
+    },
+    {
+     "count": 6,
+     "id": "782343a8-56ff-4bcc-baf8-7f8dfa1eaf37",
+     "name": "7054494524"
+    },
+    {
+     "count": 6,
+     "id": "12c1d402-7fb0-4ef5-9ae3-72fca2f6c5fd",
+     "name": "theresa akuna"
+    },
+    {
+     "count": 5,
+     "id": "fe83d00f-c3d8-4e1e-b501-128de3a3642d",
+     "name": "omegbu   edward precious o."
+    },
+    {
+     "count": 5,
+     "id": "81c9cb39-3636-447b-8898-a45726e72d14",
+     "name": "remita checkout"
+    },
+    {
+     "count": 5,
+     "id": "738d4905-6811-43dd-8dd3-bbc9abd8e0c1",
+     "name": "7010500431"
+    },
+    {
+     "count": 5,
+     "id": "2a4c5b1b-574f-4cf1-b86e-f7a765502f71",
+     "name": "emmanuel ogah adeka"
+    },
+    {
+     "count": 5,
+     "id": "6d58edc9-f9c8-4c44-97de-cff8c40d2e38",
+     "name": "7049173964"
+    },
+    {
+     "count": 5,
+     "id": "c81ce77d-730b-41af-ae10-d0a5523db00a",
+     "name": "emmanuel ikwuta"
+    },
+    {
+     "count": 5,
+     "id": "50cd47d6-e86a-451f-bf10-3216bd6579ca",
+     "name": "ushahemba iorbee"
+    },
+    {
+     "count": 5,
+     "id": "883f87ee-6962-48d4-84be-2cadcd26aa07",
+     "name": "onahi lovina onah"
+    },
+    {
+     "count": 5,
+     "id": "e301d313-1783-4072-bbbd-33ad2911d230",
+     "name": "kator emmanuel michael"
+    },
+    {
+     "count": 5,
+     "id": "0eb2eb7e-7078-4f2c-8ed8-db4a4d2188f1",
+     "name": "8137767313"
+    },
+    {
+     "count": 5,
+     "id": "4c10c954-b9a0-4911-865d-e3fdb8521d78",
+     "name": "micheal terngu mtem"
+    },
+    {
+     "count": 5,
+     "id": "5822810d-48e9-40b5-a9a7-3b61377c9fdc",
+     "name": "iorunde, tavershima caleb"
+    },
+    {
+     "count": 5,
+     "id": "dcaa2427-319c-47d0-8293-ee9dbb33879c",
+     "name": "ejeh  adah david"
+    },
+    {
+     "count": 5,
+     "id": "1430698b-39f1-4848-a71f-e0029e6d1596",
+     "name": "friday antenyi"
+    },
+    {
+     "count": 5,
+     "id": "0f4b5273-0170-4fc1-8ebd-08f8ba2c4a3a",
+     "name": "9047761840"
+    },
+    {
+     "count": 5,
+     "id": "2b21384d-a581-4eca-b65c-030c70ef0bb2",
+     "name": "9112904689"
+    },
+    {
+     "count": 5,
+     "id": "1a69ef26-afce-4b3d-9e24-6a24f95e009b",
+     "name": "9071870277"
+    },
+    {
+     "count": 5,
+     "id": "c5914595-e06c-4540-b904-17c79c51e749",
+     "name": "squad checkout"
+    },
+    {
+     "count": 5,
+     "id": "131c4bac-4007-4ba1-9209-0aff91af9a2f",
+     "name": "terwase raphael gbeyongu"
+    },
+    {
+     "count": 5,
+     "id": "64d6b9bb-2100-4db7-873b-33c47b16540f",
+     "name": "evangeline  agada"
+    },
+    {
+     "count": 5,
+     "id": "54af0a9e-49f3-4f13-a8f9-bc8b0cebe181",
+     "name": "9164954487"
+    },
+    {
+     "count": 5,
+     "id": "95edf999-6987-4420-9ec2-f0799e7165ae",
+     "name": "mbaorun madugu"
+    },
+    {
+     "count": 5,
+     "id": "26011a07-f34c-4d98-831a-45f70a676e04",
+     "name": "barakel ohiremen godwin"
+    },
+    {
+     "count": 5,
+     "id": "c94146f4-d687-4f4a-aac3-28bd4f9c30f6",
+     "name": "norbert ochoche unaji"
+    },
+    {
+     "count": 5,
+     "id": "73d0ed06-df78-4a5f-8c5f-422eaf71b1f5",
+     "name": "jeriel umburter asambe"
+    },
+    {
+     "count": 5,
+     "id": "dca7cc5d-bcd6-4004-bb44-280b6079b3c5",
+     "name": "george tersoo numbe"
+    },
+    {
+     "count": 5,
+     "id": "77bd94be-7d01-43e2-a364-267d89777cc0",
+     "name": "payvessel/bestdata ng"
+    },
+    {
+     "count": 5,
+     "id": "2932513a-ffed-4915-aa5b-6d250ec1befa",
+     "name": "donald sontyo"
+    },
+    {
+     "count": 5,
+     "id": "639229b8-d598-46e9-80ff-3db08256ea6e",
+     "name": "bemdoo francis joseph"
+    },
+    {
+     "count": 5,
+     "id": "70606280-999b-404d-bd9f-f2408481ab31",
+     "name": "kenneth agbo ogilegwu"
+    },
+    {
+     "count": 4,
+     "id": "1ad378a0-1728-4fbe-bdd6-79145a2820af",
+     "name": "joseph nicholas okorie"
+    },
+    {
+     "count": 4,
+     "id": "ffb073f1-9cd7-4adb-b0b4-6ad1d7002069",
+     "name": "martin-luther onu abu"
+    },
+    {
+     "count": 4,
+     "id": "6225045c-f9f7-4454-8a53-5be31b622312",
+     "name": "joseph lunen gyundu"
+    },
+    {
+     "count": 4,
+     "id": "41648461-b724-44a0-8d22-d9087ac18ce5",
+     "name": "ruth madugu"
+    },
+    {
+     "count": 4,
+     "id": "1f5dfd7b-4109-4388-8e22-23e0be475c58",
+     "name": "princess milicent enterprises"
+    },
+    {
+     "count": 4,
+     "id": "7794babb-3513-433a-97a7-7c385dcb7c96",
+     "name": "sunday enebi ikagu"
+    },
+    {
+     "count": 4,
+     "id": "70e55bb5-e5cc-4661-b9c7-8511a1557aee",
+     "name": "gwaza gideon akper"
+    },
+    {
+     "count": 4,
+     "id": "82e66bab-5279-4271-8e43-52309417c624",
+     "name": "patrick chidubem ominyi"
+    },
+    {
+     "count": 4,
+     "id": "74f8f760-5978-435a-a69f-314601b0957c",
+     "name": "paystack"
+    },
+    {
+     "count": 4,
+     "id": "f43aa8ae-d41e-46f0-9f29-43c02d9cbcd9",
+     "name": "aondoakura praise akinde"
+    },
+    {
+     "count": 4,
+     "id": "39867c6c-cb40-4bc4-98cb-9ebe43be4257",
+     "name": "aondongu isaac tyonongu"
+    },
+    {
+     "count": 4,
+     "id": "32e69d3a-f903-4c04-b9aa-5b684ba3b14c",
+     "name": "david ufedo adejoh"
+    },
+    {
+     "count": 4,
+     "id": "79280e4e-c95d-4fa3-8df7-2f0b7bcc7b4b",
+     "name": "bemdoo basil yoosu"
+    },
+    {
+     "count": 4,
+     "id": "3b96287d-2223-471b-9fcd-f25cb66a61a1",
+     "name": "kofoworola aishat abdulrasaq"
+    },
+    {
+     "count": 4,
+     "id": "65450237-dfe0-4cf3-9bfe-fd6266c2709d",
+     "name": "victor chigozie emmanuel"
+    },
+    {
+     "count": 4,
+     "id": "b9059286-d7d3-4988-9091-0a9164a5b809",
+     "name": "kamardeen yusuf olatunji"
+    },
+    {
+     "count": 4,
+     "id": "f680573e-6d73-4f65-acd2-75587c02afbe",
+     "name": "terna dominic ageebee"
+    },
+    {
+     "count": 4,
+     "id": "d0051819-cd21-4cdf-9c39-c61856f236e8",
+     "name": "ajonyi mvendaga helen"
+    },
+    {
+     "count": 4,
+     "id": "b1ec9224-13c9-40dd-8794-eccd2dfa47ae",
+     "name": "abu-richard daniel"
+    },
+    {
+     "count": 4,
+     "id": "52b978ad-a76f-4e33-92c9-9fc47b1c6f00",
+     "name": "esther aderonke adegbaju"
+    },
+    {
+     "count": 4,
+     "id": "4b73b46d-9b0b-4809-a906-596901239c2b",
+     "name": "8039536842"
+    },
+    {
+     "count": 3,
+     "id": "d3deff64-0f83-4384-b23d-84dee44599ae",
+     "name": "jush monie services"
+    },
+    {
+     "count": 3,
+     "id": "29832837-c606-45df-a4c0-8e2d1cedddf2",
+     "name": "ikpeen endurance aondonenge"
+    },
+    {
+     "count": 3,
+     "id": "893e9a91-f15a-4b34-b5fe-9a03979db10e",
+     "name": "angela kumawuese zanzan"
+    },
+    {
+     "count": 3,
+     "id": "b6c8fe66-45a5-45ef-ae72-efd694d9ee84",
+     "name": "mkuleave titus tyonyiman"
+    },
+    {
+     "count": 3,
+     "id": "9eab1df5-106d-49d0-b367-89f9ea7e4f3f",
+     "name": "muazu abdullahi"
+    },
+    {
+     "count": 3,
+     "id": "2f77d6b7-1a8a-4264-8e7f-b4274846ee21",
+     "name": "9123669338"
+    },
+    {
+     "count": 3,
+     "id": "b184c07c-c1bc-4f96-9250-cf578d9a7ef9",
+     "name": "edward-precious okechukwu omegbu"
+    },
+    {
+     "count": 3,
+     "id": "5d686285-1d41-4efa-b62c-ffb8343be894",
+     "name": "zakariah alewo master"
+    },
+    {
+     "count": 3,
+     "id": "20e5e0fa-2594-4b1c-9859-10e98da9fbc8",
+     "name": "victor oori iji"
+    },
+    {
+     "count": 3,
+     "id": "d4ca8e12-e90a-4b11-bdf2-1ecac23393e6",
+     "name": "arike anuoluwapo kuruyo"
+    },
+    {
+     "count": 3,
+     "id": "ebad4955-65a7-4247-817b-e414688499ec",
+     "name": "9160119899"
+    },
+    {
+     "count": 3,
+     "id": "00b4b6b9-e54b-424b-b977-68f6324b8375",
+     "name": "unuajohwofia efetobore"
+    },
+    {
+     "count": 3,
+     "id": "6bd0d65d-dc7e-45c0-90fa-bb846e91c36a",
+     "name": "hembatech"
+    },
+    {
+     "count": 3,
+     "id": "2762a5f1-282c-4a42-87d9-7e8918b27b36",
+     "name": "achoho ushahemba david"
+    },
+    {
+     "count": 3,
+     "id": "5bf8eb17-335b-4f10-b54c-8eaad904f04c",
+     "name": "ruth nguavese akpera"
+    },
+    {
+     "count": 3,
+     "id": "7f386be3-2208-4144-abe9-08aba4c39ebe",
+     "name": "winifred adamu"
+    },
+    {
+     "count": 3,
+     "id": "1e6a8227-35b7-419c-a228-78e604938630",
+     "name": "yemisi medinat afelogun"
+    },
+    {
+     "count": 3,
+     "id": "f3b0e840-43af-4691-9b51-503d21616db2",
+     "name": "pos transfer - mary egwu"
+    },
+    {
+     "count": 3,
+     "id": "f6e18087-9948-4477-ad11-e8d0e584b787",
+     "name": "emmanuel ojochonu favour"
+    },
+    {
+     "count": 3,
+     "id": "846d66b8-d417-431a-abef-76166c8c99f0",
+     "name": "daniel terhemen tarzoho"
+    },
+    {
+     "count": 3,
+     "id": "4bb28a25-7fe9-4d18-ae37-60fe6b2e96e9",
+     "name": "ad jakes enterprise"
+    },
+    {
+     "count": 3,
+     "id": "1b4882c5-5683-4b89-a5e7-c3b50644004e",
+     "name": "shadrach obochi daniel"
+    },
+    {
+     "count": 3,
+     "id": "4e2a6679-19a8-41a2-b3f7-65aa2d9ff1d7",
+     "name": "shimenenge felicia ajia"
+    },
+    {
+     "count": 3,
+     "id": "d912d1fe-09d3-407d-8695-0df2ca0ed455",
+     "name": "paystack checkout"
+    },
+    {
+     "count": 3,
+     "id": "8ae95c6b-1ca0-42d1-ae82-653be5dd0f59",
+     "name": "nguumbur dorcas ajir"
+    },
+    {
+     "count": 3,
+     "id": "1d42c60c-9e31-416a-a238-0fa04751adee",
+     "name": "caprecious pos"
+    },
+    {
+     "count": 3,
+     "id": "f04c6480-6a10-4988-a7c8-439a8813a5ed",
+     "name": "8069272401"
+    },
+    {
+     "count": 3,
+     "id": "330ae456-8e9e-44d0-8256-34cdd16a5dda",
+     "name": "9110266370"
+    },
+    {
+     "count": 3,
+     "id": "2d1a3863-935a-4f09-a24c-f5c49c0edd23",
+     "name": "mvendaga benjamin terkura"
+    },
+    {
+     "count": 3,
+     "id": "47667069-1e1e-4755-9f84-9a5e8421d2fc",
+     "name": "teryima clement terwase"
+    },
+    {
+     "count": 3,
+     "id": "98b09489-70d9-4b05-953c-23edc62e7e19",
+     "name": "juks fashion world"
+    },
+    {
+     "count": 3,
+     "id": "0a899a37-6db5-4fe7-8b99-7ed341ae0dfe",
+     "name": "gideon aondongotor tyohemba"
+    },
+    {
+     "count": 3,
+     "id": "379b013e-ab19-4847-973f-c4b06997ae10",
+     "name": "samuel agbaji"
+    },
+    {
+     "count": 3,
+     "id": "912b7733-1cc0-4264-835a-5544afea2402",
+     "name": "simon ehi igomu"
+    },
+    {
+     "count": 3,
+     "id": "6f5f5aa4-a12c-4288-8b7b-2ee82781b8e3",
+     "name": "patrick  sule"
+    },
+    {
+     "count": 3,
+     "id": "0d017c87-e992-46db-b18f-eec3f5057206",
+     "name": "greatpartventure 11"
+    },
+    {
+     "count": 3,
+     "id": "d5a7c283-8d71-4266-a9c3-975334e6cbc6",
+     "name": "peter jr onaji oglegba"
+    },
+    {
+     "count": 3,
+     "id": "76fb5570-1576-4f49-bd70-8f6b19af1536",
+     "name": "ateko comforter isah"
+    },
+    {
+     "count": 3,
+     "id": "472110aa-7a9c-4a90-a8ab-5e9b30c71763",
+     "name": "benedict ohakowoicho abah"
+    },
+    {
+     "count": 3,
+     "id": "d09cc46c-e935-486f-afe5-d38eb64229bc",
+     "name": "daniel ijoke odurugboko"
+    },
+    {
+     "count": 3,
+     "id": "01fcd944-267d-4550-aa31-8ca027c448ce",
+     "name": "zechariah tertese nyiekaa"
+    },
+    {
+     "count": 3,
+     "id": "e0828809-52cd-4687-a6b5-5b2282bab1e2",
+     "name": "07089863742"
+    },
+    {
+     "count": 3,
+     "id": "c0a6d043-0cda-4f38-bdb9-6ce749e62c96",
+     "name": "hephzibah momoh"
+    },
+    {
+     "count": 3,
+     "id": "6e206124-5502-49f0-9e75-a8b06391e6aa",
+     "name": "emmanuel aondona ordue"
+    },
+    {
+     "count": 3,
+     "id": "2ea1012d-38b4-42a4-9e48-9a3b91912fce",
+     "name": "kater douglas abaa"
+    },
+    {
+     "count": 3,
+     "id": "feaf10d4-dd24-40e3-a2b9-c67da6492d3c",
+     "name": "audu   king david"
+    },
+    {
+     "count": 3,
+     "id": "47a5a855-d279-477b-9b37-c6c5130d2b84",
+     "name": "azahan henen"
+    },
+    {
+     "count": 3,
+     "id": "55c6d4c4-290c-49a1-b2f6-a111fa1dc7b7",
+     "name": "samuel friday eteh"
+    },
+    {
+     "count": 3,
+     "id": "8c06409e-df3c-4d4c-a3b4-3cc4fde7a9b4",
+     "name": "magaji bako"
+    },
+    {
+     "count": 3,
+     "id": "2c43757b-f829-4104-9a06-7e1a715f5ff5",
+     "name": "nehemiah ochoyo otalu"
+    },
+    {
+     "count": 3,
+     "id": "7521a663-6d0c-454f-b7a0-ac71563b8799",
+     "name": "9059282103"
+    },
+    {
+     "count": 3,
+     "id": "b541fbe7-f0c1-4d04-88d2-e4d143e98736",
+     "name": "praise ernest"
+    },
+    {
+     "count": 2,
+     "id": "ea440309-1146-4360-9b2d-31ddbeaa9e7b",
+     "name": "9112554278"
+    },
+    {
+     "count": 2,
+     "id": "e568935a-bd7b-4bb6-989b-3f74d8889807",
+     "name": "edogbanya agnes ute"
+    },
+    {
+     "count": 2,
+     "id": "e52fa4d0-9cae-4aea-9086-a38713952b79",
+     "name": "daniel adameh"
+    },
+    {
+     "count": 2,
+     "id": "2c79ec16-9e1e-4883-b5e7-56db683800f3",
+     "name": "chilling point"
+    },
+    {
+     "count": 2,
+     "id": "ab520cb9-1d61-47d0-9065-a2633bf1c1d9",
+     "name": "terhemba sughter benjamin"
+    },
+    {
+     "count": 2,
+     "id": "d2738ebc-c3a2-46a8-ac22-04ca810feb69",
+     "name": "8074765632"
+    },
+    {
+     "count": 2,
+     "id": "e67e9ca7-7f46-4f95-8981-7cd3616fd1ce",
+     "name": "john kishatengunimye ugbe"
+    },
+    {
+     "count": 2,
+     "id": "ea962568-16b0-4263-b2f8-b2f890ff7fee",
+     "name": "raphael myom laji"
+    },
+    {
+     "count": 2,
+     "id": "c52eb93f-e2a3-4343-8c74-79704dc349b1",
+     "name": "chiviter george ibaishwa"
+    },
+    {
+     "count": 2,
+     "id": "c6734c8c-98fb-4da1-a6a0-27ffc1a75e47",
+     "name": "evelyn nguyilan gege"
+    },
+    {
+     "count": 2,
+     "id": "79e34b9c-f3f8-4587-afb5-a128441de6a6",
+     "name": "joseph igbadi"
+    },
+    {
+     "count": 2,
+     "id": "85eee725-4089-4c23-be03-4b9b7af51472",
+     "name": "peter aondohemba igbasue"
+    },
+    {
+     "count": 2,
+     "id": "c2f352e5-10b0-4cf0-9190-a587376b7605",
+     "name": "ayima judith dememem"
+    },
+    {
+     "count": 2,
+     "id": "7cc2595a-6c7e-4864-8b4a-859bdcdbb14b",
+     "name": "rosemary ogechi asogwa"
+    },
+    {
+     "count": 2,
+     "id": "5cb3bdc7-0c54-474e-84f8-ffdb9cbf8f92",
+     "name": "iortyom  aondofa cephas"
+    },
+    {
+     "count": 2,
+     "id": "9e219491-1b5e-4d6a-b1db-bc9674f18666",
+     "name": "7089863742"
+    },
+    {
+     "count": 2,
+     "id": "f641f856-949d-4005-864e-094fcbc179f3",
+     "name": "chiamaka loveth obasi"
+    },
+    {
+     "count": 2,
+     "id": "39d32943-091f-4fe9-b9df-bd52a106928f",
+     "name": "9053334565"
+    },
+    {
+     "count": 2,
+     "id": "7b0921e4-1ada-4539-9fe0-e84854a2b28a",
+     "name": "aondofa mbalaha"
+    },
+    {
+     "count": 2,
+     "id": "e6d50fb0-ef15-4473-860b-6ceb94a2f9e4",
+     "name": "08137767313"
+    },
+    {
+     "count": 2,
+     "id": "795144b3-4d43-48a4-8005-8687cf341c7d",
+     "name": "ezekiel terkuma kyernum"
+    },
+    {
+     "count": 2,
+     "id": "1d6d7e72-d6a5-4c88-a2de-8f3ceab7d89e",
+     "name": "pauline igelle igomu"
+    },
+    {
+     "count": 2,
+     "id": "db035333-72eb-4e34-b716-e001b5e00e57",
+     "name": "avalumun alex terkuma"
+    },
+    {
+     "count": 2,
+     "id": "43f9eae2-e6e8-4b35-9e03-f91249c31cbf",
+     "name": "henen nelson awuhe"
+    },
+    {
+     "count": 2,
+     "id": "9ba00aba-b948-4a79-b6c9-2aca477727f6",
+     "name": "elisha ojimaojo ameh"
+    },
+    {
+     "count": 2,
+     "id": "a19b2ac6-0234-4054-a033-7d32927b84eb",
+     "name": "favour chimaobi ifeanyichukwu"
+    },
+    {
+     "count": 2,
+     "id": "80f8fcc9-9eb2-4d9e-b6f2-0d90796f828b",
+     "name": "ibukun damilola ibiyeye"
+    },
+    {
+     "count": 2,
+     "id": "884bdb7b-9a36-42b2-893c-912aaad2ab0e",
+     "name": "onahi onah"
+    },
+    {
+     "count": 2,
+     "id": "febf5522-69b1-4e4b-95b7-19212dee7877",
+     "name": "sesugh   utoo"
+    },
+    {
+     "count": 2,
+     "id": "a32b9c0a-471e-40ff-ad3b-44d4b583552a",
+     "name": "ayatutu retail store - maxi tech store ng"
+    },
+    {
+     "count": 2,
+     "id": "8270aa92-8da6-47ff-93d0-41c9579fffab",
+     "name": "squadsgame checkout"
+    },
+    {
+     "count": 2,
+     "id": "ab095c93-7f83-4832-a0a6-d454eec883ef",
+     "name": "david ojonugwa negedu"
+    },
+    {
+     "count": 2,
+     "id": "1b498728-d86c-4a63-be4c-a17900a241a5",
+     "name": "salifu abutu isaac ent"
+    },
+    {
+     "count": 2,
+     "id": "89b445e7-c30d-4078-be47-cee9d457f2b7",
+     "name": "peter oluwafemi adeniyi"
+    },
+    {
+     "count": 2,
+     "id": "b990af8c-bee6-425b-a13c-dab521bb66c8",
+     "name": "divine ejembi emmanuel"
+    },
+    {
+     "count": 2,
+     "id": "bc30e233-3d31-4377-85b6-b0cd267458d8",
+     "name": "8083290627"
+    },
+    {
+     "count": 2,
+     "id": "a03cb6e3-de7d-46d0-be8a-3b6da92562d1",
+     "name": "8078149496"
+    },
+    {
+     "count": 2,
+     "id": "6d610f00-5660-4765-bae1-1157f2853a17",
+     "name": "8155373600"
+    },
+    {
+     "count": 2,
+     "id": "a5f189e5-de29-4bae-bd9c-baccedc91c7b",
+     "name": "mercy ile abah"
+    },
+    {
+     "count": 2,
+     "id": "8b4415be-d538-426d-9ef6-a44191bfc05a",
+     "name": "akume+gerald+msughve"
+    },
+    {
+     "count": 2,
+     "id": "7e00a1fa-6401-4bfc-a55c-6e6d6df3b83d",
+     "name": "7067206972"
+    },
+    {
+     "count": 2,
+     "id": "584b9a8f-09ee-4f7c-b11e-8f26c3462e4b",
+     "name": "mande timothy terna"
+    },
+    {
+     "count": 2,
+     "id": "02956a86-fdaf-4f86-9d8a-801385144a63",
+     "name": "john utambe"
+    },
+    {
+     "count": 2,
+     "id": "9b7a588b-f1c3-4114-828a-e4303b7884d0",
+     "name": "barakel  godwin"
+    },
+    {
+     "count": 2,
+     "id": "94936519-1380-44b4-a865-a1312523a675",
+     "name": "salome abah"
+    },
+    {
+     "count": 2,
+     "id": "e4130c54-47d5-467d-a3a2-4426157e870d",
+     "name": "soft green marketing enterprise - soft green"
+    },
+    {
+     "count": 2,
+     "id": "88ee8780-7e7a-4c90-acf5-744744e1b7f6",
+     "name": "christiana ugboga adah"
+    },
+    {
+     "count": 2,
+     "id": "a1658434-ac97-4d83-9376-03adcd24e237",
+     "name": "mary enterprise"
+    },
+    {
+     "count": 2,
+     "id": "3b80a986-a651-473b-9ad7-1a8c7c8a9f45",
+     "name": "amazing gift stores"
+    },
+    {
+     "count": 2,
+     "id": "f2d9db0a-9a10-4ac7-a820-53d37c98b56c",
+     "name": "cecilia onyemaechi ominyi"
+    },
+    {
+     "count": 2,
+     "id": "7e940646-fe61-4c3b-ab7a-ee14eeffa9a3",
+     "name": "9022745559"
+    },
+    {
+     "count": 2,
+     "id": "0c281269-13fc-416f-af15-3f8822c493b9",
+     "name": "terungwa richard ukumbur"
+    },
+    {
+     "count": 2,
+     "id": "b68686c1-550f-42d6-9a98-90579c6b130b",
+     "name": "raji muhammed owolabi"
+    },
+    {
+     "count": 2,
+     "id": "80991389-3d5d-439a-a14f-53c47cc6fa8e",
+     "name": "aondofa joseph ugo"
+    },
+    {
+     "count": 2,
+     "id": "8974c74c-69f2-4737-a59f-60f405aa0914",
+     "name": "abraham blessed agbaji"
+    },
+    {
+     "count": 2,
+     "id": "2c2a9c43-2b02-4723-8260-6dde2abcbfec",
+     "name": "yusuf olatunji kamar-deen"
+    },
+    {
+     "count": 2,
+     "id": "a38a10d9-77b7-4ec7-b8c5-63e6d8032b34",
+     "name": "9112652135"
+    },
+    {
+     "count": 2,
+     "id": "00b505f3-8280-49fc-860e-b29588eee5cd",
+     "name": "9160667693"
+    },
+    {
+     "count": 2,
+     "id": "1fb8e028-e30b-490a-8cf5-deebb2403b58",
+     "name": "victor ayegba obochi"
+    },
+    {
+     "count": 2,
+     "id": "c741e1c2-dd81-4ebb-b5a4-7f61a1b902e9",
+     "name": "terhile kingsley udugh"
+    },
+    {
+     "count": 2,
+     "id": "3631b97c-a87a-4b4d-8396-93202d486c10",
+     "name": "zion klds academy daudu"
+    },
+    {
+     "count": 2,
+     "id": "af4cceb2-2265-4ed8-95ce-507bce7769af",
+     "name": "mbakpeveyol tsediir"
+    },
+    {
+     "count": 2,
+     "id": "19271c2b-0cf5-4cd1-bcec-3361881e3bae",
+     "name": "praise  ernest"
+    },
+    {
+     "count": 2,
+     "id": "4224aeec-a307-4778-b37f-eb379ca1141f",
+     "name": "rita fejiro odoko"
+    },
+    {
+     "count": 2,
+     "id": "53ede9b1-5fbe-4b1b-8430-c5c07e771b8c",
+     "name": "aondoaseer nathan ugbihi"
+    },
+    {
+     "count": 2,
+     "id": "63e40661-e854-414b-a43b-2fb9e86ab78e",
+     "name": "9160744642"
+    },
+    {
+     "count": 2,
+     "id": "7ef04b5d-bb5c-4b77-a2df-7ed3176e8d08",
+     "name": "rave transfer"
+    },
+    {
+     "count": 2,
+     "id": "c8480222-c5a7-419f-a9b8-db416a47b152",
+     "name": "ofu benedict orih"
+    },
+    {
+     "count": 2,
+     "id": "23570ae6-a7a6-424c-8f10-4cc6204a69f9",
+     "name": "akaahan terdoo jacintha"
+    },
+    {
+     "count": 2,
+     "id": "dd414012-15d6-496f-9a13-ea57659520e6",
+     "name": "ishughuun winifred bem"
+    },
+    {
+     "count": 2,
+     "id": "c33d47e9-7703-441f-9a8b-70290e243e7c",
+     "name": "bilkisu abubakar ali"
+    },
+    {
+     "count": 2,
+     "id": "69d82d17-6c52-414a-8c38-292698c0236a",
+     "name": "terungwa benedict iorhee"
+    },
+    {
+     "count": 2,
+     "id": "7c704d48-c899-400d-bb92-cec932e14291",
+     "name": "david sesughter ijohol"
+    },
+    {
+     "count": 2,
+     "id": "44302aa0-a7ea-46eb-adce-bd9cffb40535",
+     "name": "kudi buy ltd"
+    },
+    {
+     "count": 2,
+     "id": "4f3a2497-4421-48e3-9f53-04a8a6ff085f",
+     "name": "dooter daniel terhide"
+    },
+    {
+     "count": 2,
+     "id": "779fe20b-fd23-4d1f-b919-42b56d140448",
+     "name": "ushahemen emmanuel kegh"
+    },
+    {
+     "count": 2,
+     "id": "a9d3851b-5357-4fc8-86c2-ffe09de62714",
+     "name": "7017274575"
+    },
+    {
+     "count": 2,
+     "id": "442ef99b-c76e-4056-970a-45becb1c9f53",
+     "name": "ani blessing ngozi"
+    },
+    {
+     "count": 2,
+     "id": "a182ec08-eb47-4e64-b9a7-d218202c1e83",
+     "name": "8054475345"
+    },
+    {
+     "count": 2,
+     "id": "81b99faa-c169-445b-8f0d-511b7abea113",
+     "name": "hembadoon angela mbaaimoga"
+    },
+    {
+     "count": 2,
+     "id": "114077b0-39e7-41ba-8b49-ca901948cc9a",
+     "name": "7055349360"
+    },
+    {
+     "count": 2,
+     "id": "fecd6f8c-c0ab-4618-b61d-062d386ccffe",
+     "name": "7044618301"
+    },
+    {
+     "count": 2,
+     "id": "c8719676-d376-40c1-91d7-05d03316a8df",
+     "name": "michael chinedu emeribe"
+    },
+    {
+     "count": 2,
+     "id": "b9508c2b-a09d-4a62-af56-a96e6d3a3834",
+     "name": "aondona barnabas tyoaa"
+    },
+    {
+     "count": 2,
+     "id": "1eeafc6c-9999-42b4-ab9c-035943b025f8",
+     "name": "oyah rosemary adeka"
+    },
+    {
+     "count": 2,
+     "id": "a3387609-6725-45ee-a078-9ed3114b0100",
+     "name": "barnabas aondona tyoaa"
+    },
+    {
+     "count": 2,
+     "id": "3079a113-daad-49e9-b2c4-795669d26d82",
+     "name": "muinat olowogemo"
+    },
+    {
+     "count": 2,
+     "id": "6972778a-e7a6-4216-923f-7bf2525ff207",
+     "name": "isaac chidiebere okere"
+    },
+    {
+     "count": 2,
+     "id": "473c670a-c8d8-49ca-9aa2-9d0bf6511d03",
+     "name": "e and e business store"
+    },
+    {
+     "count": 2,
+     "id": "6d876b71-b5b3-45a7-bae8-ab39dde83cdf",
+     "name": "mercy agidi uko"
+    },
+    {
+     "count": 2,
+     "id": "0e18634b-0b95-49c1-a2c3-d8cd76697b16",
+     "name": "p wonder"
+    },
+    {
+     "count": 2,
+     "id": "5b08b712-d7ae-4900-b798-5ad31e5e4768",
+     "name": "mercy endurance onuh"
+    },
+    {
+     "count": 2,
+     "id": "dab65e88-f4e4-47a5-b122-0e5d68e3aabe",
+     "name": "aondohemba joseph nyikyur"
+    },
+    {
+     "count": 2,
+     "id": "b45fe980-7c4f-4d50-98f1-c0d403dc6abd",
+     "name": "nensha jude ber"
+    },
+    {
+     "count": 2,
+     "id": "57e9b480-4748-4ee9-bbc0-a3fc3d3e7d96",
+     "name": "ambrose  odeh"
+    },
+    {
+     "count": 2,
+     "id": "ec9d4075-381a-48d6-90dd-d1e016c58670",
+     "name": "paulina mbalumun terngu"
+    },
+    {
+     "count": 2,
+     "id": "1254a09a-ad9b-417f-ac82-43049ccfe886",
+     "name": "alexander terungwa iorshase"
+    },
+    {
+     "count": 2,
+     "id": "9605c97a-cc9b-4be5-9b0b-239e8408f2e0",
+     "name": "titus mkuleave tyonyiman"
+    },
+    {
+     "count": 2,
+     "id": "180c6060-3169-47f7-8fbd-522be491db96",
+     "name": "marcus adekunle"
+    },
+    {
+     "count": 2,
+     "id": "c3eb4977-fb2a-46f2-987d-559b63b0fba0",
+     "name": "9040497364"
+    },
+    {
+     "count": 2,
+     "id": "02bae258-d3f8-4f21-9a75-c81e1c20fd3e",
+     "name": "winston paul okuezuolu"
+    },
+    {
+     "count": 1,
+     "id": "0a75eca4-7173-4fa9-8cea-e2fd203be1b7",
+     "name": "tarzoho  daniel terhemen"
+    },
+    {
+     "count": 1,
+     "id": "4b766efc-d4fb-4237-9768-4ea82af03761",
+     "name": "sonter jeremiah tsor"
+    },
+    {
+     "count": 1,
+     "id": "5345daf2-4761-41b5-9634-68caf2877dc7",
+     "name": "solomon jimmy flw"
+    },
+    {
+     "count": 1,
+     "id": "bb94c9f2-13a9-47f5-a400-00ab53edc12f",
+     "name": "dooyum lance ahange"
+    },
+    {
+     "count": 1,
+     "id": "76f0ca16-983b-4c5d-adc2-c2f7db43abbb",
+     "name": "8146171103"
+    },
+    {
+     "count": 1,
+     "id": "00eb8908-2773-4db0-bfa2-a4c9f75181be",
+     "name": "barnabas akaahan aza"
+    },
+    {
+     "count": 1,
+     "id": "15564c38-fad9-4a0c-9078-351d75394878",
+     "name": "hiiketer daniel uja"
+    },
+    {
+     "count": 1,
+     "id": "acf4cff8-7617-4085-b110-76f96cb7d103",
+     "name": "morty games"
+    },
+    {
+     "count": 1,
+     "id": "773d1af3-f8f5-488f-a723-f584d274e203",
+     "name": "joseph ondoma"
+    },
+    {
+     "count": 1,
+     "id": "80e6cdd8-5e5f-48c9-ae1e-151c5f036d5e",
+     "name": "peters eunice member"
+    },
+    {
+     "count": 1,
+     "id": "84875916-7110-43f0-a08a-eb449a5f7281",
+     "name": "nguuma thaddeus iordeen"
+    },
+    {
+     "count": 1,
+     "id": "c6a2dff6-97e3-43fb-a674-8ba7cea2f871",
+     "name": "mvendaga   azahan"
+    },
+    {
+     "count": 1,
+     "id": "8d64bcb6-7970-420c-9094-eb9cc6c05e4f",
+     "name": "kohoga terfa felix"
+    },
+    {
+     "count": 1,
+     "id": "ad149f23-8ed8-4ea7-8bd4-efda3c781751",
+     "name": "isaiah nnamdi ndu"
+    },
+    {
+     "count": 1,
+     "id": "2c5c2ca5-f6c9-4b55-bcaf-bbdd3b8befaf",
+     "name": "proton/squads-yek9lj"
+    },
+    {
+     "count": 1,
+     "id": "1e60fd19-16a4-4b9e-a6ef-e878f59595d3",
+     "name": "numbe, msughter justin"
+    },
+    {
+     "count": 1,
+     "id": "bd303168-e659-4265-8c03-c87089179ad1",
+     "name": "abdulaziz abdulsalam muazu"
+    },
+    {
+     "count": 1,
+     "id": "d8cd17ae-14b7-4e41-8e20-c886cbf45530",
+     "name": "ilot"
+    },
+    {
+     "count": 1,
+     "id": "ba7174db-76ed-42b8-bd35-ff9326285d66",
+     "name": "boniface aondosoo terver"
+    },
+    {
+     "count": 1,
+     "id": "6c48ab60-b575-4e99-b06e-b726da0b1b1b",
+     "name": "7049363049"
+    },
+    {
+     "count": 1,
+     "id": "bb33d8a3-3a38-4caf-a7d0-92744aeaaaa0",
+     "name": "hephzibah  onuh  momoh"
+    },
+    {
+     "count": 1,
+     "id": "c7512dda-60fc-4c0f-9a89-b6dbf1989365",
+     "name": "9023648796"
+    },
+    {
+     "count": 1,
+     "id": "3cec882d-a0c9-4d9d-b9c4-c54658a8587e",
+     "name": "2348134999"
+    },
+    {
+     "count": 1,
+     "id": "584bce58-ef75-4a9c-a5c6-5e96310d56b6",
+     "name": "ature angbera"
+    },
+    {
+     "count": 1,
+     "id": "30048683-773e-437d-89f4-ceace9ce8da3",
+     "name": "terhide  nyiekaa"
+    },
+    {
+     "count": 1,
+     "id": "ded01d1e-07ad-4e91-8154-09bb8879da74",
+     "name": "marvelous akobi omenka"
+    },
+    {
+     "count": 1,
+     "id": "0fe8ca1e-2425-4c8c-8311-569b6e8262e9",
+     "name": "ternenge  iorshe"
+    },
+    {
+     "count": 1,
+     "id": "f16bd4df-caed-4da6-9bfc-192fd7189751",
+     "name": "joseph  ondoma"
+    },
+    {
+     "count": 1,
+     "id": "0428b0b0-df97-4569-9690-3475aaf8227f",
+     "name": "oryiman saviour iwan"
+    },
+    {
+     "count": 1,
+     "id": "79c2ef59-206d-407d-9457-8c180474e475",
+     "name": "basil versededoo asua"
+    },
+    {
+     "count": 1,
+     "id": "9777b0c4-de4e-496b-a86b-67548a7db673",
+     "name": "terwase orseer patrick"
+    },
+    {
+     "count": 1,
+     "id": "e5b03375-93fa-4a32-b053-41fcc954ad47",
+     "name": "alice gbeyongu"
+    },
+    {
+     "count": 1,
+     "id": "293c3efd-6fe7-41b0-af02-7d3f502d9d84",
+     "name": "jamilu  ado"
+    },
+    {
+     "count": 1,
+     "id": "0771e9a9-b987-4eb6-b0a0-d8d4db9ed36f",
+     "name": "7044028726"
+    },
+    {
+     "count": 1,
+     "id": "32746d1e-74a4-44ba-8a44-d7e1aacad49d",
+     "name": "terwase rapheal gbeyongu"
+    },
+    {
+     "count": 1,
+     "id": "d46923ef-bb7a-4383-ac4e-092f279917f2",
+     "name": "8055893268"
+    },
+    {
+     "count": 1,
+     "id": "d6401759-7c00-4234-98b4-3780c068aea8",
+     "name": "blessed odoh"
+    },
+    {
+     "count": 1,
+     "id": "32b31f13-2e55-4517-babb-fe54352b6fed",
+     "name": "ogbaji blessing odu"
+    },
+    {
+     "count": 1,
+     "id": "39275bfe-c699-41f2-b8a1-c30ebd00d4db",
+     "name": "daniel terdue pila"
+    },
+    {
+     "count": 1,
+     "id": "87becbeb-5320-4516-9b22-3efd0716b19c",
+     "name": "stev ocha pos"
+    },
+    {
+     "count": 1,
+     "id": "a594eb2d-9f4a-43de-b29f-9b659f114485",
+     "name": "adolphus okalla"
+    },
+    {
+     "count": 1,
+     "id": "25fd77c9-4859-4a97-9541-98d56c75464a",
+     "name": "eseoghene favour edamrere"
+    },
+    {
+     "count": 1,
+     "id": "f82c5e49-720c-4ce0-9239-cd2465e2ef8f",
+     "name": "aondongu philip anyande"
+    },
+    {
+     "count": 1,
+     "id": "34f31bca-40cd-46d6-805b-e937eb7e3c36",
+     "name": "selkud computers and accessories - selkud ventures"
+    },
+    {
+     "count": 1,
+     "id": "2965587b-396f-4337-875c-cc27c45b6138",
+     "name": "godspeed enterprise"
+    },
+    {
+     "count": 1,
+     "id": "5875327a-a599-4c43-9e55-ae16331a8d3e",
+     "name": "samuel saaondo akuraku"
+    },
+    {
+     "count": 1,
+     "id": "c02ed005-7f5b-41fd-991d-34006d4f70df",
+     "name": "jen chivirter paul"
+    },
+    {
+     "count": 1,
+     "id": "e20705fa-41d7-44e3-a0b5-f901a782c2e2",
+     "name": "balla  yusuf"
+    },
+    {
+     "count": 1,
+     "id": "58a4bc1d-e539-4e43-8e7f-a9ba918509cb",
+     "name": "teryila nguseer mercy"
+    },
+    {
+     "count": 1,
+     "id": "fbc1f85e-779e-485e-af0d-65bd90658ef1",
+     "name": "nicholas chijioke nwankwo"
+    },
+    {
+     "count": 1,
+     "id": "6ce15e67-4985-483d-bbd0-f6ac41fcac11",
+     "name": "abdullahi yahaya"
+    },
+    {
+     "count": 1,
+     "id": "cf287789-abcd-405d-85f2-16a0446c962b",
+     "name": "ruth  sewuese aondover"
+    },
+    {
+     "count": 1,
+     "id": "f2f335e6-e150-42d1-b45e-81bf3a03a1ae",
+     "name": "dane lantya and associates"
+    },
+    {
+     "count": 1,
+     "id": "9792d194-5b48-4bb9-a909-8f323809d2e7",
+     "name": "9160650179"
+    },
+    {
+     "count": 1,
+     "id": "0cf473ac-446a-4171-bbc3-91898b7b262a",
+     "name": "jesse  chukwuka"
+    },
+    {
+     "count": 1,
+     "id": "94b9fce5-32dc-4192-93ca-5e3792ae4ea6",
+     "name": "oloche johnson echoda"
+    },
+    {
+     "count": 1,
+     "id": "5c1b42d4-53fa-4086-96be-ecf293ecb5d9",
+     "name": "mpifdw global ventures"
+    },
+    {
+     "count": 1,
+     "id": "274cf048-70a9-4301-bbdf-fba5ed20c136",
+     "name": "adejoh david ufedo"
+    },
+    {
+     "count": 1,
+     "id": "ce38d601-f332-45f4-a725-c4a3296e1ab6",
+     "name": "michael ukeyima abi"
+    },
+    {
+     "count": 1,
+     "id": "02f64a4d-71ca-4125-be83-1e1a5a1d4b49",
+     "name": "lincoln peter okuezuolu"
+    },
+    {
+     "count": 1,
+     "id": "46970e6d-f539-4505-bb5e-816f64afdd99",
+     "name": "ayavga gideon anyam"
+    },
+    {
+     "count": 1,
+     "id": "403cb9cd-dddc-4916-83e1-b0cdd93a2561",
+     "name": "kator atedze"
+    },
+    {
+     "count": 1,
+     "id": "2ed9bd78-5f11-4a8d-b457-efaf09259ba3",
+     "name": "bestdatanig(pay ngn 600.00)"
+    },
+    {
+     "count": 1,
+     "id": "ce95b6f0-db72-48a0-9f88-78d146ce053d",
+     "name": "atsua saater atsua"
+    },
+    {
+     "count": 1,
+     "id": "c1b9bfc2-5de0-4745-a36e-66ef3b033f25",
+     "name": "orseer raphael michael"
+    },
+    {
+     "count": 1,
+     "id": "45e20b9c-93ea-4fdf-a0a9-3d9cf68ea7b8",
+     "name": "michael somtochukwu onwochei"
+    },
+    {
+     "count": 1,
+     "id": "405caf1c-1a90-49df-8a7e-9d951781e61f",
+     "name": "cora enterprise"
+    },
+    {
+     "count": 1,
+     "id": "d36cf330-a607-4e44-bbd0-052ddbd3d476",
+     "name": "saater jacob kunav"
+    },
+    {
+     "count": 1,
+     "id": "c4450fb7-ba86-4056-bff6-ead17e51bc27",
+     "name": "nazifi muhammed sa'adu"
+    },
+    {
+     "count": 1,
+     "id": "5717e638-2717-47ef-bfed-82ea0d8eb437",
+     "name": "orseer patrick terwase"
+    },
+    {
+     "count": 1,
+     "id": "f637d594-e73d-4c5f-a85b-8cab945ef7da",
+     "name": "rimingado mfb"
+    },
+    {
+     "count": 1,
+     "id": "b9a47657-287b-4229-8c94-595affc99e2d",
+     "name": "8134999548"
+    },
+    {
+     "count": 1,
+     "id": "b11b2d55-71fb-48d5-bbe5-c2f13c5f9f47",
+     "name": "8101174569"
+    },
+    {
+     "count": 1,
+     "id": "d163707f-1cfc-4ee2-bb1c-528651603920",
+     "name": "ebisa grocery hub"
+    },
+    {
+     "count": 1,
+     "id": "afa2062d-8526-474d-a951-ec620db2af39",
+     "name": "moses aondongu igbagor"
+    },
+    {
+     "count": 1,
+     "id": "841af8bf-70b7-42de-83c7-6867f52918e6",
+     "name": "8121650997"
+    },
+    {
+     "count": 1,
+     "id": "fe459dc1-29f9-4031-9b0a-5a2016b9e381",
+     "name": "elijah ateko-ojo ameh"
+    },
+    {
+     "count": 1,
+     "id": "e1842e1a-aaeb-4bb3-aa68-2bcf98a77d98",
+     "name": "8065760163"
+    },
+    {
+     "count": 1,
+     "id": "81a8b2f8-a15e-46e7-9f69-5d9104c06225",
+     "name": "9060122540"
+    },
+    {
+     "count": 1,
+     "id": "a353e751-5cf1-411c-8d99-0da88984c7e3",
+     "name": "9034782778"
+    },
+    {
+     "count": 1,
+     "id": "398e04b7-8fb2-47cc-82b6-3e374c03d33a",
+     "name": "vincent pada yusuf"
+    },
+    {
+     "count": 1,
+     "id": "c54b899b-81e0-4fe4-b1c1-29179d8dbe71",
+     "name": "mngufan queen vaahaa"
+    },
+    {
+     "count": 1,
+     "id": "32378eab-9670-4883-ae41-11513c7cc328",
+     "name": "9167414653"
+    },
+    {
+     "count": 1,
+     "id": "fe48e169-52e0-4e61-af1e-6c07176ac1ba",
+     "name": "sughter samuel avakaa"
+    },
+    {
+     "count": 1,
+     "id": "335c8342-cfa3-45f4-a6ef-47b9a58f59de",
+     "name": "patrick terpase iorhile"
+    },
+    {
+     "count": 1,
+     "id": "a2256f63-efe5-4e92-9196-5892c92aea99",
+     "name": "09127173413"
+    },
+    {
+     "count": 1,
+     "id": "81d04705-3fd6-4de7-9efa-3ba147589606",
+     "name": "edward okechukwu amegbu-105-diamondxtra"
+    },
+    {
+     "count": 1,
+     "id": "69217a5a-cde5-42e1-bb12-bfb3fce174d9",
+     "name": "lukam properties - layi venture"
+    },
+    {
+     "count": 1,
+     "id": "39ba0509-c665-4522-bd7e-e30cb6c329f7",
+     "name": "aondoakaa  sarga"
+    },
+    {
+     "count": 1,
+     "id": "3caa4412-d986-47d2-a0e8-58a9083c84bb",
+     "name": "nafiu umar"
+    },
+    {
+     "count": 1,
+     "id": "fae29484-3dad-4495-b8f8-e033ea3f1115",
+     "name": "suleiman tanko"
+    },
+    {
+     "count": 1,
+     "id": "091c62e5-214d-4e18-8b7a-471325409e49",
+     "name": "mbapuun mella"
+    },
+    {
+     "count": 1,
+     "id": "88074d9a-3b33-4ba6-98e3-2474178033fd",
+     "name": "reuben chinonso nwachukwu"
+    },
+    {
+     "count": 1,
+     "id": "e1069bbd-03b2-4bbd-9cf4-06d169f44ad4",
+     "name": "8152299375"
+    },
+    {
+     "count": 1,
+     "id": "d61f4f6f-82e3-4f7a-b317-44e86f693038",
+     "name": "abraham"
+    },
+    {
+     "count": 1,
+     "id": "28694184-95ad-472f-a1dc-708ed6205d4a",
+     "name": "terkumbur maxwell adzemba"
+    },
+    {
+     "count": 1,
+     "id": "0d43310c-98d6-4d32-9264-70feba5cf5b5",
+     "name": "tornguvan simon asemakaha"
+    },
+    {
+     "count": 1,
+     "id": "0abeb82e-d921-4baa-aa88-7c2691c03687",
+     "name": "7032472563"
+    },
+    {
+     "count": 1,
+     "id": "326509b6-5527-4dde-821d-ecedc0c1744e",
+     "name": "teryila overcomer samu"
+    },
+    {
+     "count": 1,
+     "id": "3df45995-4707-48a3-89a3-e16fc50adc3d",
+     "name": "emmanuel udeh adeka"
+    },
+    {
+     "count": 1,
+     "id": "57dcf6d3-b25a-482c-b3ac-c46460a6e448",
+     "name": "inikpi favour edoka"
+    },
+    {
+     "count": 1,
+     "id": "437a893e-19e0-4107-8e8c-1973fcc2fa0a",
+     "name": "wisdom"
+    },
+    {
+     "count": 1,
+     "id": "0546cf74-78b9-400f-8125-a8da29d6d24a",
+     "name": "datasite-sun"
+    },
+    {
+     "count": 1,
+     "id": "584ec016-795a-47c6-bed3-bfbf74ba08d6",
+     "name": "aondover isaac terseer"
+    },
+    {
+     "count": 1,
+     "id": "7b7b837c-cbee-4a94-90db-0ead43295845",
+     "name": "emmanuel arinze okoye"
+    },
+    {
+     "count": 1,
+     "id": "f732e191-3060-4a12-bbc6-c46f92729205",
+     "name": "muhammad idris sani-sch"
+    },
+    {
+     "count": 1,
+     "id": "19e91b7e-b72d-459c-80e2-404c60b48ba5",
+     "name": "optimum beauty media 11"
+    },
+    {
+     "count": 1,
+     "id": "e559d388-0d04-40aa-b95f-4eb21f9c8169",
+     "name": "lawale sani"
+    },
+    {
+     "count": 1,
+     "id": "3e68c85d-42db-4c1e-96da-92b98e569beb",
+     "name": "aondona ata"
+    },
+    {
+     "count": 1,
+     "id": "ae740b97-088c-412d-816f-1346d220c06c",
+     "name": "awugo ebi comfort"
+    },
+    {
+     "count": 1,
+     "id": "ca5796a2-ca9e-4f35-8b8e-6a51e4f4152c",
+     "name": "abba muhammad"
+    },
+    {
+     "count": 1,
+     "id": "3d37ba3b-6fa4-47d0-a9c4-daa898ab3247",
+     "name": "9152053925"
+    },
+    {
+     "count": 1,
+     "id": "ca95164d-2263-4013-b030-331f1c03b624",
+     "name": "7069514767"
+    },
+    {
+     "count": 1,
+     "id": "7386392f-6355-45eb-b23f-b84056b76254",
+     "name": "ibifuro - eruba"
+    },
+    {
+     "count": 1,
+     "id": "8af5866c-c91f-4af1-9430-3848c95d6728",
+     "name": "tahiru yakubu"
+    },
+    {
+     "count": 1,
+     "id": "7d1d739f-973c-49c4-894c-0f95fd4d4dd1",
+     "name": "samuel kumater akaajime"
+    },
+    {
+     "count": 1,
+     "id": "d2c740b3-d0f6-498e-a3f7-9a43651656eb",
+     "name": "ukwenegh angela akpera"
+    },
+    {
+     "count": 1,
+     "id": "c049c8c6-4a93-4b4b-82b4-4cf8ceb06abc",
+     "name": "kashimana mercy uku"
+    },
+    {
+     "count": 1,
+     "id": "68ddc479-c622-4d72-aaa6-432e3de628de",
+     "name": "siraja  abdullahi"
+    },
+    {
+     "count": 1,
+     "id": "30c415ed-612a-4e27-9815-5810028780bf",
+     "name": "miracle terngu tyokyaa"
+    },
+    {
+     "count": 1,
+     "id": "a9ba9b94-f779-4ef7-9003-4386594267b4",
+     "name": "7044662586"
+    },
+    {
+     "count": 1,
+     "id": "e2340501-9a5c-4572-ba4b-f6d3965ca0fe",
+     "name": "8147030304"
+    },
+    {
+     "count": 1,
+     "id": "5df4caf3-5bb5-4c9a-b2b0-9267a90395ab",
+     "name": "jacob ahonye adogo"
+    },
+    {
+     "count": 1,
+     "id": "7a40d749-05ff-4623-a3b5-b51533426a10",
+     "name": "suurshater magdalene shikyaa"
+    },
+    {
+     "count": 1,
+     "id": "f38446c4-cce1-407b-b2d3-0f0bcd0df076",
+     "name": "peter aondongu unoukaa"
+    },
+    {
+     "count": 1,
+     "id": "84ab8248-8214-42e4-b94e-9d81d558177a",
+     "name": "nwancho chikwado emeka"
+    },
+    {
+     "count": 1,
+     "id": "cb51ff87-7189-489a-bc42-c968fef0b157",
+     "name": "9059079976"
+    },
+    {
+     "count": 1,
+     "id": "84a20072-b5b3-46cf-9c74-7a6c3c450a32",
+     "name": "fater maxwell terkpe"
+    },
+    {
+     "count": 1,
+     "id": "18a026e2-c5a5-4d91-9c60-3d0f10ef6303",
+     "name": "ternenge sheehan"
+    },
+    {
+     "count": 1,
+     "id": "e7536983-8f06-4e98-8571-bd90cec69c92",
+     "name": "terkende azer"
+    },
+    {
+     "count": 1,
+     "id": "28970a74-dd45-4554-ba94-75cad2b9d9a9",
+     "name": "kolyte global services"
+    },
+    {
+     "count": 1,
+     "id": "6fcc604a-8c6b-4889-91be-d63f47fb7074",
+     "name": "sacs computers"
+    },
+    {
+     "count": 1,
+     "id": "bd777fec-da77-4fe8-8d6d-5a0fa269f526",
+     "name": "9037593087"
+    },
+    {
+     "count": 1,
+     "id": "c94d1b57-a97f-480b-aa5b-293ef8513912",
+     "name": "9039463380"
+    },
+    {
+     "count": 1,
+     "id": "95c75a56-2dfd-4759-be18-c26cee591bc1",
+     "name": "ornguga business ventures"
+    },
+    {
+     "count": 1,
+     "id": "106eee5b-b28d-4a4a-8f08-1633bd21e790",
+     "name": "8157449045"
+    },
+    {
+     "count": 1,
+     "id": "40b8f035-19cb-4a1d-8658-802bf027783b",
+     "name": "sonnen samuel terkimbi"
+    },
+    {
+     "count": 1,
+     "id": "4b90a127-8240-4b41-8f64-1a2458b118a1",
+     "name": "fanen fabian sende"
+    },
+    {
+     "count": 1,
+     "id": "a54dc9c4-c7ef-467d-a0dc-78005b97c1d0",
+     "name": "aondokator iwambe"
+    },
+    {
+     "count": 1,
+     "id": "a6fe12d0-282c-475f-b1c0-3405fb17d4d0",
+     "name": "pos transfer - jacob ahua"
+    },
+    {
+     "count": 1,
+     "id": "0c7df6c3-ef09-4c34-bb06-0bafb3444571",
+     "name": "nworu beatrice amoge"
+    },
+    {
+     "count": 1,
+     "id": "b28a5dca-53f7-45ad-b778-99901287e998",
+     "name": "ikechukwu emmanuel akpa"
+    },
+    {
+     "count": 1,
+     "id": "9e083fb4-7ca5-446e-aa92-63df79bad8a0",
+     "name": "ginika gloria inawo"
+    },
+    {
+     "count": 1,
+     "id": "362bc655-9d72-40c8-a8cb-eb81a5938ebc",
+     "name": "manyamdanielterdoo"
+    },
+    {
+     "count": 1,
+     "id": "54eb48a9-88ed-4600-ab05-d059255eee50",
+     "name": "kayode michael adekitan"
+    },
+    {
+     "count": 1,
+     "id": "6934c037-99d7-4e9f-bf3e-bbf08206aeea",
+     "name": "aondongu tyonongu"
+    },
+    {
+     "count": 1,
+     "id": "15e2888e-975e-43e6-8924-7c76ab588555",
+     "name": "caleb iorunde"
+    },
+    {
+     "count": 1,
+     "id": "4c5bd635-33c3-4531-ae8f-a964b73d430d",
+     "name": "adekunle emmanuel temitope"
+    },
+    {
+     "count": 1,
+     "id": "0fcbb91c-da33-4064-ac57-f23aded84922",
+     "name": "8068028597"
+    },
+    {
+     "count": 1,
+     "id": "e68ffbb0-fff8-44ed-a91d-3f8a508a5713",
+     "name": "daniel onyeholowo ochigbo"
+    },
+    {
+     "count": 1,
+     "id": "ed609b1a-9b72-434c-8e44-952ebe9f0de6",
+     "name": "william ndubueze ekeh"
+    },
+    {
+     "count": 1,
+     "id": "90e416da-7d3b-49b1-834c-71ae183e696c",
+     "name": "8164450544"
+    },
+    {
+     "count": 1,
+     "id": "ceb324d7-3581-445c-82a9-d4de7efa18e3",
+     "name": "michael emeribe"
+    },
+    {
+     "count": 1,
+     "id": "fdbbfe60-6092-4426-9a45-606b3a441fc3",
+     "name": "christopher mgbashoanghaa etseku"
+    },
+    {
+     "count": 1,
+     "id": "18bac5e5-73ba-4fa5-8287-1a33dba32c62",
+     "name": "msaan edwin yanmelu"
+    },
+    {
+     "count": 1,
+     "id": "31b44629-4039-4fe3-8657-43ebc6a82696",
+     "name": "9014986720"
+    },
+    {
+     "count": 1,
+     "id": "1616628d-a61e-447e-807f-e46e65dfb305",
+     "name": "shiekuma henry imbur"
+    },
+    {
+     "count": 1,
+     "id": "07acc9aa-f2fb-4482-a4a0-a698eadf9f1b",
+     "name": "solomon chainen aondoaseer"
+    },
+    {
+     "count": 1,
+     "id": "ed1af547-64ad-457d-b787-d2c97828aa0a",
+     "name": "9161886033"
+    },
+    {
+     "count": 1,
+     "id": "428f9f8f-7fa0-463e-a709-7381b6c5064c",
+     "name": "aondoana dominic terhemba"
+    },
+    {
+     "count": 1,
+     "id": "addfd1ab-2cee-4323-8bb6-ef28e21dae60",
+     "name": "felix kuranen iwa"
+    },
+    {
+     "count": 1,
+     "id": "4c45882d-2592-4534-b36e-13f505b671a2",
+     "name": "iengem destiny sarwuan"
+    },
+    {
+     "count": 1,
+     "id": "65216207-3b3f-4b65-9412-f1515009781f",
+     "name": "blessing ene ekah"
+    },
+    {
+     "count": 1,
+     "id": "210c9a3a-3d6d-4079-b292-373f19458aff",
+     "name": "michael ortese"
+    },
+    {
+     "count": 1,
+     "id": "5c159273-1d48-4856-846b-6c05b3972d1d",
+     "name": "dauda david mohammed"
+    },
+    {
+     "count": 1,
+     "id": "a5613e0c-8e0b-4674-b4b0-c8a07ddd4479",
+     "name": "proton/squads-ehf2df"
+    },
+    {
+     "count": 1,
+     "id": "b173210c-a618-47f0-9ea2-e8a654ab574e",
+     "name": "emberga p. terver"
+    },
+    {
+     "count": 1,
+     "id": "b3c1fcb3-9dfb-4561-aeb0-9b4352a77d37",
+     "name": "9165676539"
+    },
+    {
+     "count": 1,
+     "id": "d8fa6deb-e345-41f5-999b-850053fd6643",
+     "name": "9119083395"
+    },
+    {
+     "count": 1,
+     "id": "5faa12ae-1c99-4138-8d74-a9594b0812bb",
+     "name": "eche patrick okeh"
+    },
+    {
+     "count": 1,
+     "id": "1eebb4ef-625b-4ab6-bca1-0aff6feefdb1",
+     "name": "justine obotu akwu"
+    },
+    {
+     "count": 1,
+     "id": "67dca177-9293-4d27-9f28-bd82f7416216",
+     "name": "james  mark ukwejeh"
+    },
+    {
+     "count": 1,
+     "id": "e2cec219-c05a-46a3-87e4-85372b4c0e02",
+     "name": "johils table water"
+    },
+    {
+     "count": 1,
+     "id": "cce2337c-83df-4f8e-ad7c-640b6f66fb8f",
+     "name": "vincent tyolumun abaa"
+    },
+    {
+     "count": 1,
+     "id": "a89e91ee-b8dd-4cf7-9232-3931b5ea4d2d",
+     "name": "terpase - terfa"
+    },
+    {
+     "count": 1,
+     "id": "9c149587-ad52-42eb-9df8-1066dc5054aa",
+     "name": "danbala varieties"
+    },
+    {
+     "count": 1,
+     "id": "565a8189-5cd7-4a13-8aaf-874287af3046",
+     "name": "kenneth onyekpere odigi"
+    },
+    {
+     "count": 1,
+     "id": "5b0cebe5-4f56-43df-8403-cbb6bfb1ec23",
+     "name": "aondonenge shagari"
+    },
+    {
+     "count": 1,
+     "id": "04d7c523-9f10-4572-bf6c-bbf6cb61ceca",
+     "name": "7087578032"
+    },
+    {
+     "count": 1,
+     "id": "7c8bf9f9-093f-4f21-bb29-be677bbccbac",
+     "name": "football internet limited"
+    },
+    {
+     "count": 1,
+     "id": "049e0f4a-1c46-4e5e-961e-52f5987a5a5d",
+     "name": "kumater emmanuel ieren"
+    },
+    {
+     "count": 1,
+     "id": "fc23518c-79fb-4f29-9f6b-568c8388ea87",
+     "name": "onyeka stanley okpor"
+    },
+    {
+     "count": 1,
+     "id": "dd994faf-75b7-4401-a195-f3ace3a83d50",
+     "name": "ene faith adah"
+    },
+    {
+     "count": 1,
+     "id": "c595fcc2-59a7-4b57-8e49-f92d93602040",
+     "name": "aondona ephraim aluka"
+    },
+    {
+     "count": 1,
+     "id": "ce7e5cab-90bb-4f66-8050-05ead7b5651d",
+     "name": "daniel anthony"
+    },
+    {
+     "count": 1,
+     "id": "cad28ed7-6c22-45b6-a7a5-b973b5a256b1",
+     "name": "nyomav scholastica deyuen"
+    },
+    {
+     "count": 1,
+     "id": "7652fea1-f077-47f9-951f-90f26cc92786",
+     "name": "atom akuna"
+    },
+    {
+     "count": 1,
+     "id": "58ee9a82-0d0c-46fd-8db4-3f1c8e2319ff",
+     "name": "sughnen moses agonge"
+    },
+    {
+     "count": 1,
+     "id": "10f8813b-99c8-4c12-93c4-2cf115040714",
+     "name": "paul ejembi ochigbo"
+    },
+    {
+     "count": 1,
+     "id": "effda3e2-4485-4dea-8cbe-900e03c90c50",
+     "name": "emmanuel oche adah"
+    },
+    {
+     "count": 1,
+     "id": "b6f2ec9e-3968-4aed-9052-dd9e932ac670",
+     "name": "gistolink enterprise"
+    },
+    {
+     "count": 1,
+     "id": "dd6942d5-e01f-49c4-8a1c-f426946e0d24",
+     "name": "lush bryan enterprises - lush bryan enterprises"
+    },
+    {
+     "count": 1,
+     "id": "3a21db1f-1600-4fc0-9bba-825bf6b8a67a",
+     "name": "9061224705"
+    },
+    {
+     "count": 1,
+     "id": "e5425600-9e65-4d5e-a67c-7d824d88132c",
+     "name": "james chigozie ekekwe"
+    },
+    {
+     "count": 1,
+     "id": "eb9a474e-f9ca-452a-90af-6c9a7da3ba5c",
+     "name": "peter onoja adikwu"
+    },
+    {
+     "count": 1,
+     "id": "ea3fce13-0e2b-43e7-8abb-f6031554b498",
+     "name": "mhen michael mbatsavdue"
+    },
+    {
+     "count": 1,
+     "id": "3cf7378f-fce8-4878-8e05-121d88618ccb",
+     "name": "city -light saloon ltd"
+    },
+    {
+     "count": 1,
+     "id": "b8a0cd91-ab51-4470-b401-bbe686148296",
+     "name": "ogidan abdulganiyu olanrewaju"
+    },
+    {
+     "count": 1,
+     "id": "0a1de161-1cd1-4e7d-a8c4-470e3f6d196d",
+     "name": "8101197014"
+    },
+    {
+     "count": 1,
+     "id": "0fb90fa7-f2e4-4d75-954f-09bd06d4b5ea",
+     "name": "8149689933"
+    },
+    {
+     "count": 1,
+     "id": "7fb4be92-c544-4465-bfe0-cc16d1a0a44e",
+     "name": "charity  saidu"
+    },
+    {
+     "count": 1,
+     "id": "23a40f61-3e69-4e03-acdb-adc775e6e94b",
+     "name": "8071802188"
+    },
+    {
+     "count": 1,
+     "id": "84e7161a-4210-4658-a1b3-0417f0275025",
+     "name": "innocent adaji godwin"
+    },
+    {
+     "count": 1,
+     "id": "6930c8b8-aa7a-4f22-8994-afe44de5d462",
+     "name": "ossy excel comm resources ltd"
+    },
+    {
+     "count": 1,
+     "id": "7ae596d5-bc7f-404f-ab0d-c9e90acbe1ac",
+     "name": "nnenna judiith emmanuel"
+    },
+    {
+     "count": 1,
+     "id": "fe50cd13-b466-47f0-ba81-b1bcc7b51b3d",
+     "name": "9072605005"
+    },
+    {
+     "count": 1,
+     "id": "519a530c-ecdc-4c77-aa59-0e1950785dee",
+     "name": "sherah ayator adams"
+    },
+    {
+     "count": 1,
+     "id": "be10b060-fd8c-488a-b577-25612b10066c",
+     "name": "8145648077"
+    },
+    {
+     "count": 1,
+     "id": "428c177f-3817-466c-b957-4f951177e2ed",
+     "name": "simon sughnen tyavkase"
+    },
+    {
+     "count": 1,
+     "id": "b2573fb4-62f8-4687-aa10-d276d75608c2",
+     "name": "dorathy sewuese ikyoive"
+    },
+    {
+     "count": 1,
+     "id": "7a23ecb6-f7ff-4819-a6bd-cebf7d4ec951",
+     "name": "9165189153"
+    },
+    {
+     "count": 1,
+     "id": "ee79fd47-6db4-40f3-8038-e4714e815231",
+     "name": "scholastica nguhiden tarhemba"
+    },
+    {
+     "count": 1,
+     "id": "163bf75d-634d-432a-8d20-6f8da647ecd7",
+     "name": "kwaghaondo comfort mela"
+    },
+    {
+     "count": 1,
+     "id": "30bf3f3f-9634-4f50-af29-666cd3fffc90",
+     "name": "kaizen gaming nigeria limited flw"
+    },
+    {
+     "count": 1,
+     "id": "639eb7de-ce28-4332-b9f8-4a4b9a0fc79e",
+     "name": "oloture john abah"
+    },
+    {
+     "count": 1,
+     "id": "0ff3979a-58d5-4f31-b46c-85416a7f7f14",
+     "name": "idoko charles onyeke"
+    },
+    {
+     "count": 1,
+     "id": "6988480e-0596-4a6f-9045-5bdd78e1169a",
+     "name": "proton/squads-suthus"
+    },
+    {
+     "count": 1,
+     "id": "2a18fd59-4810-40d4-88a3-ac24b08a08eb",
+     "name": "owoicho emmanuel ola"
+    },
+    {
+     "count": 1,
+     "id": "62a0faca-2d56-42b9-8e11-90ee840dbc99",
+     "name": "kusa mwuese jane"
+    },
+    {
+     "count": 1,
+     "id": "9e00c748-559b-4dfe-b9ed-dae4a5ab4087",
+     "name": "godwin ayaste tarkumbur"
+    },
+    {
+     "count": 1,
+     "id": "0e3dd9a4-a7ac-407a-a0b1-9ec634726e40",
+     "name": "moses arubi uko"
+    },
+    {
+     "count": 1,
+     "id": "3ec23339-4e55-4984-9413-db809ef84142",
+     "name": "7057747647"
+    },
+    {
+     "count": 1,
+     "id": "1f0d353d-fde9-450b-a8ab-af6bbfbead8a",
+     "name": "christopher ameh"
+    },
+    {
+     "count": 1,
+     "id": "38ddc017-e53f-444a-a631-06799d600212",
+     "name": "summit summit enterprise wadata"
+    },
+    {
+     "count": 1,
+     "id": "26d51ed5-24be-4919-9320-befd474a14b8",
+     "name": "imotiyo ngohille stella"
+    },
+    {
+     "count": 1,
+     "id": "d3d5dfa7-c952-4715-ad9f-8c5d5ccad9a6",
+     "name": "nwachukwu ckukwumereije michael"
+    },
+    {
+     "count": 1,
+     "id": "aac6e31f-80eb-4bca-9094-d6fdc9764555",
+     "name": "caleb unekwu-ojo salifu"
+    },
+    {
+     "count": 1,
+     "id": "79681456-b703-4cad-a60d-13f61a5751e8",
+     "name": "felix ogah oko"
+    },
+    {
+     "count": 1,
+     "id": "a128b5ac-0e1f-4478-af3e-f77d5959fa91",
+     "name": "dan-cyber tech"
+    },
+    {
+     "count": 1,
+     "id": "87c1d0b3-53d5-4f17-91f5-dc32cbe8a913",
+     "name": "amos ojonugwa abah"
+    },
+    {
+     "count": 1,
+     "id": "6d6930f7-a41e-4884-a447-2d954daa8885",
+     "name": "seyi daniel kayode"
+    },
+    {
+     "count": 1,
+     "id": "55296715-ac97-472d-862f-99f26f2f388d",
+     "name": "8178632428"
+    },
+    {
+     "count": 1,
+     "id": "75775330-cb01-4532-b4b6-40f0202960ab",
+     "name": "prestige laptop solutions enterprise - prestige laptop solutions enterprise"
+    },
+    {
+     "count": 1,
+     "id": "5daec6ad-bc93-49eb-8aff-1f525a58b6f0",
+     "name": "shidoon yongo"
+    },
+    {
+     "count": 1,
+     "id": "0472544a-9ec7-4ed1-8366-94f444f12d25",
+     "name": "9112762624"
+    },
+    {
+     "count": 1,
+     "id": "604acb44-c193-4490-a0d3-e2c73a996aa1",
+     "name": "ruth favour martin"
+    },
+    {
+     "count": 1,
+     "id": "03613a2d-9196-44a7-8a56-521d61d02eb7",
+     "name": "vincent uchenna samuel"
+    },
+    {
+     "count": 1,
+     "id": "8977e7dd-894d-4f1b-8622-8e0047509c9d",
+     "name": "emmanuel  idoko"
+    },
+    {
+     "count": 1,
+     "id": "adb12faa-ce93-49fd-b1f1-6db8d1700b44",
+     "name": "audu, david king"
+    },
+    {
+     "count": 1,
+     "id": "4b58fa4f-58e3-49b2-a6b7-9bef3063c1d5",
+     "name": "raymond chinwendu udeugwu"
+    },
+    {
+     "count": 1,
+     "id": "8fd2e11a-9988-4a7c-a9ac-5f59db24b45b",
+     "name": "orji amarachi victoria"
+    },
+    {
+     "count": 1,
+     "id": "5b528d45-0bd8-4222-9d05-86bc79c741b4",
+     "name": "precious igbe onoja"
+    },
+    {
+     "count": 1,
+     "id": "f3c56f97-9589-4175-84d0-c334e3ac8298",
+     "name": "9029419988"
+    },
+    {
+     "count": 1,
+     "id": "72206e6d-26ae-469b-b7b9-9ace6a12d170",
+     "name": "judith hembadoon jiki"
+    },
+    {
+     "count": 1,
+     "id": "13dd25fd-0dd7-4121-9114-f5d74bb5193b",
+     "name": "emmanuel ondujum ogblechi"
+    },
+    {
+     "count": 1,
+     "id": "aa9b4169-2258-4f7f-8495-9ac1385d3c12",
+     "name": "mark owoicho idoko"
+    },
+    {
+     "count": 1,
+     "id": "24d31666-2dd4-4109-bfbe-d100019e7bbb",
+     "name": "stephen avashiga apesughur"
+    },
+    {
+     "count": 1,
+     "id": "94821b56-8e03-4378-8bf5-19a93a1cfc29",
+     "name": "orhembaga jeremiah aondoaver"
+    },
+    {
+     "count": 1,
+     "id": "c6d20202-b6e4-487c-87cf-2fdd82422385",
+     "name": "noah ameh"
+    },
+    {
+     "count": 1,
+     "id": "484e023d-de06-4a39-8e27-67ec43e252a8",
+     "name": "anaor margaret kakaki"
+    },
+    {
+     "count": 1,
+     "id": "ee74a37d-0235-4ce6-b7ad-1508de017821",
+     "name": "penda  monica  mbafan"
+    },
+    {
+     "count": 1,
+     "id": "59bd10bd-6ca2-4e73-897a-f1eb70a44594",
+     "name": "stephen ugboho"
+    },
+    {
+     "count": 1,
+     "id": "de4f2448-e479-4849-a54d-ae975632d8b7",
+     "name": "peace mesuur terseer"
+    },
+    {
+     "count": 1,
+     "id": "62d36a18-ef75-42a3-a939-c9029a99555f",
+     "name": "olisa-dubem edwin-divine omegbu ."
+    },
+    {
+     "count": 1,
+     "id": "037c92ba-5e8d-4de8-92ec-fda7b043b547",
+     "name": "helen adekunle"
+    },
+    {
+     "count": 1,
+     "id": "0e440067-1d2e-4ea4-89de-b1bcbbc13176",
+     "name": "adekunle tunde abisoye"
+    },
+    {
+     "count": 1,
+     "id": "463f96f3-8ee7-4098-a37c-dc3dbe20c5ff",
+     "name": "sandra fumba sambo"
+    },
+    {
+     "count": 1,
+     "id": "529e9137-0c6d-41d7-b07a-28a7e2c2d250",
+     "name": "emmanuel shimave"
+    },
+    {
+     "count": 1,
+     "id": "da93c8c9-fdaf-4d90-97a5-26fbe2b91104",
+     "name": "aondona victor terwase"
+    },
+    {
+     "count": 1,
+     "id": "20299676-4d35-446c-ac94-3c7a6e375dfe",
+     "name": "goodluck ifeoma onwuka"
+    },
+    {
+     "count": 1,
+     "id": "1ec13433-4cff-470e-ae6a-b940e4893ec5",
+     "name": "seember joy gbeh"
+    },
+    {
+     "count": 1,
+     "id": "9aa827cc-3c38-4842-91fd-c63bb417d3d4",
+     "name": "james  odeh"
+    },
+    {
+     "count": 1,
+     "id": "4b84c623-d2c3-4ee0-acef-c7704290303f",
+     "name": "dobbiac nigeria ltd - dobbiac supermarket"
+    },
+    {
+     "count": 1,
+     "id": "d0f3543c-b84e-4417-b142-6813da8a6828",
+     "name": "8112647717"
+    },
+    {
+     "count": 1,
+     "id": "188f765a-cd61-46e6-9660-c5832aae402b",
+     "name": "jude terhemen awolowo"
+    },
+    {
+     "count": 1,
+     "id": "2f7711e0-fb98-4b52-9847-41adb3bd518a",
+     "name": "8060821355"
+    },
+    {
+     "count": 1,
+     "id": "32a8d72d-5f02-4e83-9d77-e644057bcc02",
+     "name": "tseem bridget mwuese"
+    },
+    {
+     "count": 1,
+     "id": "24a1b7ef-6ad7-4070-a8af-7b87c5d7a4b4",
+     "name": "aboje alice anyame"
+    },
+    {
+     "count": 1,
+     "id": "db433be1-16d0-4561-a6ac-19b8d740e467",
+     "name": "ann anastasia ugwu"
+    },
+    {
+     "count": 1,
+     "id": "b860df67-64b9-4ee0-8e6e-6591313c349b",
+     "name": "ngohide abigail terhemba"
+    },
+    {
+     "count": 1,
+     "id": "efb146cd-e90c-4361-87b3-9a0af0df0afb",
+     "name": "sunday wisdom ekpa"
+    },
+    {
+     "count": 1,
+     "id": "8cf5eebd-8e60-4745-a022-42e0dc8f6643",
+     "name": "terese enoch terhile"
+    },
+    {
+     "count": 1,
+     "id": "9d942d69-2feb-40bd-ba44-170badec26b1",
+     "name": "terundu evelyn iorsalem"
+    },
+    {
+     "count": 1,
+     "id": "a18a5692-d866-4f5e-b4b8-42abf4ace68c",
+     "name": "okere isaac chidiebere"
+    },
+    {
+     "count": 1,
+     "id": "327ed95d-4bf1-4d37-83cf-1491cf23f154",
+     "name": "alfred aboyi oko"
+    },
+    {
+     "count": 1,
+     "id": "1b1ff54f-4098-4848-a395-1c226d46576e",
+     "name": "onuh mercy endurance"
+    },
+    {
+     "count": 1,
+     "id": "bf8e8998-0c35-4dda-98bd-b97ff38c81b6",
+     "name": "eazi brown global ventures and stores"
+    },
+    {
+     "count": 1,
+     "id": "f4595ddf-d32a-4a3d-b1c5-6ee0e50ebe53",
+     "name": "bemdoo joshua uke"
+    },
+    {
+     "count": 1,
+     "id": "68b96d13-4c1c-41c7-aa73-2645acb06a30",
+     "name": "joshua igila ibagye"
+    },
+    {
+     "count": 1,
+     "id": "840f5f66-622e-44fd-aefb-0942ecbdb336",
+     "name": "odekina, ogaji joshua"
+    },
+    {
+     "count": 1,
+     "id": "37a09639-95ea-46a0-8e41-94b4c8991bd0",
+     "name": "nguter samuel alam"
+    },
+    {
+     "count": 1,
+     "id": "c44012ca-89ae-4580-95b8-835adb887804",
+     "name": "saidu abdullahi"
+    },
+    {
+     "count": 1,
+     "id": "6939d111-d271-4085-80e7-a3a8a0df3514",
+     "name": "bolarinwa jide ogundoju"
+    },
+    {
+     "count": 1,
+     "id": "b3aaee6f-b2a0-455d-bb97-295fbaadbb36",
+     "name": "7016937940"
+    },
+    {
+     "count": 1,
+     "id": "24fc80c5-8f09-48e3-ab1d-8dacd932a813",
+     "name": "ihie esther ujo"
+    },
+    {
+     "count": 1,
+     "id": "72b4a72d-4df8-44a2-a92d-d33d164f4726",
+     "name": "oryiman emmanuel donald"
+    },
+    {
+     "count": 1,
+     "id": "286e8d2c-341e-4ccf-8613-389a2d279f4b",
+     "name": "abu richard daniel"
+    },
+    {
+     "count": 1,
+     "id": "52c58418-510b-4fd3-920b-a8cc4bd146b2",
+     "name": "8067238242"
+    },
+    {
+     "count": 1,
+     "id": "e516c9aa-8465-42b1-b9cf-cc2871bfb15e",
+     "name": "shipinen bridget anini"
+    },
+    {
+     "count": 1,
+     "id": "474a8eb4-bfa2-4e11-a120-52e741e3694d",
+     "name": "nuhu, haruna zainab"
+    },
+    {
+     "count": 1,
+     "id": "cb291405-059b-42d8-b502-8dffb3146399",
+     "name": "shamimije aondoakaa"
+    },
+    {
+     "count": 1,
+     "id": "8175e88a-16a5-4c59-938a-e26e1d8bd1ff",
+     "name": "joshua isechia begha"
+    },
+    {
+     "count": 1,
+     "id": "9bae5844-9917-474c-ae61-13900a445ec0",
+     "name": "beaufortbet nigeria limited"
+    },
+    {
+     "count": 1,
+     "id": "ad0bd359-a768-4770-9acd-8cac8f5aaf50",
+     "name": "ola b enterprise"
+    },
+    {
+     "count": 1,
+     "id": "4f2e4544-d5aa-4827-8737-7aa8528fd926",
+     "name": "peter lohodedoo akpaaku"
+    },
+    {
+     "count": 1,
+     "id": "36c5c0fe-0e54-4fe5-93a8-feefc578beed",
+     "name": "thrones gadgets"
+    },
+    {
+     "count": 1,
+     "id": "54403f11-e476-44c8-810f-88cf37b0ccb3",
+     "name": "gloria enechojo momoh"
+    },
+    {
+     "count": 1,
+     "id": "f80fadcc-eb5b-4976-9352-581015d5e5c4",
+     "name": "9160995413"
+    },
+    {
+     "count": 1,
+     "id": "f28f93ec-4198-47e5-8e5e-66a49841b7da",
+     "name": "7046051033"
+    },
+    {
+     "count": 1,
+     "id": "82a7cb14-2b4c-4f12-8802-e4592e30b5bc",
+     "name": "kizito aondohemba agabi"
+    },
+    {
+     "count": 1,
+     "id": "92c50ffe-9827-4c23-94c0-f511c644067b",
+     "name": "marshal onimisi ukanah"
+    },
+    {
+     "count": 1,
+     "id": "19b95587-fcb9-411f-998b-389e106678f8",
+     "name": "9168857708"
+    },
+    {
+     "count": 1,
+     "id": "9bee5a51-7ff3-42a9-808a-b7bf07afcf1d",
+     "name": "aondover harry gber"
+    },
+    {
+     "count": 1,
+     "id": "545a4c08-58f3-46bf-a048-95fe6c007992",
+     "name": "imoter joseph gbuuga"
+    },
+    {
+     "count": 1,
+     "id": "418606b1-5d16-4f02-b81b-fbfc2c2d4fb4",
+     "name": "7064496091"
+    },
+    {
+     "count": 1,
+     "id": "15612829-0ebb-4229-8ca3-a0be7885cb95",
+     "name": "yadoo goodness kanshio"
+    },
+    {
+     "count": 1,
+     "id": "9fcbba03-d30c-4df8-bc89-79316bbe04c4",
+     "name": "chidubem patrick ominyi"
+    },
+    {
+     "count": 1,
+     "id": "87a69cd3-c27f-4f97-8625-7729ff6f280d",
+     "name": "alice anyame aboje"
+    },
+    {
+     "count": 1,
+     "id": "127e61b9-1e5d-427e-a76d-314dd1f9487c",
+     "name": "amadu danja hassan"
+    },
+    {
+     "count": 1,
+     "id": "e110549f-49b1-463e-b93c-ce3c395731ea",
+     "name": "sule haruna alidu"
+    },
+    {
+     "count": 1,
+     "id": "2e2511ee-55e1-4a49-a847-53fd013e4ef6",
+     "name": "olobene orogu oyigye"
+    },
+    {
+     "count": 1,
+     "id": "22276ddf-0289-4a9f-8b1d-8ae366c8f49c",
+     "name": "9133623686"
+    },
+    {
+     "count": 1,
+     "id": "5bbd7a98-83cf-4929-800b-eb71c7abc67f",
+     "name": "yator enoch hassan"
+    },
+    {
+     "count": 1,
+     "id": "6e51416e-d3e1-4336-aa88-45f1679153c5",
+     "name": "samuel owoicho sule"
+    },
+    {
+     "count": 1,
+     "id": "6fa5458b-de6a-41bc-ae3b-d44b5a5e4366",
+     "name": "maryrose - eze"
+    },
+    {
+     "count": 1,
+     "id": "52d4a2f6-3c36-426e-9be4-36f5d47cd7c6",
+     "name": "suberu mohammed ismaila"
+    },
+    {
+     "count": 1,
+     "id": "65347842-eea6-4eee-8068-4efbab277393",
+     "name": "terungwa pascal aondoakaa"
+    },
+    {
+     "count": 1,
+     "id": "b32df417-447a-4a6c-af99-7d8c110dcc03",
+     "name": "peters terkuma martin luther"
+    },
+    {
+     "count": 1,
+     "id": "4c514441-d3ae-4fca-b694-71c8abd2bd7a",
+     "name": "09033753156"
+    },
+    {
+     "count": 1,
+     "id": "03378cbd-5cf1-427e-a2a9-15f4f83ea651",
+     "name": "wahab ayomide ibrahim"
+    },
+    {
+     "count": 1,
+     "id": "874d0e11-62b0-458c-809b-6fb136395c18",
+     "name": "kamardeen  kamardeen"
+    },
+    {
+     "count": 1,
+     "id": "fef7693c-87a6-44ca-8371-de4909a28dcb",
+     "name": "jeffry"
+    },
+    {
+     "count": 1,
+     "id": "b55259ab-79b1-459e-a37c-087d05f7fe31",
+     "name": "donald  sontyo - loan savings"
+    },
+    {
+     "count": 1,
+     "id": "7cef1822-dca2-4389-9073-2b38345210ce",
+     "name": "helen mguwasen agah"
+    },
+    {
+     "count": 1,
+     "id": "d484007e-1721-4a51-8f3e-abe837138108",
+     "name": "sesugh shadrach anjie"
+    },
+    {
+     "count": 1,
+     "id": "6471fd31-ac58-436c-b499-d613b9ff3f0a",
+     "name": "joyce iorsar"
+    },
+    {
+     "count": 1,
+     "id": "fea657db-e031-420d-9f76-a7f66ef7769c",
+     "name": "ojonimi jeremiah friday"
+    },
+    {
+     "count": 1,
+     "id": "d5ecba20-7c73-4b08-8d4d-6ee69e7498d4",
+     "name": "cynthia mbakeren tughtugh"
+    },
+    {
+     "count": 1,
+     "id": "6451c5f3-9d6b-47d1-8436-6d3339e76061",
+     "name": "beatrice terundu anyom"
+    },
+    {
+     "count": 1,
+     "id": "a13e8c48-6611-417d-89f3-d776d00b193d",
+     "name": "doonen  bajah"
+    },
+    {
+     "count": 1,
+     "id": "dce9c701-d29a-453d-8597-ee21380738b7",
+     "name": "ikyetor, joseph sever"
+    },
+    {
+     "count": 1,
+     "id": "f38269c4-acd8-4cef-95ca-c5ef609e8755",
+     "name": "mommy sam enterprise"
+    },
+    {
+     "count": 1,
+     "id": "bf3fb8b7-3ff1-4fdc-9747-d3d16799d796",
+     "name": "patience mngueshima tiumbur"
+    },
+    {
+     "count": 1,
+     "id": "d9f39075-ef61-458c-aadd-8d3b7d1bd07f",
+     "name": "jacob segun"
+    },
+    {
+     "count": 1,
+     "id": "ba9c9f63-beda-4041-b96d-198404e89a29",
+     "name": "duikebe enterprisecom"
+    },
+    {
+     "count": 1,
+     "id": "b8b96b36-d78b-403e-b10b-3e203de0b470",
+     "name": "9137059493"
+    },
+    {
+     "count": 1,
+     "id": "deda451c-d27c-4ea5-8b30-65cadf5be9d0",
+     "name": "excellent ojonugwa gabmomoh"
+    },
+    {
+     "count": 1,
+     "id": "a0c65d9b-079c-43c1-8a8f-107c68273847",
+     "name": "gospel ajilima"
+    },
+    {
+     "count": 1,
+     "id": "dbc47e16-63d0-4fdf-9186-9c6d11214d5a",
+     "name": "godswill uza felix"
+    },
+    {
+     "count": 1,
+     "id": "b842d0ca-30f0-4316-8126-ee82e208ec08",
+     "name": "abel oheji ede"
+    },
+    {
+     "count": 1,
+     "id": "a50f15e2-8947-47b3-9ca4-37df8827408d",
+     "name": "jilaba lewis terlumun"
+    },
+    {
+     "count": 1,
+     "id": "1c0fe076-da34-4804-8250-5469ceab4c3b",
+     "name": "saater kelvin ian"
+    },
+    {
+     "count": 1,
+     "id": "e47e1acc-6612-4349-ae96-1103a8384f3d",
+     "name": "musa adamu musa"
+    },
+    {
+     "count": 1,
+     "id": "8b7d5541-7490-4c1e-8da9-439c9b498d32",
+     "name": "8109115474"
+    },
+    {
+     "count": 1,
+     "id": "83e828fe-ab2c-4921-9636-fb3ff466eb7b",
+     "name": "pos transfer - ahangba aondoakaa"
+    },
+    {
+     "count": 1,
+     "id": "546c0aa9-6225-4d5a-b7d5-67c4e0cda443",
+     "name": "sughnen enoch gbinde"
+    },
+    {
+     "count": 1,
+     "id": "74b34201-980f-4cd5-8e04-cb465ba586a5",
+     "name": "alice emeyene james"
+    },
+    {
+     "count": 1,
+     "id": "d7551d72-31e1-4806-ad73-ce62775efc75",
+     "name": "alexander omabe"
+    },
+    {
+     "count": 1,
+     "id": "73071bff-66f2-41b1-9edd-b3d1692eb2b9",
+     "name": "philip apochi apochi"
+    },
+    {
+     "count": 1,
+     "id": "b7edd2a5-4bbe-4e28-9277-e97a7ec06b31",
+     "name": "omegbu  edwardprecious o"
+    },
+    {
+     "count": 1,
+     "id": "cb64c77b-b829-47b9-bed7-23f21110d33f",
+     "name": "david terdue chiahemba"
+    },
+    {
+     "count": 1,
+     "id": "f5bd596d-df7a-4a9e-a543-cb3b7a4c8b2d",
+     "name": "hawa mary chia"
+    },
+    {
+     "count": 1,
+     "id": "922d0ff5-7d5c-437e-91db-36fc4cb17576",
+     "name": "ahua msendoo priscilla"
+    },
+    {
+     "count": 1,
+     "id": "d9c6b50b-6fab-4278-918d-f6d62566c024",
+     "name": "peshe enterprise"
+    },
+    {
+     "count": 1,
+     "id": "2fbbeefb-f1c7-4a71-9c29-4dec6204e8c6",
+     "name": "israel olima edeh"
+    },
+    {
+     "count": 1,
+     "id": "e6c7aa2a-78a2-4959-a7b3-0a3e8664eda4",
+     "name": "friday shidofakin olose"
+    },
+    {
+     "count": 1,
+     "id": "30233e85-11a7-43f7-884e-903d39f580c5",
+     "name": "aondofa abraham atule"
+    },
+    {
+     "count": 1,
+     "id": "988e9343-60a0-4f0c-8d33-87e86752518d",
+     "name": "9046809844"
+    },
+    {
+     "count": 1,
+     "id": "05dcc864-d390-4883-91d1-19a35f06d5ae",
+     "name": "gift inori ihie"
+    },
+    {
+     "count": 1,
+     "id": "a63a8ed2-51dd-4309-bc55-bac960d886af",
+     "name": "victor ejuwa icha"
+    },
+    {
+     "count": 1,
+     "id": "42861167-8d10-4cec-87dc-768d75dd00b2",
+     "name": "allinshop limited"
+    },
+    {
+     "count": 1,
+     "id": "dcc9e2e3-af8f-4482-b2ef-d2ad81e98c72",
+     "name": "9064825286"
+    },
+    {
+     "count": 1,
+     "id": "f9b7b077-0a0c-4052-8070-98c6f80c5cf0",
+     "name": "oihoma adebu"
+    },
+    {
+     "count": 1,
+     "id": "2ae281cd-a704-45f4-a01f-11a1799c3452",
+     "name": "9072429553"
+    },
+    {
+     "count": 1,
+     "id": "cdf56748-4c1c-4ca0-9900-ddc363d3b468",
+     "name": "annory enterprise"
+    },
+    {
+     "count": 1,
+     "id": "5baf3ce3-0aa2-4b21-bac5-e9e8c976535d",
+     "name": "ngohile abigail david"
+    },
+    {
+     "count": 1,
+     "id": "673b7289-5d38-40ae-8c93-7bbd77cd8225",
+     "name": "pos transfer - amos yange"
+    },
+    {
+     "count": 1,
+     "id": "88cd9177-11de-4e38-b370-142cd94fe663",
+     "name": "mary ochanya ishakwu"
+    },
+    {
+     "count": 1,
+     "id": "309aa021-ceab-4061-87e6-958febd30b4c",
+     "name": "divine success ventures"
+    },
+    {
+     "count": 1,
+     "id": "8d3d2bff-2923-4057-80f8-7c8cc5b185b4",
+     "name": "mary ojonugwa okpanachi"
+    },
+    {
+     "count": 1,
+     "id": "74a238af-5ad0-4920-8de0-2d94bd0bda66",
+     "name": "mariam adenike adeleke"
+    },
+    {
+     "count": 1,
+     "id": "e2b932b8-4ffa-463f-97e1-0385c503ec82",
+     "name": "raphael tordue atsue"
+    },
+    {
+     "count": 1,
+     "id": "38a48a46-9353-4989-a9df-635f16c00afe",
+     "name": "kelechi samuel sunday"
+    },
+    {
+     "count": 1,
+     "id": "2040dae3-86ce-46c6-acea-cf09c0de64f4",
+     "name": "queen magret omenka"
+    },
+    {
+     "count": 1,
+     "id": "2b49ee89-70ee-49d8-8ef2-44f95bb789b0",
+     "name": "9011458904"
+    },
+    {
+     "count": 1,
+     "id": "01c74d54-858d-403a-8b3a-e55096b0efee",
+     "name": "abel michael okoroafor"
+    },
+    {
+     "count": 1,
+     "id": "d3afca1b-b170-4b44-ac3e-843f591e06f6",
+     "name": "8115261399"
+    },
+    {
+     "count": 1,
+     "id": "2a286dc9-352e-4b02-aff3-93967d4afa42",
+     "name": "isaac aondowase akpen"
+    },
+    {
+     "count": 1,
+     "id": "2037af9a-b553-4118-9116-b705e8ba7917",
+     "name": "teryila philip kaase"
+    },
+    {
+     "count": 1,
+     "id": "2133c3fe-4117-4ce2-a638-4a018944e59d",
+     "name": "ngunan ahangba"
+    },
+    {
+     "count": 1,
+     "id": "98767240-abdc-4d1d-a8ad-adcc25cd97ce",
+     "name": "kershima frank shayange"
+    },
+    {
+     "count": 1,
+     "id": "e509f354-93ba-46cb-a2a3-258716ede8dd",
+     "name": "ochi miracle  isegbe"
+    },
+    {
+     "count": 1,
+     "id": "3310541b-8d1d-4330-a31b-11e1dfc5fe73",
+     "name": "ebuka  ali"
+    },
+    {
+     "count": 1,
+     "id": "e1b92851-d2c1-4291-abee-a0d1dd3721f0",
+     "name": "ejima bekee egwu"
+    },
+    {
+     "count": 1,
+     "id": "3f343615-e11b-48bf-b0e9-16ac62c96e59",
+     "name": "ako abdulrahaman idoko"
+    },
+    {
+     "count": 1,
+     "id": "adf297d5-94be-45fb-8ece-5297f3e86167",
+     "name": "mustafa badamasi"
+    },
+    {
+     "count": 1,
+     "id": "27e90687-68d8-4d25-a994-fb81aa633e28",
+     "name": "favour ojonimi simon"
+    },
+    {
+     "count": 1,
+     "id": "9b9b2286-6209-4fb2-910a-0cc0e7d193b1",
+     "name": "young boutique"
+    },
+    {
+     "count": 1,
+     "id": "f01f82e0-8751-431e-b5ae-dc93eb80dad0",
+     "name": "sesugh kpindi"
+    },
+    {
+     "count": 1,
+     "id": "70fd94cd-15ed-4e7f-a98d-e3ac89c45002",
+     "name": "victor moses eriba"
+    },
+    {
+     "count": 1,
+     "id": "91042624-82c4-4700-8003-9f051c3c07bd",
+     "name": "eagle-s enterprise"
+    },
+    {
+     "count": 1,
+     "id": "03457c41-7d35-43c1-9585-80a3f65cda27",
+     "name": "donald terese adekaa"
+    },
+    {
+     "count": 1,
+     "id": "c67e258f-42da-419b-9589-5c4cdbb74fe4",
+     "name": "negedu david ojonugwa"
+    },
+    {
+     "count": 1,
+     "id": "fc2607e2-fff2-4fc5-92be-9b7d88b50980",
+     "name": "david ajeh inalegwu"
+    },
+    {
+     "count": 1,
+     "id": "11d4afcf-2eda-4119-8444-84febd893a97",
+     "name": "michael terngu atser"
+    },
+    {
+     "count": 1,
+     "id": "b66c29dc-6ea3-4549-8d42-0b3e030f2a0a",
+     "name": "samuel iji uko"
+    },
+    {
+     "count": 1,
+     "id": "8f94bd26-ff98-4db5-82c5-b7ab340fc333",
+     "name": "pos transfer - emmanuel eze"
+    },
+    {
+     "count": 1,
+     "id": "84032f65-9e5d-439d-b623-f497767ad501",
+     "name": "solomon kuma ermo"
+    },
+    {
+     "count": 1,
+     "id": "8889992e-cb30-408f-a11a-4d1de538b3a9",
+     "name": "emmanuel unekwuojo obilikwu"
+    },
+    {
+     "count": 1,
+     "id": "4a4a481c-5b59-4f72-8839-6cb21c704327",
+     "name": "funmilola adekunle"
+    },
+    {
+     "count": 1,
+     "id": "5924a9a4-62a4-4f64-8f21-1432d7b2f8a0",
+     "name": "idoko amuta"
+    },
+    {
+     "count": 1,
+     "id": "5c897957-5f57-4bb2-89f4-121dffc04259",
+     "name": "mommy marvelous enterprise"
+    },
+    {
+     "count": 1,
+     "id": "be3f66e7-f453-4778-91fb-92fb7046f460",
+     "name": "squads-xfwvfx"
+    },
+    {
+     "count": 1,
+     "id": "2c371ba7-6010-4af5-acef-d08b45447c75",
+     "name": "nnaemeka okechukwu"
+    },
+    {
+     "count": 1,
+     "id": "e05c3440-64e2-4f70-bc49-5a706e68363c",
+     "name": "emmanuel ubah otokpa"
+    },
+    {
+     "count": 1,
+     "id": "c7a0c30e-8dfe-4c98-a15b-f6777be08a13",
+     "name": "doom comfort tyoakaa"
+    },
+    {
+     "count": 1,
+     "id": "fbde7311-96f6-44aa-b094-a5455f90e501",
+     "name": "tor emmanuel ikondo"
+    },
+    {
+     "count": 1,
+     "id": "cdb38d1f-22c2-43ae-b1e0-645b2f69ec2a",
+     "name": "hembafan becky ihulugh"
+    },
+    {
+     "count": 1,
+     "id": "4fbe531e-381c-4a7d-b2db-ba57c361ec64",
+     "name": "joseph gift odii"
+    },
+    {
+     "count": 1,
+     "id": "84e45050-795e-40df-acbc-d85258d59cee",
+     "name": "8145622845"
+    },
+    {
+     "count": 1,
+     "id": "933680ea-0812-4d63-9db3-0eae38a8f94a",
+     "name": "doosuur doreen nomkpo"
+    },
+    {
+     "count": 1,
+     "id": "0f3a9f88-3f1d-4af8-8b97-cf97dbcd0a4e",
+     "name": "8143223980"
+    },
+    {
+     "count": 1,
+     "id": "a2f7bcca-b18f-4e14-b87a-0c297b9c0aec",
+     "name": "lutor andrew terwase"
+    },
+    {
+     "count": 1,
+     "id": "65308025-d534-41fb-b43e-0ed5fbb67514",
+     "name": "sewuese susan kyum"
+    },
+    {
+     "count": 1,
+     "id": "27e0b8ba-3720-45ce-9538-ee2f2634619e",
+     "name": "dart digital limited"
+    },
+    {
+     "count": 1,
+     "id": "3fd8eef7-9c96-4471-aeb0-1449bc76f3f5",
+     "name": "liamngee benjamin terkura"
+    },
+    {
+     "count": 1,
+     "id": "55f07bfa-5c9a-445f-9a4b-4976e2465f75",
+     "name": "stephen nwanchor"
+    },
+    {
+     "count": 1,
+     "id": "30510618-9165-4b9b-a876-464b71efaff7",
+     "name": "monica omari ogbor"
+    },
+    {
+     "count": 1,
+     "id": "e17d7d09-d5d4-4776-8f37-3396b4867492",
+     "name": "isah abubakar"
+    },
+    {
+     "count": 1,
+     "id": "0f7d1f01-88eb-4df6-b470-282d30cdc224",
+     "name": "achir augustine"
+    },
+    {
+     "count": 1,
+     "id": "0020277e-6fa9-447c-8584-a65fd20f7c31",
+     "name": "jacob kator vaahaa"
+    },
+    {
+     "count": 1,
+     "id": "4df78bd5-3fe8-4201-9bc3-5c8212f4abc6",
+     "name": "ayomide quazeem jimoh"
+    },
+    {
+     "count": 1,
+     "id": "cbcdae4c-9d04-40be-a9cc-b08c8f7dbd3e",
+     "name": "gbeeli lois akaaza"
+    },
+    {
+     "count": 1,
+     "id": "4fa6380d-845d-4a58-9d52-8f09418919b3",
+     "name": "nyipira joseph wende"
+    },
+    {
+     "count": 1,
+     "id": "de37b588-c8eb-4ed0-b61c-d5fd6ca1a7c1",
+     "name": "teryima timothy iamegh"
+    },
+    {
+     "count": 1,
+     "id": "13151dde-0abf-4383-87e6-c2994985c055",
+     "name": "israel igoche agada"
+    },
+    {
+     "count": 1,
+     "id": "888bfc53-416a-42f0-a623-c6e8394d8d7c",
+     "name": "cosmas shiaondo pila"
+    },
+    {
+     "count": 1,
+     "id": "884059dc-319b-4dab-99c0-93345ce29eff",
+     "name": "rimingadomicrofinancebankltd"
+    },
+    {
+     "count": 1,
+     "id": "404c9d3a-ffa3-465d-8494-973804d0992d",
+     "name": "adeola oluwaferanmi adeniyi"
+    },
+    {
+     "count": 1,
+     "id": "a19f175f-5067-40f3-a4ee-f792f049560f",
+     "name": "orseer silas abuku"
+    },
+    {
+     "count": 1,
+     "id": "7956e58e-fb00-4736-aef5-750833a81353",
+     "name": "michael ekpang"
+    },
+    {
+     "count": 1,
+     "id": "3ffda189-07ac-4555-8cf9-5f99336ddf12",
+     "name": "spring light power tech limited"
+    },
+    {
+     "count": 1,
+     "id": "315a1cc3-ba2e-4e8d-8c97-122f398aaa1f",
+     "name": "tertsea osbert iorfa"
+    },
+    {
+     "count": 1,
+     "id": "26af5087-3eaa-4fef-9a4c-9e433cb8502e",
+     "name": "abubakar kawu haruna"
+    },
+    {
+     "count": 1,
+     "id": "e7803820-4a30-41d4-b9ee-9e11fbcfad49",
+     "name": "augustine ugba"
+    },
+    {
+     "count": 1,
+     "id": "ba6cbc11-ca1e-43cc-a345-1dfd13abd3e3",
+     "name": "9076225485"
+    },
+    {
+     "count": 1,
+     "id": "c9860643-ab8f-4042-b9e2-08f90735309a",
+     "name": "franca erdoo mbaukaan"
+    },
+    {
+     "count": 1,
+     "id": "c10a66a2-19eb-4204-a67e-4e8d168783bf",
+     "name": "mlumun jessica shien"
+    },
+    {
+     "count": 1,
+     "id": "ad5e6ba9-c9a3-48b6-aab3-c23df67e6fa4",
+     "name": "jeremiah ehikondu adah"
+    },
+    {
+     "count": 1,
+     "id": "f6b6ebb1-b4db-4f11-82d7-42f75d3fd078",
+     "name": "chia paul terhemba"
+    },
+    {
+     "count": 1,
+     "id": "0295ef4e-7718-4313-b277-7f9e15b23262",
+     "name": "abraham - asom"
+    },
+    {
+     "count": 1,
+     "id": "182c9226-fb77-48f9-825c-8dcb9801b2b6",
+     "name": "emmanuel elite adekunle"
+    }
+   ],
+   "providers": [
+    {
+     "id": "8684b365-23a9-4fb0-90b0-22b0fd8c74a3",
+     "name": "airtel",
+     "provider_type": "BILLER"
+    },
+    {
+     "id": "e2196346-3353-47b3-8ee8-75eadc7c3bfe",
+     "name": "betking",
+     "provider_type": "BETTING"
+    },
+    {
+     "id": "b2dde4c1-f214-452a-a0da-e2e4608beafc",
+     "name": "footballing",
+     "provider_type": "BETTING"
+    },
+    {
+     "id": "def79502-2638-4e2c-b9c7-b3092ad879dd",
+     "name": "glo",
+     "provider_type": "BILLER"
+    },
+    {
+     "id": "d0144763-e6b0-4094-85cf-43aff9a64220",
+     "name": "ilot",
+     "provider_type": "BETTING"
+    },
+    {
+     "id": "23a9b85e-cf26-4e61-a38d-581c605900d0",
+     "name": "mtn",
+     "provider_type": "BILLER"
+    },
+    {
+     "id": "2dc4dd23-cec7-4d49-b274-113d082a5002",
+     "name": "sportybet",
+     "provider_type": "BETTING"
+    },
+    {
+     "id": "92c100fa-8138-44fe-9036-97072ccdd00f",
+     "name": "t2 mobile",
+     "provider_type": "BILLER"
+    }
+   ]
+  },
+  "status": 200
+ },
+ "/api/v1/transactions/missing-id": {
+  "body": {
+   "detail": "Transaction not found"
+  },
+  "status": 404
+ },
+ "/api/v1/transactions?days=30&per_page=5": {
+  "body": {
+   "detail": "'NoneType' object has no attribute 'transaction_date'"
+  },
+  "status": 500
+ },
+ "/api/v1/transactions?is_internal=true&per_page=5": {
+  "body": {
+   "data": [
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "800.00",
+     "balance": "61172.68",
+     "bank_name": null,
+     "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+     "category_name": "Savings",
+     "counterparty_account_id": null,
+     "counterparty_id": null,
+     "counterparty_name": null,
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "OWealth Withdrawal(Transaction Payment)",
+     "due_date": null,
+     "external_id": "261105010201234494141863",
+     "fingerprint": "8eea8f10f668e93f3b055036e3113fa3b433c3e0f77c9997ac8859678b89e107",
+     "id": "8c4f62e8-02aa-41b1-98bf-6e63d2f3ea55",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": true,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "OWealth Withdrawal(Transaction Payment)",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+     "subcategory_name": "owealth",
+     "transaction_date": "2026-11-05T19:39:01",
+     "type": "SAVINGS"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "600.00",
+     "balance": "61972.68",
+     "bank_name": null,
+     "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+     "category_name": "Savings",
+     "counterparty_account_id": null,
+     "counterparty_id": null,
+     "counterparty_name": null,
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Auto-save to OWealth Balance",
+     "due_date": null,
+     "external_id": "261105140300210606253408",
+     "fingerprint": "59216786e13ee1e2829268828130045cf7c42e8eb60ad714b907b4944237145b",
+     "id": "0b78d60b-a057-4f97-bcd7-2663fe5b6b20",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": true,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Auto-save to OWealth Balance",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+     "subcategory_name": "owealth",
+     "transaction_date": "2026-11-05T11:12:32",
+     "type": "SAVINGS"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "400.00",
+     "balance": "61372.68",
+     "bank_name": null,
+     "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+     "category_name": "Savings",
+     "counterparty_account_id": null,
+     "counterparty_id": null,
+     "counterparty_name": null,
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "OWealth Withdrawal(Transaction Payment)",
+     "due_date": null,
+     "external_id": "261105010201210131358226",
+     "fingerprint": "0d45ea61f3f1203b23c9e936fe302cb364356a537854730f0f5c6a0da94c407b",
+     "id": "b1000a4a-32ec-48db-82fe-e782ebb3f8ca",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": true,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "OWealth Withdrawal(Transaction Payment)",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+     "subcategory_name": "owealth",
+     "transaction_date": "2026-11-05T11:04:43",
+     "type": "SAVINGS"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "1600.00",
+     "balance": "61772.68",
+     "bank_name": null,
+     "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+     "category_name": "Savings",
+     "counterparty_account_id": null,
+     "counterparty_id": null,
+     "counterparty_name": null,
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "OWealth Withdrawal(Transaction Payment)",
+     "due_date": null,
+     "external_id": "261105010201210056966788",
+     "fingerprint": "027fd4196b122e5d67cd041f50198c0c83b8340944ed7a40b22e279d222f40ba",
+     "id": "034b7f52-c3a5-45f4-82ac-50c1ace6209b",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": true,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "OWealth Withdrawal(Transaction Payment)",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+     "subcategory_name": "owealth",
+     "transaction_date": "2026-11-05T10:58:49",
+     "type": "SAVINGS"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "8.25",
+     "balance": "63372.68",
+     "bank_name": null,
+     "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+     "category_name": "Savings",
+     "counterparty_account_id": null,
+     "counterparty_id": null,
+     "counterparty_name": null,
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "OWealth Interest Earned",
+     "due_date": null,
+     "external_id": "261105995atwa8n5jE9ZN0qwUvxkOV",
+     "fingerprint": "ad1a61d408a82733ea784152ea835b935a9e08a5caa34d53bef54fffd641b7d2",
+     "id": "d8e02f2b-df04-433f-a281-9d7e708889a6",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": true,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "OWealth Interest Earned",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+     "subcategory_name": "owealth",
+     "transaction_date": "2026-11-05T02:27:11",
+     "type": "SAVINGS"
+    }
+   ],
+   "page": 1,
+   "per_page": 5,
+   "total": 6568
+  },
+  "status": 200
+ },
+ "/api/v1/transactions?months=3&per_page=5": {
+  "body": {
+   "detail": "'NoneType' object has no attribute 'transaction_date'"
+  },
+  "status": 500
+ },
+ "/api/v1/transactions?page=0": {
+  "body": {
+   "detail": [
+    {
+     "ctx": {
+      "ge": 1
+     },
+     "input": "0",
+     "loc": [
+      "query",
+      "page"
+     ],
+     "msg": "Input should be greater than or equal to 1",
+     "type": "greater_than_equal"
+    }
+   ]
+  },
+  "status": 422
+ },
+ "/api/v1/transactions?page=1&per_page=10": {
+  "body": {
+   "data": [
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "800.00",
+     "balance": "61172.68",
+     "bank_name": null,
+     "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+     "category_name": "Savings",
+     "counterparty_account_id": null,
+     "counterparty_id": null,
+     "counterparty_name": null,
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "OWealth Withdrawal(Transaction Payment)",
+     "due_date": null,
+     "external_id": "261105010201234494141863",
+     "fingerprint": "8eea8f10f668e93f3b055036e3113fa3b433c3e0f77c9997ac8859678b89e107",
+     "id": "8c4f62e8-02aa-41b1-98bf-6e63d2f3ea55",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": true,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "OWealth Withdrawal(Transaction Payment)",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+     "subcategory_name": "owealth",
+     "transaction_date": "2026-11-05T19:39:01",
+     "type": "SAVINGS"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "800.00",
+     "balance": "0.00",
+     "bank_name": null,
+     "category_id": "71a33863-0e4a-467a-bad8-1e862e63f120",
+     "category_name": "Bills & Utilities",
+     "counterparty_account_id": "8265bd40-3624-4049-9265-61f9082e296f",
+     "counterparty_id": "975c753d-2a84-451b-b73c-ce0118465d47",
+     "counterparty_name": "7059093581",
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Airtime | 7059093581 | Glo",
+     "due_date": null,
+     "external_id": "261105100100234098916997",
+     "fingerprint": "8679499e20afce58717ae780847112378bba9dbbbd45a79cd31d3dfeb2fa5cc8",
+     "id": "a4ce3654-8a5b-4e38-a250-a3bd487c5817",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": false,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Airtime | 7059093581 | Glo",
+     "payment_date": null,
+     "provider_id": "def79502-2638-4e2c-b9c7-b3092ad879dd",
+     "provider_name": "glo",
+     "status": "CLEARED",
+     "subcategory_id": "7dc49faf-d43b-4ace-9d9a-fd5187ada077",
+     "subcategory_name": "airtime",
+     "transaction_date": "2026-11-05T19:38:55",
+     "type": "EXPENSE"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "600.00",
+     "balance": "61972.68",
+     "bank_name": null,
+     "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+     "category_name": "Savings",
+     "counterparty_account_id": null,
+     "counterparty_id": null,
+     "counterparty_name": null,
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Auto-save to OWealth Balance",
+     "due_date": null,
+     "external_id": "261105140300210606253408",
+     "fingerprint": "59216786e13ee1e2829268828130045cf7c42e8eb60ad714b907b4944237145b",
+     "id": "0b78d60b-a057-4f97-bcd7-2663fe5b6b20",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": true,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Auto-save to OWealth Balance",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+     "subcategory_name": "owealth",
+     "transaction_date": "2026-11-05T11:12:32",
+     "type": "SAVINGS"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "600.00",
+     "balance": "600.00",
+     "bank_name": "palmpay",
+     "category_id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+     "category_name": "Transfers",
+     "counterparty_account_id": "661da0e1-dd4e-4e82-b4f5-c37a6262ede8",
+     "counterparty_id": "e38e089f-6799-4409-adee-6fcefcee1015",
+     "counterparty_name": "david oludu onah",
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Transfer from DAVID OLUDU ONAH | PalmPay | 907****277 | DAVID OLUDU ONAH9071870277",
+     "due_date": null,
+     "external_id": "100033261105101130010284663316",
+     "fingerprint": "622c63d2c6695844528aa470707235c603ee7cd4543ecf0dfea26ab9c4f8cbf3",
+     "id": "6f7cba50-2662-488d-9863-9ced63758d81",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": false,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Transfer from DAVID OLUDU ONAH | PalmPay | 907****277 | DAVID OLUDU ONAH9071870277",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": null,
+     "subcategory_name": null,
+     "transaction_date": "2026-11-05T11:11:31",
+     "type": "INCOME"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "400.00",
+     "balance": "61372.68",
+     "bank_name": null,
+     "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+     "category_name": "Savings",
+     "counterparty_account_id": null,
+     "counterparty_id": null,
+     "counterparty_name": null,
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "OWealth Withdrawal(Transaction Payment)",
+     "due_date": null,
+     "external_id": "261105010201210131358226",
+     "fingerprint": "0d45ea61f3f1203b23c9e936fe302cb364356a537854730f0f5c6a0da94c407b",
+     "id": "b1000a4a-32ec-48db-82fe-e782ebb3f8ca",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": true,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "OWealth Withdrawal(Transaction Payment)",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+     "subcategory_name": "owealth",
+     "transaction_date": "2026-11-05T11:04:43",
+     "type": "SAVINGS"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "400.00",
+     "balance": "0.00",
+     "bank_name": "ecobank nigeria plc",
+     "category_id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+     "category_name": "Transfers",
+     "counterparty_account_id": "4500d7dc-27b8-4c2a-a4a5-39956f133fc2",
+     "counterparty_id": "32a8d72d-5f02-4e83-9d77-e644057bcc02",
+     "counterparty_name": "tseem bridget mwuese",
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Transfer to TSEEM BRIDGET MWUESE  | Ecobank Nigeria Plc | 2620138410",
+     "due_date": null,
+     "external_id": "100004261105100444176486782636",
+     "fingerprint": "8d5f67d8f3546b0912767c794bed10c9ccf164e831408b9151284f221d89775d",
+     "id": "0dd7e394-a5d6-491f-89e5-67e208de1eab",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": false,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Transfer to TSEEM BRIDGET MWUESE  | Ecobank Nigeria Plc | 2620138410",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": null,
+     "subcategory_name": null,
+     "transaction_date": "2026-11-05T11:04:38",
+     "type": "EXPENSE"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "1600.00",
+     "balance": "61772.68",
+     "bank_name": null,
+     "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+     "category_name": "Savings",
+     "counterparty_account_id": null,
+     "counterparty_id": null,
+     "counterparty_name": null,
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "OWealth Withdrawal(Transaction Payment)",
+     "due_date": null,
+     "external_id": "261105010201210056966788",
+     "fingerprint": "027fd4196b122e5d67cd041f50198c0c83b8340944ed7a40b22e279d222f40ba",
+     "id": "034b7f52-c3a5-45f4-82ac-50c1ace6209b",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": true,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "OWealth Withdrawal(Transaction Payment)",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+     "subcategory_name": "owealth",
+     "transaction_date": "2026-11-05T10:58:49",
+     "type": "SAVINGS"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "1600.00",
+     "balance": "0.00",
+     "bank_name": "opay",
+     "category_id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+     "category_name": "Transfers",
+     "counterparty_account_id": "6711f9aa-83a6-442d-b596-eb86f476561d",
+     "counterparty_id": "bd303168-e659-4265-8c03-c87089179ad1",
+     "counterparty_name": "abdulaziz abdulsalam muazu",
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Transfer to ABDULAZIZ ABDULSALAM MUAZU | OPay | 9068160684",
+     "due_date": null,
+     "external_id": "261105010100210157250651",
+     "fingerprint": "8db81377b21c70d4193b6552fae7edc4606c0c29d9fadab52d9309a4bc5d5113",
+     "id": "ff7d0334-899d-44f5-9d87-d1ffdb510099",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": false,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Transfer to ABDULAZIZ ABDULSALAM MUAZU | OPay | 9068160684",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": null,
+     "subcategory_name": null,
+     "transaction_date": "2026-11-05T10:58:43",
+     "type": "EXPENSE"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "8.25",
+     "balance": "63372.68",
+     "bank_name": null,
+     "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+     "category_name": "Savings",
+     "counterparty_account_id": null,
+     "counterparty_id": null,
+     "counterparty_name": null,
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "OWealth Interest Earned",
+     "due_date": null,
+     "external_id": "261105995atwa8n5jE9ZN0qwUvxkOV",
+     "fingerprint": "ad1a61d408a82733ea784152ea835b935a9e08a5caa34d53bef54fffd641b7d2",
+     "id": "d8e02f2b-df04-433f-a281-9d7e708889a6",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": true,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "OWealth Interest Earned",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+     "subcategory_name": "owealth",
+     "transaction_date": "2026-11-05T02:27:11",
+     "type": "SAVINGS"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "3100.00",
+     "balance": "63364.43",
+     "bank_name": null,
+     "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+     "category_name": "Savings",
+     "counterparty_account_id": null,
+     "counterparty_id": null,
+     "counterparty_name": null,
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "OWealth Withdrawal(Transaction Payment)",
+     "due_date": null,
+     "external_id": "261104010201178490271215",
+     "fingerprint": "89f62c59375a47092048c439f9949a636fe577c31b0ab81899e148ba6f596c0d",
+     "id": "4f41f90a-648e-4199-ad4b-ddf65a3cb49c",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": true,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "OWealth Withdrawal(Transaction Payment)",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+     "subcategory_name": "owealth",
+     "transaction_date": "2026-11-04T16:28:18",
+     "type": "SAVINGS"
+    }
+   ],
+   "page": 1,
+   "per_page": 10,
+   "total": 13100
+  },
+  "status": 200
+ },
+ "/api/v1/transactions?page=2&per_page=5": {
+  "body": {
+   "data": [
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "400.00",
+     "balance": "0.00",
+     "bank_name": "ecobank nigeria plc",
+     "category_id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+     "category_name": "Transfers",
+     "counterparty_account_id": "4500d7dc-27b8-4c2a-a4a5-39956f133fc2",
+     "counterparty_id": "32a8d72d-5f02-4e83-9d77-e644057bcc02",
+     "counterparty_name": "tseem bridget mwuese",
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Transfer to TSEEM BRIDGET MWUESE  | Ecobank Nigeria Plc | 2620138410",
+     "due_date": null,
+     "external_id": "100004261105100444176486782636",
+     "fingerprint": "8d5f67d8f3546b0912767c794bed10c9ccf164e831408b9151284f221d89775d",
+     "id": "0dd7e394-a5d6-491f-89e5-67e208de1eab",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": false,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Transfer to TSEEM BRIDGET MWUESE  | Ecobank Nigeria Plc | 2620138410",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": null,
+     "subcategory_name": null,
+     "transaction_date": "2026-11-05T11:04:38",
+     "type": "EXPENSE"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "1600.00",
+     "balance": "61772.68",
+     "bank_name": null,
+     "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+     "category_name": "Savings",
+     "counterparty_account_id": null,
+     "counterparty_id": null,
+     "counterparty_name": null,
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "OWealth Withdrawal(Transaction Payment)",
+     "due_date": null,
+     "external_id": "261105010201210056966788",
+     "fingerprint": "027fd4196b122e5d67cd041f50198c0c83b8340944ed7a40b22e279d222f40ba",
+     "id": "034b7f52-c3a5-45f4-82ac-50c1ace6209b",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": true,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "OWealth Withdrawal(Transaction Payment)",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+     "subcategory_name": "owealth",
+     "transaction_date": "2026-11-05T10:58:49",
+     "type": "SAVINGS"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "1600.00",
+     "balance": "0.00",
+     "bank_name": "opay",
+     "category_id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+     "category_name": "Transfers",
+     "counterparty_account_id": "6711f9aa-83a6-442d-b596-eb86f476561d",
+     "counterparty_id": "bd303168-e659-4265-8c03-c87089179ad1",
+     "counterparty_name": "abdulaziz abdulsalam muazu",
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Transfer to ABDULAZIZ ABDULSALAM MUAZU | OPay | 9068160684",
+     "due_date": null,
+     "external_id": "261105010100210157250651",
+     "fingerprint": "8db81377b21c70d4193b6552fae7edc4606c0c29d9fadab52d9309a4bc5d5113",
+     "id": "ff7d0334-899d-44f5-9d87-d1ffdb510099",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": false,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Transfer to ABDULAZIZ ABDULSALAM MUAZU | OPay | 9068160684",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": null,
+     "subcategory_name": null,
+     "transaction_date": "2026-11-05T10:58:43",
+     "type": "EXPENSE"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "8.25",
+     "balance": "63372.68",
+     "bank_name": null,
+     "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+     "category_name": "Savings",
+     "counterparty_account_id": null,
+     "counterparty_id": null,
+     "counterparty_name": null,
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "OWealth Interest Earned",
+     "due_date": null,
+     "external_id": "261105995atwa8n5jE9ZN0qwUvxkOV",
+     "fingerprint": "ad1a61d408a82733ea784152ea835b935a9e08a5caa34d53bef54fffd641b7d2",
+     "id": "d8e02f2b-df04-433f-a281-9d7e708889a6",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": true,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "OWealth Interest Earned",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+     "subcategory_name": "owealth",
+     "transaction_date": "2026-11-05T02:27:11",
+     "type": "SAVINGS"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "3100.00",
+     "balance": "63364.43",
+     "bank_name": null,
+     "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+     "category_name": "Savings",
+     "counterparty_account_id": null,
+     "counterparty_id": null,
+     "counterparty_name": null,
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "OWealth Withdrawal(Transaction Payment)",
+     "due_date": null,
+     "external_id": "261104010201178490271215",
+     "fingerprint": "89f62c59375a47092048c439f9949a636fe577c31b0ab81899e148ba6f596c0d",
+     "id": "4f41f90a-648e-4199-ad4b-ddf65a3cb49c",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": true,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "OWealth Withdrawal(Transaction Payment)",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+     "subcategory_name": "owealth",
+     "transaction_date": "2026-11-04T16:28:18",
+     "type": "SAVINGS"
+    }
+   ],
+   "page": 2,
+   "per_page": 5,
+   "total": 13100
+  },
+  "status": 200
+ },
+ "/api/v1/transactions?search=a&per_page=5": {
+  "body": {
+   "data": [
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "800.00",
+     "balance": "61172.68",
+     "bank_name": null,
+     "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+     "category_name": "Savings",
+     "counterparty_account_id": null,
+     "counterparty_id": null,
+     "counterparty_name": null,
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "OWealth Withdrawal(Transaction Payment)",
+     "due_date": null,
+     "external_id": "261105010201234494141863",
+     "fingerprint": "8eea8f10f668e93f3b055036e3113fa3b433c3e0f77c9997ac8859678b89e107",
+     "id": "8c4f62e8-02aa-41b1-98bf-6e63d2f3ea55",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": true,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "OWealth Withdrawal(Transaction Payment)",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+     "subcategory_name": "owealth",
+     "transaction_date": "2026-11-05T19:39:01",
+     "type": "SAVINGS"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "800.00",
+     "balance": "0.00",
+     "bank_name": null,
+     "category_id": "71a33863-0e4a-467a-bad8-1e862e63f120",
+     "category_name": "Bills & Utilities",
+     "counterparty_account_id": "8265bd40-3624-4049-9265-61f9082e296f",
+     "counterparty_id": "975c753d-2a84-451b-b73c-ce0118465d47",
+     "counterparty_name": "7059093581",
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Airtime | 7059093581 | Glo",
+     "due_date": null,
+     "external_id": "261105100100234098916997",
+     "fingerprint": "8679499e20afce58717ae780847112378bba9dbbbd45a79cd31d3dfeb2fa5cc8",
+     "id": "a4ce3654-8a5b-4e38-a250-a3bd487c5817",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": false,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Airtime | 7059093581 | Glo",
+     "payment_date": null,
+     "provider_id": "def79502-2638-4e2c-b9c7-b3092ad879dd",
+     "provider_name": "glo",
+     "status": "CLEARED",
+     "subcategory_id": "7dc49faf-d43b-4ace-9d9a-fd5187ada077",
+     "subcategory_name": "airtime",
+     "transaction_date": "2026-11-05T19:38:55",
+     "type": "EXPENSE"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "600.00",
+     "balance": "61972.68",
+     "bank_name": null,
+     "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+     "category_name": "Savings",
+     "counterparty_account_id": null,
+     "counterparty_id": null,
+     "counterparty_name": null,
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Auto-save to OWealth Balance",
+     "due_date": null,
+     "external_id": "261105140300210606253408",
+     "fingerprint": "59216786e13ee1e2829268828130045cf7c42e8eb60ad714b907b4944237145b",
+     "id": "0b78d60b-a057-4f97-bcd7-2663fe5b6b20",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": true,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Auto-save to OWealth Balance",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+     "subcategory_name": "owealth",
+     "transaction_date": "2026-11-05T11:12:32",
+     "type": "SAVINGS"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "600.00",
+     "balance": "600.00",
+     "bank_name": "palmpay",
+     "category_id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+     "category_name": "Transfers",
+     "counterparty_account_id": "661da0e1-dd4e-4e82-b4f5-c37a6262ede8",
+     "counterparty_id": "e38e089f-6799-4409-adee-6fcefcee1015",
+     "counterparty_name": "david oludu onah",
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Transfer from DAVID OLUDU ONAH | PalmPay | 907****277 | DAVID OLUDU ONAH9071870277",
+     "due_date": null,
+     "external_id": "100033261105101130010284663316",
+     "fingerprint": "622c63d2c6695844528aa470707235c603ee7cd4543ecf0dfea26ab9c4f8cbf3",
+     "id": "6f7cba50-2662-488d-9863-9ced63758d81",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": false,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Transfer from DAVID OLUDU ONAH | PalmPay | 907****277 | DAVID OLUDU ONAH9071870277",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": null,
+     "subcategory_name": null,
+     "transaction_date": "2026-11-05T11:11:31",
+     "type": "INCOME"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "400.00",
+     "balance": "61372.68",
+     "bank_name": null,
+     "category_id": "a9d7c4d2-e14e-41db-97d5-2db3ba6c0c44",
+     "category_name": "Savings",
+     "counterparty_account_id": null,
+     "counterparty_id": null,
+     "counterparty_name": null,
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "OWealth Withdrawal(Transaction Payment)",
+     "due_date": null,
+     "external_id": "261105010201210131358226",
+     "fingerprint": "0d45ea61f3f1203b23c9e936fe302cb364356a537854730f0f5c6a0da94c407b",
+     "id": "b1000a4a-32ec-48db-82fe-e782ebb3f8ca",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": true,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "OWealth Withdrawal(Transaction Payment)",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": "777b18fa-9827-4bc6-ada7-d17b3b39d1ad",
+     "subcategory_name": "owealth",
+     "transaction_date": "2026-11-05T11:04:43",
+     "type": "SAVINGS"
+    }
+   ],
+   "page": 1,
+   "per_page": 5,
+   "total": 12973
+  },
+  "status": 200
+ },
+ "/api/v1/transactions?type=EXPENSE&per_page=5": {
+  "body": {
+   "data": [
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "800.00",
+     "balance": "0.00",
+     "bank_name": null,
+     "category_id": "71a33863-0e4a-467a-bad8-1e862e63f120",
+     "category_name": "Bills & Utilities",
+     "counterparty_account_id": "8265bd40-3624-4049-9265-61f9082e296f",
+     "counterparty_id": "975c753d-2a84-451b-b73c-ce0118465d47",
+     "counterparty_name": "7059093581",
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Airtime | 7059093581 | Glo",
+     "due_date": null,
+     "external_id": "261105100100234098916997",
+     "fingerprint": "8679499e20afce58717ae780847112378bba9dbbbd45a79cd31d3dfeb2fa5cc8",
+     "id": "a4ce3654-8a5b-4e38-a250-a3bd487c5817",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": false,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Airtime | 7059093581 | Glo",
+     "payment_date": null,
+     "provider_id": "def79502-2638-4e2c-b9c7-b3092ad879dd",
+     "provider_name": "glo",
+     "status": "CLEARED",
+     "subcategory_id": "7dc49faf-d43b-4ace-9d9a-fd5187ada077",
+     "subcategory_name": "airtime",
+     "transaction_date": "2026-11-05T19:38:55",
+     "type": "EXPENSE"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "400.00",
+     "balance": "0.00",
+     "bank_name": "ecobank nigeria plc",
+     "category_id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+     "category_name": "Transfers",
+     "counterparty_account_id": "4500d7dc-27b8-4c2a-a4a5-39956f133fc2",
+     "counterparty_id": "32a8d72d-5f02-4e83-9d77-e644057bcc02",
+     "counterparty_name": "tseem bridget mwuese",
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Transfer to TSEEM BRIDGET MWUESE  | Ecobank Nigeria Plc | 2620138410",
+     "due_date": null,
+     "external_id": "100004261105100444176486782636",
+     "fingerprint": "8d5f67d8f3546b0912767c794bed10c9ccf164e831408b9151284f221d89775d",
+     "id": "0dd7e394-a5d6-491f-89e5-67e208de1eab",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": false,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Transfer to TSEEM BRIDGET MWUESE  | Ecobank Nigeria Plc | 2620138410",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": null,
+     "subcategory_name": null,
+     "transaction_date": "2026-11-05T11:04:38",
+     "type": "EXPENSE"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "1600.00",
+     "balance": "0.00",
+     "bank_name": "opay",
+     "category_id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+     "category_name": "Transfers",
+     "counterparty_account_id": "6711f9aa-83a6-442d-b596-eb86f476561d",
+     "counterparty_id": "bd303168-e659-4265-8c03-c87089179ad1",
+     "counterparty_name": "abdulaziz abdulsalam muazu",
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Transfer to ABDULAZIZ ABDULSALAM MUAZU | OPay | 9068160684",
+     "due_date": null,
+     "external_id": "261105010100210157250651",
+     "fingerprint": "8db81377b21c70d4193b6552fae7edc4606c0c29d9fadab52d9309a4bc5d5113",
+     "id": "ff7d0334-899d-44f5-9d87-d1ffdb510099",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": false,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Transfer to ABDULAZIZ ABDULSALAM MUAZU | OPay | 9068160684",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": null,
+     "subcategory_name": null,
+     "transaction_date": "2026-11-05T10:58:43",
+     "type": "EXPENSE"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "3100.00",
+     "balance": "0.00",
+     "bank_name": "monie point",
+     "category_id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+     "category_name": "Transfers",
+     "counterparty_account_id": "755f67b8-33b6-4f73-89d6-eb9d85dfbb64",
+     "counterparty_id": "e4130c54-47d5-467d-a3a2-4426157e870d",
+     "counterparty_name": "soft green marketing enterprise - soft green",
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Transfer to  SOFT GREEN MARKETING ENTERPRISE - Soft Green | MONIE POINT | 4964133111",
+     "due_date": null,
+     "external_id": "100004261104152819176412018602",
+     "fingerprint": "0dcdd109fa962db761e22034bce2afdb0b206418602e90b6dad995b1906f0789",
+     "id": "bb33a7df-dd18-46f2-ad42-c6f1eb8a2029",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": false,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Transfer to  SOFT GREEN MARKETING ENTERPRISE - Soft Green | MONIE POINT | 4964133111",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": null,
+     "subcategory_name": null,
+     "transaction_date": "2026-11-04T16:28:11",
+     "type": "EXPENSE"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "1500.00",
+     "balance": "0.00",
+     "bank_name": "monie point",
+     "category_id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+     "category_name": "Transfers",
+     "counterparty_account_id": "0ddb65a2-553c-402a-bd39-ceab5b9e39c8",
+     "counterparty_id": "65308025-d534-41fb-b43e-0ed5fbb67514",
+     "counterparty_name": "sewuese susan kyum",
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Transfer to SEWUESE SUSAN KYUM | MONIE POINT | 8167969336",
+     "due_date": null,
+     "external_id": "100004261104125808176394761681",
+     "fingerprint": "5a75144c55709c3710d764d32da86751bc0d619a6440f79ce8ce93fc33daf52e",
+     "id": "0ad24112-8a10-4eca-b22e-ba24d960acce",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": false,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Transfer to SEWUESE SUSAN KYUM | MONIE POINT | 8167969336",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": null,
+     "subcategory_name": null,
+     "transaction_date": "2026-11-04T13:58:01",
+     "type": "EXPENSE"
+    }
+   ],
+   "page": 1,
+   "per_page": 5,
+   "total": 5267
+  },
+  "status": 200
+ },
+ "/api/v1/transactions?type=INCOME&per_page=5": {
+  "body": {
+   "data": [
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "600.00",
+     "balance": "600.00",
+     "bank_name": "palmpay",
+     "category_id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+     "category_name": "Transfers",
+     "counterparty_account_id": "661da0e1-dd4e-4e82-b4f5-c37a6262ede8",
+     "counterparty_id": "e38e089f-6799-4409-adee-6fcefcee1015",
+     "counterparty_name": "david oludu onah",
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Transfer from DAVID OLUDU ONAH | PalmPay | 907****277 | DAVID OLUDU ONAH9071870277",
+     "due_date": null,
+     "external_id": "100033261105101130010284663316",
+     "fingerprint": "622c63d2c6695844528aa470707235c603ee7cd4543ecf0dfea26ab9c4f8cbf3",
+     "id": "6f7cba50-2662-488d-9863-9ced63758d81",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": false,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Transfer from DAVID OLUDU ONAH | PalmPay | 907****277 | DAVID OLUDU ONAH9071870277",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": null,
+     "subcategory_name": null,
+     "transaction_date": "2026-11-05T11:11:31",
+     "type": "INCOME"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "20000.00",
+     "balance": "20000.00",
+     "bank_name": "guaranty trust bank",
+     "category_id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+     "category_name": "Transfers",
+     "counterparty_account_id": "557b1097-480a-4f40-a02a-c453c6162f49",
+     "counterparty_id": "0a6ed40e-7733-4413-975e-04ef3bb6db8f",
+     "counterparty_name": "omegbu  edward okechukwu",
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Transfer from OMEGBU  EDWARD OKECHUKWU | Guaranty Trust Bank | 002****686 | Transport support to OLISADUBEM EDWINDIVINE OMEGBU. 000013261104104652000004249665",
+     "due_date": null,
+     "external_id": "000013261104104652000004249665",
+     "fingerprint": "bcc82508d9497028098efd48b7fefff193bcf415fa021c6bcad2a4097442b594",
+     "id": "fdf5d158-d722-423e-8977-a5aadfe3aeba",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": false,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Transfer from OMEGBU  EDWARD OKECHUKWU | Guaranty Trust Bank | 002****686 | Transport support to OLISADUBEM EDWINDIVINE OMEGBU. 000013261104104652000004249665",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": null,
+     "subcategory_name": null,
+     "transaction_date": "2026-11-04T10:46:53",
+     "type": "INCOME"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "24000.00",
+     "balance": "24000.00",
+     "bank_name": "opay",
+     "category_id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+     "category_name": "Transfers",
+     "counterparty_account_id": "bc8e333b-3ea0-4709-8fdf-b5a3de0c476a",
+     "counterparty_id": "5122b287-2e08-4a30-ae00-5cb34f0af44d",
+     "counterparty_name": "emmanuel temitope adekunle",
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Transfer from EMMANUEL TEMITOPE ADEKUNLE | OPay | 913****493",
+     "due_date": null,
+     "external_id": "261104010100159030873234",
+     "fingerprint": "882e75f68b647e3c679e9bb3915043a090edc8d612147d2755a8a206cfeff914",
+     "id": "90e17213-36cb-4a16-8308-0767fabaef3c",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": false,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Transfer from EMMANUEL TEMITOPE ADEKUNLE | OPay | 913****493",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": null,
+     "subcategory_name": null,
+     "transaction_date": "2026-11-04T08:57:26",
+     "type": "INCOME"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "1200.00",
+     "balance": "1200.00",
+     "bank_name": "palmpay",
+     "category_id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+     "category_name": "Transfers",
+     "counterparty_account_id": "81850578-42cb-48ae-80b9-f61859c60917",
+     "counterparty_id": "e38e089f-6799-4409-adee-6fcefcee1015",
+     "counterparty_name": "david oludu onah",
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Transfer from DAVID OLUDU ONAH | PalmPay | 705****916 | DAVID OLUDU ONAH7059305916",
+     "due_date": null,
+     "external_id": "100033261102092742010278954948",
+     "fingerprint": "ba734f49912229c428394ee82dec62f4299c069f59b27a788f2988ae0afc0db6",
+     "id": "f3909318-d893-4a34-b3ef-d5a0f280250e",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": false,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Transfer from DAVID OLUDU ONAH | PalmPay | 705****916 | DAVID OLUDU ONAH7059305916",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": null,
+     "subcategory_name": null,
+     "transaction_date": "2026-11-02T10:27:43",
+     "type": "INCOME"
+    },
+    {
+     "account_id": "8b589f96-9147-4c80-b2a7-18c036979f24",
+     "account_name": "jyyf",
+     "amount": "2400.00",
+     "balance": "2400.00",
+     "bank_name": "palmpay",
+     "category_id": "45656584-45d6-4755-a32a-dbbf1c2f9a9f",
+     "category_name": "Transfers",
+     "counterparty_account_id": "661da0e1-dd4e-4e82-b4f5-c37a6262ede8",
+     "counterparty_id": "e38e089f-6799-4409-adee-6fcefcee1015",
+     "counterparty_name": "david oludu onah",
+     "created_at": "2026-11-24T21:28:18.099486",
+     "description": "Transfer from DAVID OLUDU ONAH | PalmPay | 907****277 | DAVID OLUDU ONAH:9071870277",
+     "due_date": null,
+     "external_id": "100033261030140740616491656407",
+     "fingerprint": "85d02755e56c22bb94a493258cd68889f6b40cc3444ab7b492aacabbf1a60f9a",
+     "id": "ad000aea-871c-4e6f-b3d9-362f17204431",
+     "import_id": "5f542d76-2d38-47d0-bb7a-0050e2f22eef",
+     "is_internal": false,
+     "is_recurring": false,
+     "notes": "",
+     "original_description": "Transfer from DAVID OLUDU ONAH | PalmPay | 907****277 | DAVID OLUDU ONAH:9071870277",
+     "payment_date": null,
+     "provider_id": null,
+     "provider_name": null,
+     "status": "CLEARED",
+     "subcategory_id": null,
+     "subcategory_name": null,
+     "transaction_date": "2026-10-30T15:07:41",
+     "type": "INCOME"
+    }
+   ],
+   "page": 1,
+   "per_page": 5,
+   "total": 1277
+  },
+  "status": 200
+ },
+ "/api/v1/transactions?uncategorized_only=true&per_page=5": {
+  "body": {
+   "data": [],
+   "page": 1,
+   "per_page": 5,
+   "total": 0
+  },
+  "status": 200
+ }
+}

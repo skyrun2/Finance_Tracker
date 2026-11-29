@@ -1,7 +1,7 @@
 "use client"
 
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from "recharts"
-import { formatCurrency } from "@/lib/constants"
+import { formatCurrency } from "@/utils/format-utils"
 
 interface MonthlyChartProps {
   income: number

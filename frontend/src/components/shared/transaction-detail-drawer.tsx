@@ -5,8 +5,8 @@ import Link from "next/link"
 import { motion, AnimatePresence } from "motion/react"
 import { X } from "lucide-react"
 import type { Transaction } from "@/types"
-import { formatCurrency, formatDateTime, naira } from "@/lib/constants"
-import { isSelfTransfer } from "@/lib/classification"
+import { naira } from "@/constants/app-constants"; import { formatCurrency, formatDateTime } from "@/utils/format-utils"
+import { isSelfTransfer } from "@/utils/transaction-utils"
 import { useVisibility } from "@/hooks/use-visibility"
 
 interface TransactionDetailDrawerProps {
