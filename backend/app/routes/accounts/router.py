@@ -5,6 +5,9 @@ from app.dependencies.database import get_database_session
 from app.routes.accounts._helpers import (
     create_account_record,
     deactivate_account_record,
+    deactivate_account_records,
+    delete_account_record,
+    delete_account_records,
     fetch_active_account,
     fetch_active_accounts,
     update_account_record,
@@ -46,9 +49,31 @@ async def update_account(
     return await update_account_record(session, account, payload)
 
 
-@accounts_router.delete("/{account_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_account(account_id: str, session: AsyncSession = Depends(get_database_session)):
+@accounts_router.delete("/deactivate/{account_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def deactivate_account(account_id: str, session: AsyncSession = Depends(get_database_session)):
     account = await fetch_active_account(session, account_id)
     if account is None:
         raise HTTPException(status_code=404, detail="Account not found")
     await deactivate_account_record(session, account)
+
+@accounts_router.delete("/deactivate/all_accounts", status_code=status.HTTP_204_NO_CONTENT)
+async def deactivate_accounts( session: AsyncSession = Depends(get_database_session)):
+    accounts = await fetch_active_accounts(session)
+    if accounts is None:
+        raise HTTPException(status_code=404, detail="Account not found")
+    await deactivate_account_records(session, accounts)
+
+
+@accounts_router.delete("/delete/{account_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_account(account_id: str, session: AsyncSession = Depends(get_database_session)):
+    account = await fetch_active_account(session, account_id)
+    if account is None:
+        raise HTTPException(status_code=404, detail="Account not found")
+    await delete_account_record(session, account)
+
+@accounts_router.delete("/delete/all_accounts", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_accounts( session: AsyncSession = Depends(get_database_session)):
+    accounts = await fetch_active_accounts(session)
+    if accounts is None:
+        raise HTTPException(status_code=404, detail="Account not found")
+    await delete_account_records(session, accounts)

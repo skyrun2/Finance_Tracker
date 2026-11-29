@@ -1,9 +1,11 @@
+from collections.abc import Sequence
 from datetime import date, datetime, time, timedelta, timezone
-
+from decimal import Decimal
 from dateutil.relativedelta import relativedelta
-from sqlalchemy import func, or_, select
+from sqlalchemy import func, or_, select, delete, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import joinedload
+
 
 from app.services.transaction_metrics import get_last_trans
 from app.models import (
@@ -182,6 +184,13 @@ async def fetch_paginated_transactions(
 async def fetch_transaction_by_id(session: AsyncSession, transaction_id: str) -> Transaction | None:
     return await session.get(Transaction, transaction_id)
 
+async def fetch_transactions_by_account_id(
+    session: AsyncSession, account_id: str
+) -> Sequence[Transaction]:
+    result = await session.execute(
+        select(Transaction).where(Transaction.account_id == account_id)
+    )
+    return result.scalars().all()
 
 async def fetch_active_account_by_id(session: AsyncSession, account_id: str) -> Account | None:
     account = await session.get(Account, account_id)
@@ -201,9 +210,9 @@ async def create_transaction_record(
     session.add(txn)
 
     if payload.type == "EXPENSE":
-        account.balance = float(account.balance or 0) - float(payload.amount)
+        account.balance = Decimal(account.balance or 0) - Decimal(payload.amount)
     elif payload.type == "INCOME":
-        account.balance = float(account.balance or 0) + float(payload.amount)
+        account.balance = Decimal(account.balance or 0) + Decimal(payload.amount)
 
     await session.commit()
     await session.refresh(txn)
@@ -222,7 +231,7 @@ def format_transaction_detail(txn: Transaction) -> TransactionResponse:
 async def update_transaction_record(
     session: AsyncSession, txn: Transaction, payload: TransactionUpdate
 ) -> TransactionResponse:
-    old_amount = float(txn.amount) if txn.amount else 0
+    old_amount = Decimal(txn.amount) if txn.amount else 0
     old_type = txn.type
 
     for key, value in payload.model_dump(exclude_unset=True).items():
@@ -232,16 +241,16 @@ async def update_transaction_record(
         account = await session.get(Account, txn.account_id)
         if account:
             if old_type == "EXPENSE":
-                account.balance = float(account.balance or 0) + old_amount
+                account.balance = Decimal(account.balance or 0) + old_amount
             elif old_type == "INCOME":
-                account.balance = float(account.balance or 0) - old_amount
+                account.balance = Decimal(account.balance or 0) - old_amount
 
-            new_amount = float(payload.amount) if payload.amount else old_amount
+            new_amount = Decimal(payload.amount) if payload.amount else old_amount
             new_type = payload.type if payload.type else old_type
             if new_type == "EXPENSE":
-                account.balance = float(account.balance or 0) - new_amount
+                account.balance = Decimal(account.balance or 0) - new_amount
             elif new_type == "INCOME":
-                account.balance = float(account.balance or 0) + new_amount
+                account.balance = Decimal(account.balance or 0) + new_amount
 
     await session.commit()
     await session.refresh(txn)
@@ -252,9 +261,52 @@ async def delete_transaction_record(session: AsyncSession, txn: Transaction) -> 
     account = await session.get(Account, txn.account_id)
     if account:
         if txn.type == "EXPENSE":
-            account.balance = float(account.balance or 0) + float(txn.amount)
+            account.balance = Decimal(account.balance or 0) + Decimal(txn.amount)
         elif txn.type == "INCOME":
-            account.balance = float(account.balance or 0) - float(txn.amount)
+            account.balance = Decimal(account.balance or 0) - Decimal(txn.amount)
 
     await session.delete(txn)
     await session.commit()
+
+
+
+
+async def delete_transaction_records(
+    session: AsyncSession, txns: Sequence[Transaction]
+) -> None:
+    if not txns:
+        return
+
+    # 1. Fetch all distinct affected accounts in a single query
+    account_ids = {txn.account_id for txn in txns if txn.account_id is not None}
+    accounts_by_id: dict[int, Account] = {}
+
+    if account_ids:
+        result = await session.execute(
+            select(Account).where(Account.id.in_(account_ids))
+        )
+        accounts_by_id = {account.id: account for account in result.scalars().all()}
+
+    # 2. Reverse balance adjustments in memory and stage deletions
+    for txn in txns:
+        account = accounts_by_id.get(txn.account_id)
+        if account:
+            
+            current_balance = Decimal(str(account.balance or 0))
+            txn_amount = Decimal(str(txn.amount))
+
+            if txn.type == "EXPENSE":
+                account.balance = current_balance + txn_amount
+            elif txn.type == "INCOME":
+                account.balance = current_balance - txn_amount
+
+        await session.delete(txn)
+
+    # 3. Commit all balance updates and transaction deletions atomically
+    await session.commit()
+
+
+async def delete_all_transactions_and_reset_balances(session: AsyncSession) -> None:
+    await session.execute(delete(Transaction))
+    await session.execute(update(Account).values(balance=0))
+    await session.commit()    

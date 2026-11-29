@@ -2,6 +2,8 @@ import uuid
 from dataclasses import dataclass, field
 
 from app.models import Bank, Category, Counterparty, CounterpartyAccount, Provider, Subcategory
+from app.services.name_matcher import StreamingNameMatcher
+from app.services.bank_matcher import NigerianBankMatcher
 
 
 @dataclass
@@ -12,6 +14,8 @@ class ClassificationDataState:
     providers: dict[str, Provider | None] = field(default_factory=dict)
     counterparties: dict[str, Counterparty | None] = field(default_factory=dict)
     counterparty_accs: dict[str, CounterpartyAccount | None] = field(default_factory=dict)
+    name_matcher: StreamingNameMatcher = field(default_factory=StreamingNameMatcher)
+    bank_matcher: NigerianBankMatcher = field(default_factory=NigerianBankMatcher)
 
     # Newly created ORM instances waiting to be flushed to the DB session
     new_subcategories: list[Subcategory] = field(default_factory=list)
@@ -19,6 +23,8 @@ class ClassificationDataState:
     new_providers: list[Provider] = field(default_factory=list)
     new_counterparties: list[Counterparty] = field(default_factory=list)
     new_counterparty_accs: list[CounterpartyAccount] = field(default_factory=list)
+
+    
 
     def get_or_create_subcategory(self, name: str, category_id: str) -> Subcategory:
         key = name.casefold()
@@ -72,6 +78,26 @@ class ClassificationDataState:
             self.new_counterparties.append(cp)
         return cp
 
+    def resolve_account_name(self,raw_name: str) -> str:
+        # 1. Normalize/fuzzy-match against names already seen in this classification run
+        canonical_name = self.name_matcher.resolve(raw_name)
+
+        # 2. Reuse the cached Counterparty object if already fetched/created
+        if canonical_name in self.counterparties:
+            return self.counterparties[canonical_name].name
+
+        return canonical_name
+    
+    def resolve_bank_name(self,raw_name: str) -> str:
+        # 1. Normalize/fuzzy-match against banks already seen in this classification run
+        canonical_name = self.bank_matcher.resolve(raw_name)
+
+        # 2. Reuse the cached Bank object if already fetched/created
+        if canonical_name in self.banks:
+            return self.banks[canonical_name].name
+
+        return canonical_name
+    
     def get_or_create_account(
         self,
         identifier: str,

@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -39,3 +40,23 @@ async def deactivate_account_record(session: AsyncSession, account: Account) -> 
     account.is_active = False
     account.include_in_dashboard = False
     await session.commit()
+
+async def deactivate_account_records(
+    session: AsyncSession, accounts: Sequence[Account]
+) -> None:
+    for account in accounts:
+        account.is_active = False
+        account.include_in_dashboard = False
+    await session.commit()
+    
+
+async def delete_account_record(session: AsyncSession, account: Account) -> None:
+    await session.delete(account)
+    await session.commit()
+
+async def delete_account_records(
+    session: AsyncSession, accounts: Sequence[Account]
+) -> None:
+    for account in accounts:
+        await session.delete(account)
+    await session.commit()    

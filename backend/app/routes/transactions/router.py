@@ -7,10 +7,13 @@ from app.dependencies.database import get_database_session
 from app.routes.transactions._helpers import (
     create_transaction_record,
     delete_transaction_record,
+    delete_transaction_records,
+    delete_all_transactions_and_reset_balances,
     fetch_active_account_by_id,
     fetch_category_by_id,
     fetch_paginated_transactions,
     fetch_transaction_by_id,
+    fetch_transactions_by_account_id,
     fetch_transaction_filter_options,
     format_transaction_detail,
     update_transaction_record,
@@ -123,3 +126,21 @@ async def delete_transaction(
     if txn is None:
         raise HTTPException(status_code=404, detail="Transaction not found")
     await delete_transaction_record(session, txn)
+
+@transactions_router.delete("/by_account/{account_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_transactions_by_account_id(
+    account_id: str, session: AsyncSession = Depends(get_database_session)
+):
+    txns_by_account_id = await fetch_transactions_by_account_id(session, account_id=account_id)
+    if txns_by_account_id is None:
+        raise HTTPException(status_code=404, detail="Transactions not found")
+    await delete_transaction_records(session, txns_by_account_id)
+
+@transactions_router.delete("/all", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_all_transactions(
+    account_id: str, session: AsyncSession = Depends(get_database_session)
+):
+    all_txns = await fetch_transactions_by_account_id(session, account_id=account_id)
+    if all_txns is None:
+        raise HTTPException(status_code=404, detail="Transactions not found")
+    await delete_transaction_records(session, all_txns)
