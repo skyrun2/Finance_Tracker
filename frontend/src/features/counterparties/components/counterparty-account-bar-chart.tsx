@@ -168,9 +168,11 @@ export function CounterpartyAccountBarChart({
               radius={[0, 6, 6, 0]}
               barSize={22}
               onClick={(entry) => {
-                if (entry?.key) {
+                const accountKey =
+                  typeof entry?.key === "string" ? entry.key : null
+                if (accountKey) {
                   onSelectAccount(
-                    selectedAccountKey === entry.key ? null : entry.key
+                    selectedAccountKey === accountKey ? null : accountKey
                   )
                 }
               }}

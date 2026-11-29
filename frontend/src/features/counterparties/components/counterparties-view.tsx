@@ -3,7 +3,14 @@
 import { useCallback, useState } from "react"
 import { useRouter } from "next/navigation"
 import { motion } from "motion/react"
+import {
+  SummaryCardsSkeleton,
+  TableRowsSkeleton,
+} from "@/components/shared/loading-skeletons"
+import { PageHeader } from "@/components/shared/page-header"
+import { SetupGatePrompt } from "@/components/shared/setup-gate-prompt"
 import { useCounterparties } from "@/hooks/use-counterparties"
+import { useOnboardingGuard } from "@/hooks/use-onboarding-guard"
 import { CounterpartiesOverview } from "./counterparties-overview"
 import {
   CounterpartyRanking,
@@ -28,6 +35,7 @@ export function CounterpartiesView() {
     filteredCount,
     paginatedRows,
   } = useCounterparties({ ranking, searchQuery, page, perPage })
+  const { isLoading: isGuardLoading, requirement } = useOnboardingGuard()
 
   const handleRankingChange = (next: CounterpartyRankingMode) => {
     setRanking(next)
@@ -38,6 +46,31 @@ export function CounterpartiesView() {
     setSearchQuery(next)
     setPage(1)
   }, [])
+
+  if (isLoading || isGuardLoading) {
+    return (
+      <div className="space-y-6">
+        <PageHeader
+          title="Counterparties"
+          description="People, businesses, and institutions you transact with."
+        />
+        <SummaryCardsSkeleton count={3} />
+        <TableRowsSkeleton rows={7} />
+      </div>
+    )
+  }
+
+  if (requirement) {
+    return (
+      <div className="space-y-6">
+        <PageHeader
+          title="Counterparties"
+          description="People, businesses, and institutions you transact with."
+        />
+        <SetupGatePrompt requirement={requirement} isOpen variant="page" />
+      </div>
+    )
+  }
 
   return (
     <motion.div

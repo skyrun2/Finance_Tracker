@@ -2,10 +2,13 @@
 
 import { useState } from "react"
 import { motion } from "motion/react"
+import { DetailPageSkeleton } from "@/components/shared/loading-skeletons"
+import { SetupGatePrompt } from "@/components/shared/setup-gate-prompt"
 import { TransactionDetailDrawer } from "@/components/shared/transaction-detail-drawer"
 import type { DateRangeValue } from "@/components/shared/date-range-picker"
 import { naira } from "@/constants/app-constants"
 import { useCategoryDetail } from "@/hooks/use-category-detail"
+import { useOnboardingGuard } from "@/hooks/use-onboarding-guard"
 import { useVisibility } from "@/hooks/use-visibility"
 import type { Transaction } from "@/types"
 import { CategoryActivityChart } from "./category-activity-chart"
@@ -67,7 +70,16 @@ export function CategoryDetailView({ categoryId }: CategoryDetailViewProps) {
     setPage(1)
   }
 
+  const { isLoading: isGuardLoading, requirement } = useOnboardingGuard()
   const columns = buildCategoryTransactionColumns(mask)
+
+  if (isAnalyticsLoading || isGuardLoading) {
+    return <DetailPageSkeleton />
+  }
+
+  if (requirement) {
+    return <SetupGatePrompt requirement={requirement} isOpen variant="page" />
+  }
 
   return (
     <motion.div

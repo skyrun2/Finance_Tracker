@@ -153,9 +153,10 @@ export function SubcategoryDistributionChart({
                   cornerRadius={4}
                   dataKey="value"
                   onClick={(entry) => {
-                    if (entry?.id) {
+                    const subId = (entry as { id?: string | null })?.id
+                    if (subId) {
                       onSelectSubcategory(
-                        selectedSubcategoryId === entry.id ? null : entry.id
+                        selectedSubcategoryId === subId ? null : subId
                       )
                     }
                   }}

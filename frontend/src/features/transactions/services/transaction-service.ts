@@ -1,4 +1,5 @@
 import { api } from "@/lib/api-client"
+import { IS_DEMO_MODE, getDemoTransactionsPage } from "@/lib/demo-mode"
 import type { PaginatedResponse, Transaction } from "@/types"
 
 interface FetchTransactionsPageParams {
@@ -14,6 +15,11 @@ export function fetchTransactionsPage({
   startDate,
   endDate,
 }: FetchTransactionsPageParams) {
+  if (IS_DEMO_MODE) {
+    return Promise.resolve(
+      getDemoTransactionsPage({ page, perPage, startDate, endDate })
+    )
+  }
   const params = new URLSearchParams({
     page: String(page),
     per_page: String(perPage),

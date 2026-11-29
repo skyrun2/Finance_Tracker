@@ -21,6 +21,7 @@ import {
   Menu,
   X,
 } from "lucide-react"
+import { IS_DEMO_MODE } from "@/lib/demo-mode"
 import { cn } from "@/utils/cn"
 import { useVisibility } from "@/hooks/use-visibility"
 
@@ -95,7 +96,14 @@ export function SidebarNav() {
           <span className="text-lg font-semibold tracking-tight text-foreground">
             Ledger
           </span>
-          <p className="text-xs text-tertiary-foreground">Personal Finance</p>
+          <div className="flex items-center gap-2">
+            <p className="text-xs text-tertiary-foreground">Personal Finance</p>
+            {IS_DEMO_MODE && (
+              <span className="rounded-full bg-accent px-2 py-0.5 text-caption font-semibold text-primary border border-primary/30">
+                DEMO
+              </span>
+            )}
+          </div>
         </div>
         <div className="flex items-center gap-1">
           <button
@@ -136,6 +144,14 @@ export function SidebarNav() {
       </aside>
 
       <div className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-sidebar border-b border-border">
+        <div className="flex items-center gap-2">
+          <span className="font-semibold text-foreground">Ledger</span>
+          {IS_DEMO_MODE && (
+            <span className="rounded-full bg-accent px-2 py-0.5 text-caption font-semibold text-primary border border-primary/30">
+              DEMO
+            </span>
+          )}
+        </div>
         <span className="font-semibold text-foreground">Ledger</span>
         <div className="flex items-center gap-1">
           <button

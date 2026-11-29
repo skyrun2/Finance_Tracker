@@ -29,7 +29,15 @@ const INITIAL_FORM_VALUES: NewAccountFormValues = {
   color: "#3b82f6",
 }
 
-export function AccountFormDialog() {
+interface AccountFormDialogProps {
+  trigger?: React.ReactElement
+  triggerLabel?: string
+}
+
+export function AccountFormDialog({
+  trigger,
+  triggerLabel = "New Account",
+}: AccountFormDialogProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [form, setForm] = useState<NewAccountFormValues>(INITIAL_FORM_VALUES)
 
@@ -52,9 +60,11 @@ export function AccountFormDialog() {
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger
         render={
-          <Button>
-            <Plus className="h-4 w-4 mr-2" /> New Account
-          </Button>
+          trigger ?? (
+            <Button>
+              <Plus className="h-4 w-4 mr-2" /> {triggerLabel}
+            </Button>
+          )
         }
       />
       <DialogContent>

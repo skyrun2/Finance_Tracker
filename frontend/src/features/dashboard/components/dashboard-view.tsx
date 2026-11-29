@@ -2,9 +2,12 @@
 
 import { useState } from "react"
 import { motion } from "motion/react"
+import { DashboardSkeleton } from "@/components/shared/loading-skeletons"
+import { SetupGatePrompt } from "@/components/shared/setup-gate-prompt"
 import { TransactionDetailDrawer } from "@/components/shared/transaction-detail-drawer"
 import { naira } from "@/constants/app-constants"
 import { useDashboard } from "@/hooks/use-dashboard"
+import { useOnboardingGuard } from "@/hooks/use-onboarding-guard"
 import { useVisibility } from "@/hooks/use-visibility"
 import type { Transaction } from "@/types"
 import { DashboardCharts } from "./dashboard-charts"
@@ -26,6 +29,11 @@ export function DashboardView() {
     recentTransactions,
     periodSubtitle,
   } = useDashboard()
+  const { isLoading: isGuardLoading, requirement } = useOnboardingGuard()
+
+  if (isLoading || isGuardLoading) {
+    return <DashboardSkeleton />
+  }
 
   return (
     <motion.div
@@ -34,6 +42,10 @@ export function DashboardView() {
       transition={{ duration: 0.2, ease: "easeOut" }}
       className="space-y-6"
     >
+      {requirement && (
+        <SetupGatePrompt requirement={requirement} isOpen variant="banner" />
+      )}
+
       <DashboardOverview
         baseSummary={baseSummary}
         summary={baseSummary}

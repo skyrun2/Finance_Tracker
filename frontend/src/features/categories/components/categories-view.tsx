@@ -2,9 +2,15 @@
 
 import { useRouter } from "next/navigation"
 import { motion } from "motion/react"
+import {
+  ChartPanelSkeleton,
+  SummaryCardsSkeleton,
+  TableRowsSkeleton,
+} from "@/components/shared/loading-skeletons"
 import { PageHeader } from "@/components/shared/page-header"
-import { Skeleton } from "@/components/ui/skeleton"
+import { SetupGatePrompt } from "@/components/shared/setup-gate-prompt"
 import { useCategories } from "@/hooks/use-categories"
+import { useOnboardingGuard } from "@/hooks/use-onboarding-guard"
 import { CategoriesOverview } from "./categories-overview"
 import { CategoryDistributionChart } from "./category-distribution-chart"
 import { CategoryExplorer } from "./category-explorer"
@@ -21,19 +27,30 @@ export function CategoriesView() {
     uncategorizedCount,
   } = useCategories()
 
-  if (isLoading) {
+  const { isLoading: isGuardLoading, requirement } = useOnboardingGuard()
+
+  if (isLoading || isGuardLoading) {
     return (
       <div className="space-y-6">
         <PageHeader
           title="Categories"
           description="Organize and explore how your financial activity is classified."
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <Skeleton key={i} className="h-28 rounded-xl" />
-          ))}
-        </div>
-        <Skeleton className="h-72 rounded-xl" />
+        <SummaryCardsSkeleton count={4} />
+        <ChartPanelSkeleton heightClassName="h-72" />
+        <TableRowsSkeleton rows={5} />
+      </div>
+    )
+  }
+
+  if (requirement) {
+    return (
+      <div className="space-y-6">
+        <PageHeader
+          title="Categories"
+          description="Organize and explore how your financial activity is classified."
+        />
+        <SetupGatePrompt requirement={requirement} isOpen variant="page" />
       </div>
     )
   }

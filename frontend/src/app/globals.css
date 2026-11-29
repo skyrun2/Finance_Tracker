@@ -163,3 +163,10 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}

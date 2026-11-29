@@ -39,6 +39,7 @@ export interface Transaction {
   counterparty_id?: string | null
   counterparty_account_id?: string | null
   provider_id?: string | null
+  bank_id?: string | null
   description: string
   original_description: string | null
   amount: number
@@ -196,3 +197,21 @@ export type DateDifference = {
 };
 
 export type CategoryType = "INCOME" | "EXPENSE" | "OTHER";
+
+export type DrilldownLevel = "years" | "months" | "days";
+
+export interface DrilldownPath {
+  level: DrilldownLevel;
+  year: number | null;
+  /** 1-12 */
+  month: number | null;
+}
+
+export interface DrilldownBar {
+  key: string;
+  label: string;
+  year: number;
+  month: number | null;
+  income: number;
+  expenses: number;
+}

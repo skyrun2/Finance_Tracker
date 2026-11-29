@@ -3,8 +3,11 @@
 import { useCallback, useEffect, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { motion } from "motion/react"
+import { TableRowsSkeleton } from "@/components/shared/loading-skeletons"
 import { PageHeader } from "@/components/shared/page-header"
+import { SetupGatePrompt } from "@/components/shared/setup-gate-prompt"
 import { TransactionDetailDrawer } from "@/components/shared/transaction-detail-drawer"
+import { useOnboardingGuard } from "@/hooks/use-onboarding-guard"
 import { useTransactions } from "@/hooks/use-transactions"
 import type { Transaction } from "@/types"
 import { TransactionsList } from "./transactions-list"
@@ -31,6 +34,7 @@ export function TransactionsView() {
 
   const { activeRows, totalCount, isLoading, isFetching, isError } =
     useTransactions({ page, perPage, search, startDate, endDate })
+  const { isLoading: isGuardLoading, requirement } = useOnboardingGuard()
 
   const handleSearchChange = useCallback((next: string) => {
     setSearch(next)
@@ -58,32 +62,40 @@ export function TransactionsView() {
         description="View and explore your complete financial transaction history."
       />
 
-      <TransactionsSearchBar
-        search={search}
-        onSearchChange={handleSearchChange}
-        startDate={startDate}
-        endDate={endDate}
-        onDateRangeChange={handleDateRangeChange}
-        isFetching={isFetching}
-      />
+      {isGuardLoading ? (
+        <TableRowsSkeleton rows={8} />
+      ) : requirement ? (
+        <SetupGatePrompt requirement={requirement} isOpen variant="page" />
+      ) : (
+        <>
+          <TransactionsSearchBar
+            search={search}
+            onSearchChange={handleSearchChange}
+            startDate={startDate}
+            endDate={endDate}
+            onDateRangeChange={handleDateRangeChange}
+            isFetching={isFetching}
+          />
 
-      <TransactionsList
-        rows={activeRows}
-        isLoading={isLoading}
-        isError={isError}
-        page={page}
-        perPage={perPage}
-        total={totalCount}
-        searchQuery={search}
-        onClearSearch={() => {
-          setSearch("")
-          setPage(1)
-        }}
-        onPageChange={setPage}
-        onSelectTransaction={(transaction) =>
-          setSelectedTransaction(transaction)
-        }
-      />
+          <TransactionsList
+            rows={activeRows}
+            isLoading={isLoading}
+            isError={isError}
+            page={page}
+            perPage={perPage}
+            total={totalCount}
+            searchQuery={search}
+            onClearSearch={() => {
+              setSearch("")
+              setPage(1)
+            }}
+            onPageChange={setPage}
+            onSelectTransaction={(transaction) =>
+              setSelectedTransaction(transaction)
+            }
+          />
+        </>
+      )}
 
       <TransactionDetailDrawer
         transaction={selectedTransaction}

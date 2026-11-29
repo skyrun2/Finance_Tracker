@@ -10,17 +10,17 @@ import type { DateRangeValue } from "@/components/shared/date-range-picker"
 import type { TrendPoint } from "@/types"
 
 export function useIncomeExpenses(range: DateRangeValue) {
-  const { data: summary } = useQuery({
+  const { data: summary, isLoading: isSummaryLoading } = useQuery({
     queryKey: ["ie-summary", range],
     queryFn: () => fetchIncomeExpensesSummary(range),
   })
 
-  const { data: externalFlow } = useQuery({
+  const { data: externalFlow, isLoading: isFlowLoading } = useQuery({
     queryKey: ["ie-external-flow", range],
     queryFn: () => fetchRangeExternalFlow(range),
   })
 
-  const { data: expenseBreakdown } = useQuery({
+  const { data: expenseBreakdown, isLoading: isBreakdownLoading } = useQuery({
     queryKey: ["ie-expense-cats", range],
     queryFn: () => fetchExpenseCategoryBreakdown(range),
   })
@@ -35,9 +35,11 @@ export function useIncomeExpenses(range: DateRangeValue) {
   }))
 
   return {
+    isLoading: isSummaryLoading || isFlowLoading || isBreakdownLoading,
     income,
     expense,
     internalTransfers: summary?.internal_transfers,
+    flowPoints: externalFlow ?? [],
     chartData,
     expenseBreakdown,
   }
