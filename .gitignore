@@ -8,3 +8,10 @@ __pycache__/
 .DS_Store
 node_modules/
 .next/
+
+
+logs/
+*.log
+
+# Brud Code workspace history
+.brud/
