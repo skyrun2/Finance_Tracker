@@ -54,7 +54,7 @@ coverage.xml
 .ipynb_checkpoints/
 
 # Databases & logs
-/logs
+/logs/*
 *.log
 *.sqlite3
 *.db
@@ -69,3 +69,6 @@ Thumbs.db
 
 # Brud Code workspace history
 .brud/
+
+
+smoke_after.log

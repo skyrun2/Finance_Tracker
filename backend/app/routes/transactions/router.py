@@ -131,6 +131,7 @@ async def delete_transaction(
 async def delete_transactions_by_account_id(
     account_id: str, session: AsyncSession = Depends(get_database_session)
 ):
+    
     txns_by_account_id = await fetch_transactions_by_account_id(session, account_id=account_id)
     if txns_by_account_id is None:
         raise HTTPException(status_code=404, detail="Transactions not found")
