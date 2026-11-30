@@ -1,6 +1,18 @@
-"use client"
-
+import type { Metadata } from "next"
 import { ComingSoonPage } from "@/components/shared/coming-soon-page"
+
+export const metadata: Metadata = {
+  title: "Providers",
+  description:
+    "Financial service providers overview and transaction processing insights in Ledger — coming soon.",
+  alternates: {
+    canonical: "/providers",
+  },
+  robots: {
+    index: false,
+    follow: true,
+  },
+}
 
 export default function ProvidersComingSoonPage() {
   return (

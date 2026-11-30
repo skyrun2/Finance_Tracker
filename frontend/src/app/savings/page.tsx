@@ -1,6 +1,18 @@
-"use client"
-
+import type { Metadata } from "next"
 import { ComingSoonPage } from "@/components/shared/coming-soon-page"
+
+export const metadata: Metadata = {
+  title: "Savings",
+  description:
+    "Dedicated savings vaults and targets tracking in Ledger — coming soon.",
+  alternates: {
+    canonical: "/savings",
+  },
+  robots: {
+    index: false,
+    follow: true,
+  },
+}
 
 export default function SavingsComingSoonPage() {
   return (
