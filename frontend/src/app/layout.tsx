@@ -9,8 +9,28 @@ import { SidebarNav } from "@/components/shared/sidebar-nav"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Ledger — Personal Finance",
-  description: "Personal finance tracking, analytics, and statement reconciliation",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  ),
+  title: {
+    default: "Ledger — Personal Finance & Statement Analytics",
+    template: "%s | Ledger",
+  },
+  description:
+    "Track personal finances, categorize transactions, analyze spending trends, and reconcile bank statements in one place.",
+  openGraph: {
+    type: "website",
+    siteName: "Ledger",
+    title: "Ledger — Personal Finance & Statement Analytics",
+    description:
+      "Track personal finances, categorize transactions, analyze spending trends, and reconcile bank statements in one place.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Ledger — Personal Finance & Statement Analytics",
+    description:
+      "Track personal finances, categorize transactions, analyze spending trends, and reconcile bank statements in one place.",
+  },
 }
 
 export default function RootLayout({
