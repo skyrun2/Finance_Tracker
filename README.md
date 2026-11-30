@@ -1,195 +1,145 @@
-# Finance Tracker — Personal Finance Tracker
+`backend/README.md` and `frontend/README.md` have already been written. For the root `README.md`, replace its entire contents with the updated version below:
 
-> **Status:** ⚠️ **In Development (Not Live Yet)**  
-> **Bank Statement Compatibility:** Currently only tested and operational with **OPay bank statements** in **CSV** or **XLSX** format.
+```markdown
+# Ledger — Personal Finance Tracker
 
----
+Full-stack personal finance tracking, automated bank statement ingestion, entity resolution, and cash-flow analytics application.
 
-## 📌 About the Project
+> **Status:** Active local development. Statement ingestion is validated for **OPay** bank statements (`CSV`/`XLSX`) and **Inter** / **Nubank** credit card PDF invoices.
 
-**Finance Tracker** is a full-stack personal finance application built to streamline transaction tracking, budget monitoring, and financial health insights.
+## Background & Key Features
 
-Tracking income and daily expenditures across multiple accounts is tedious and prone to manual entry errors. Finance Tracker automates this process through an intelligent **ETL (Extract, Transform, Load) import pipeline**:
-1. You upload an exported bank statement (**OPay CSV or XLSX**).
-2. The system validates the file structure and checks for duplicate uploads via file checksums.
-3. Transactions are normalized, classified into expense/income categories using rule-based algorithms, and deduplicated against existing database entries.
-4. Data is stored in a relational database and surfaced dynamically via an interactive dashboard, reports, and management interfaces.
+Tracking income, expenses, and recurring counterparties across financial accounts manually is error-prone. Ledger automates ingestion and analysis through a modular backend ETL pipeline and a feature-sliced Next.js dashboard:
 
----
+- **Automated Statement & Invoice Ingestion:** Parses OPay `CSV`/`XLSX` bank statements through a multi-stage pipeline (validation, normalization, rule-based and fuzzy classification, deduplication, and batch persistence) plus two-step preview/confirm PDF invoice imports for Inter and Nubank.
+- **Counterparty & Bank Entity Resolution:** Resolves normalized merchant, recipient, and bank identifiers using `RapidFuzz` matching and configurable classification rules.
+- **Cash-Flow & Category Analytics:** Interactive dashboard summarizing balances, income vs. expense trends, category/subcategory breakdowns, counterparty rankings, goals, savings buckets, and investment snapshots.
+- **Demo Mode Support:** Frontend supports standalone client-side demo data (`NEXT_PUBLIC_DEMO_MODE=true`) without requiring a live backend database.
 
-## ✨ Features
+## Architecture & Technology Stack
 
-- 🏦 **Bank Statement Imports:**
-  - Automated statement ingestion for **OPay** accounts via CSV or XLSX.
-  - Multi-stage ETL pipeline: validation ➔ normalization ➔ classification ➔ deduplication ➔ persistence.
-  - Import history logs tracking processed rows, duplicates, and errors.
-- 📊 **Dynamic Dashboard:**
-  - Real-time balances for monthly income, expenses, net savings, and investments.
-  - Interactive charts powered by Recharts (monthly breakdown and expenses by category).
-  - Quick-glance recent transactions with value masking for privacy (`$ ••••`).
-- 💳 **Account Management:**
-  - Support for multiple account types: Checking Accounts, Savings, Credit Cards, and Investments.
-  - Running balance tracking with automatic updates on transaction creations.
-- 🏷️ **Categorization System:**
-  - Default and custom categories for Income and Expenses.
-  - Rule-based auto-assignment for incoming statement records.
-- 🎯 **Financial Goals:**
-  - Monthly and yearly target budgets by category or overall spending.
-  - Real-time percentage progress indicators.
-- 📈 **Investment Tracking:**
-  - Value snapshot histories, profit/loss calculations, and percentage return metrics.
-  - Monthly performance trend charts.
-- 🔍 **Transactions Management:**
-  - Full search and filtering by transaction type and category.
-  - Pagination, manual transaction creation, and inline deletion.
-
----
-
-## 🏗 Technical Architecture
+```text
+┌──────────────────────────────────────┐      REST / JSON      ┌────────────────────────────────────┐
+│          Next.js 16 Frontend         │ ────────────────────▶ │        FastAPI REST Backend        │
+│ React 19 · TypeScript · Tailwind v4  │                       │ SQLAlchemy 2.0 Async · Pydantic v2 │
+│   TanStack Query v5 · Zustand v5     │                       │   pandas · pdfplumber · RapidFuzz  │
+└──────────────────────────────────────┘                       └────────────────────────────────────┘
+                                                                                  │
+                                                                                  ▼
+                                                               ┌────────────────────────────────────┐
+                                                               │     SQLite (aiosqlite) / Postgres  │
+                                                               └────────────────────────────────────┘
 
 ```
-┌─────────────────────────────────┐        ┌───────────────────────────────┐        ┌─────────────────────────┐
-│        Next.js Frontend         │───────▶│       FastAPI REST API        │───────▶│   SQLite / PostgreSQL   │
-│  (React 19, TypeScript, Tailwind)│        │   (SQLAlchemy 2, Pydantic v2) │        │   (Async Engine, aiosqlite)
-└─────────────────────────────────┘        └───────────────────────────────┘        └─────────────────────────┘
-```
 
-### Tech Stack
+* **Backend (`backend/`):** Python 3.12, FastAPI `0.115.6`, SQLAlchemy `2.0.36` (async), Pydantic `2.10.3`, `aiosqlite` / `asyncpg`, `pandas`, `openpyxl`, `pdfplumber`, `RapidFuzz`, `uvicorn`.
+* **Frontend (`frontend/`):** Next.js `16.2.10` (App Router), React `19.2.4`, TypeScript `5`, Tailwind CSS `v4`, `@tanstack/react-query` `v5`, `zustand` `v5`, `recharts`, `@base-ui/react`, `lucide-react`.
 
-#### **Backend**
-- **Framework:** [FastAPI](https://fastapi.tiangolo.com/) (Python 3.10+)
-- **ORM / Database:** [SQLAlchemy 2.0](https://www.sqlalchemy.org/) (Async engine) with [aiosqlite](https://github.com/omnilib/aiosqlite) (SQLite default) or [asyncpg](https://github.com/MagicStack/asyncpg) (PostgreSQL optional)
-- **Data Validation & Schemas:** [Pydantic v2](https://docs.pydantic.dev/) & `pydantic-settings`
-- **Data Ingestion & Parsing:** `pandas`, `openpyxl`, `python-dateutil`
-- **Server:** `uvicorn`
+## Repository Structure
 
-#### **Frontend**
-- **Framework:** [Next.js 16](https://nextjs.org/) (App Router, React 19)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS with CSS variables and Radix UI / Base UI primitives
-- **Data Fetching:** [TanStack React Query v5](https://tanstack.com/query/latest)
-- **Charts:** [Recharts](https://recharts.org/)
-- **Icons & Alerts:** `lucide-react`, `sonner`
-
----
-
-## 📁 Repository Structure
+```text
+finanance-tracker/
+├── backend/                 # FastAPI REST API, SQLAlchemy models, ETL & PDF pipelines
+│   ├── app/                 # Application core, routers, services, and parsers
+│   ├── migrations.py        # Idempotent schema migration runner (SQLite & PostgreSQL)
+│   ├── requirements.txt     # Pinned Python dependencies
+│   └── runtime.txt          # Python runtime version & start command
+├── frontend/                # Next.js 16 App Router web client
+│   ├── public/              # Static SVG assets
+│   ├── src/                 # App routes, feature modules, shared UI, hooks, and stores
+│   └── package.json         # Node dependencies and npm scripts
+├── compare.py               # Utility script for comparing smoke test JSON snapshots
+└── README.md                # Repository entry point (this file)
 
 ```
-financa-main/
-├── backend/
-│   ├── app/
-│   │   ├── main.py              # Application entrypoint, CORS & startup seeders
-│   │   ├── config.py            # Environment configurations (settings)
-│   │   ├── database.py          # Async SQLAlchemy engine & session maker
-│   │   ├── models.py            # Database tables (Accounts, Transactions, Imports...)
-│   │   ├── schemas.py           # Pydantic models for request/response serialization
-│   │   ├── routers/             # API endpoints (accounts, categories, transactions, imports...)
-│   │   └── services/
-│   │       ├── etl/             # ETL steps: validator, normalizer, classifier, persister
-│   │       └── parsers/         # Bank statement parsers (CSV & XLSX)
-│   └── requirements.txt         # Python dependencies
-├── frontend/
-│   ├── src/
-│   │   ├── app/                 # Next.js App Router pages (Dashboard, Accounts, Imports...)
-│   │   ├── components/          # Reusable UI widgets, layout, sidebar, and chart cards
-│   │   ├── hooks/               # Custom hooks (e.g., useVisibility)
-│   │   ├── lib/                 # Utility constants, currency & date formatting
-│   │   └── services/api.ts      # Fetch API wrapper
-│   ├── package.json             # Node dependencies and scripts
-│   └── tsconfig.json            # TypeScript configuration
-└── README.md
-```
 
----
+See [Subsystem Documentation](https://www.google.com/search?q=%23subsystem-documentation) for detailed architecture, API routes, and development guides.
 
-## 🚀 Getting Started & Local Setup
+## Prerequisites & Installation
 
-### Prerequisites
-- **Python 3.10+**
-- **Node.js 18.x or 20.x+** and **npm**
-
----
+* **Python:** `3.12` (see [`backend/runtime.txt`](https://www.google.com/search?q=./backend/runtime.txt))
+* **Node.js:** `20+` and `npm`
 
 ### 1. Backend Setup
 
-1. **Navigate to the backend folder:**
-   ```bash
-   cd backend
-   ```
+```bash
+cd backend
+python -m venv venv
+# Windows (Git Bash / PowerShell):
+source venv/Scripts/activate
+# macOS / Linux:
+# source venv/bin/activate
 
-2. **Create and activate a virtual environment:**
-   - **Windows:**
-     ```bash
-     python -m venv venv or py -m venv venv
-     source venv/Scripts/activate
-     ```
-   - **macOS / Linux:**
-     ```bash
-     python3 -m venv venv
-     source venv/bin/activate
-     ```
+pip install -r requirements.txt
 
-3. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Environment Configuration (Optional):**
-   Create a `.env` file inside `backend/` if you want to override defaults:
-   ```env
-   DATABASE_URL=sqlite+aiosqlite:///./financa.db
-   MAX_UPLOAD_SIZE=52428800
-   UPLOAD_DIR=./uploads
-   ```
-
-5. **Start the FastAPI server:**
-   ```bash
-   python -m uvicorn app.main:app --reload --port 8000
-   ```
-   - The API will be available at: `http://localhost:8000`
-   - Interactive Swagger API Documentation: `http://localhost:8000/docs`
-
----
+```
 
 ### 2. Frontend Setup
 
-1. **Open a new terminal and navigate to the frontend folder:**
-   ```bash
-   cd frontend
-   ```
+```bash
+cd frontend
+npm install
 
-2. **Install node dependencies:**
-   ```bash
-   npm install
-   ```
+```
 
-3. **Environment Configuration (Optional):**
-   By default, the frontend requests `http://localhost:8000`. If you need to change this, create a `.env.local` file:
-   ```env
-   NEXT_PUBLIC_API_URL=http://localhost:8000
-   ```
+## Configuration
 
-4. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
+Both subsystems run locally with zero configuration using sensible defaults:
 
-5. **Open the application:**
-   Visit [http://localhost:3000](http://localhost:3000) in your web browser.
+* **Backend (`backend/.env`, optional):**
+| Variable | Required | Default | Description |
+| --- | --- | --- | --- |
+| `DATABASE_URL` | No | `sqlite+aiosqlite:///./finance.db` | Async SQLite or PostgreSQL connection string (`postgres://` and `postgresql://` auto-convert to `postgresql+asyncpg://`). |
+| `UPLOAD_DIR` | No | `./uploads` | Directory where uploaded bank statements are stored. |
+| `MAX_UPLOAD_SIZE` | No | `52428800` (50 MB) | Maximum upload payload size in bytes. |
 
----
 
-## ⚠️ Notes & Current Limitations
+* **Frontend (`frontend/.env.local`, optional):**
+| Variable | Required | Default | Description |
+| --- | --- | --- | --- |
+| `NEXT_PUBLIC_API_URL` | No | `http://localhost:8000` | Base URL for the FastAPI backend. |
+| `NEXT_PUBLIC_SITE_URL` | No | `http://localhost:3000` | Canonical origin used for SEO metadata, `sitemap.xml`, and `robots.txt`. |
+| `NEXT_PUBLIC_DEMO_MODE` | No | `false` | Set to `true` or `1` to run the UI against in-memory seed data. |
 
-- **Not Live in Production:** This software is currently under active development for local development and private testing only.
-- **Bank Compatibility:** Currently, the CSV/XLSX statement ingestion has been tailored and validated specifically for **OPay bank account statements**. Uploading statements from unsupported financial institutions may fail during column mapping or validation. Support for other banks and credit institutions will be introduced in upcoming milestones.
 
----
 
-## 📄 License
+## Running & Testing
 
-This project is licensed under the MIT License — see the repository files for details.
+Start the backend API (`http://localhost:8000`, Swagger UI at `http://localhost:8000/docs`):
 
-# Finance_Tracker
-Personal finance tracker &amp; automated statement ingestion tool built with Next.js &amp; FastAPI. Currently supports OPay bank statement imports (CSV/XLSX).
+```bash
+cd backend
+python migrations.py
+python -m uvicorn app.main:app --reload --port 8000
+
+```
+
+Start the frontend client (`http://localhost:3000`):
+
+```bash
+cd frontend
+npm run dev
+
+```
+
+Run frontend type-checking and linting:
+
+```bash
+cd frontend
+npx tsc --noEmit
+npm run lint
+
+```
+
+## Subsystem Documentation
+
+* **[Backend Documentation](https://www.google.com/search?q=./backend/README.md):** FastAPI architecture, database models, `/api/v1` router surface, ETL/PDF ingestion pipelines, and schema migrations.
+* **[Frontend Documentation](https://www.google.com/search?q=./frontend/README.md):** Next.js App Router structure, feature-sliced modules, state/data-fetching layers, SEO setup, and frontend scripts.
+
+## License
+
+MIT
+
+```
+
+```
